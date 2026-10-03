@@ -19268,6 +19268,8 @@ const englishWordsPart1 = [
     "CLOONAN",
     "CLOONEY",
     "CLOOTIE",
+    "CLOP",
+    "CLOPS",
     "CLOPPER",
     "CLOPTON",
     "CLORE",
