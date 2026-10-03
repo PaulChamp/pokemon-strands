@@ -19,10 +19,11 @@
                 <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"> </h1>
                <!-- <p class="subtitle-ceviche-one-regular">A Pokemon word puzzle</p> -->
                 <section class="button-backs">
-                <button id="pokedex-button" class="pokedex-button">Pokédex</button>
-                <button id="howto-button" class="howto-button">How To Play</button>
                 <button id="login-button" class="login-button" a href="login.html">Login</button>
+                <button id="pokedex-button" class="pokedex-button">Pokedex</button>
+                <button id="howto-button" class="howto-button">How To Play</button>
                 <button id="random-puzzle-button" class="random-puzzle-button">Random Puzzle</button>
+                <button id="all-puzzles" class="all-puzzles">All Puzzles</button>
                 <button id="stats-button" class="stats-button">Stats</button>
                 </section>
             </header>
@@ -161,10 +162,21 @@
 
     <main id="pokedex-view" class="pokedex-container hidden">
         <section class="pokedex-header">
-            <button id="back-to-game-button" class="pokedex-back">← Back to Puzzle</button>
-            <h1>Pokédex</h1>
-            <p id="pokedex-overall">0 / 1025 discovered</p>
+           <!-- <button id="back-to-game-button" class="pokedex-back">← Back to Puzzle</button> -->
+            <h1>Pokedex</h1>
+            <p id="pokedex-overall">0 / 1025 Discovered!</p>
         </section>
+       <div id="region-container" class="region-container">
+        <button data-region="kanto" class="kanto-button">Kanto</button>
+        <button data-region="johto" class="johto-button">Johto</button>
+        <button data-region="hoenn" class="hoenn-button">Hoenn</button>
+        <button data-region="sinnoh" class="sinnoh-button">Sinnoh</button>
+        <button data-region="unova" class="unova-button">Unova</button>
+        <button data-region="kalos" class="kalos-button">Kalos</button>
+        <button data-region="alola" class="alola-button">Alola</button>
+        <button data-region="galar" class="galar-button">Galar</button>
+        <button data-region="paldea" class="paldea-button">Paldea</button>
+        </div>
         <div id="pokedex-regions"></div>
     </main>
 
