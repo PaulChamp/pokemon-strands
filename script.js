@@ -970,16 +970,38 @@ function useHint() {
        Get answers the player hasn't found.
     */
 
-    const allAnswers = [
-        ...puzzle.words,
+const unfoundThemeWords =
+    puzzle.words.filter(word =>
+        !foundWords.has(word)
+    );
+
+let unfoundAnswers;
+
+
+/*
+    Prefer normal theme words.
+
+    Only include the spangram once every
+    normal theme word has been found.
+*/
+
+if (unfoundThemeWords.length > 0) {
+
+    unfoundAnswers =
+        unfoundThemeWords;
+
+} else if (
+    !foundWords.has(puzzle.spangram)
+) {
+
+    unfoundAnswers = [
         puzzle.spangram
     ];
 
+} else {
 
-    const unfoundAnswers =
-        allAnswers.filter(word =>
-            !foundWords.has(word)
-        );
+    unfoundAnswers = [];
+}
 
 
     if (unfoundAnswers.length === 0) {
@@ -1106,11 +1128,16 @@ function renderPokedex() {
         for (let id = region.start; id <= region.end; id++) {
             if (discoveredById[id]) regionFound++;
         }
+    section.id = `region-${region.name.toLocaleLowerCase()}`;
 
         const heading = document.createElement("div");
         heading.classList.add("pokedex-region-title");
         heading.innerHTML =
-            `<h2>${region.name}</h2><span class="pokedex-count">${regionFound} / ${regionTotal}</span>`;
+            `<h2>${region.name}</h2><span class="pokedex-count">${regionFound} / ${regionTotal}</span> <button class="pokedex-back-btn">Back to Puzzle</button>`;
+            
+        const backButton = heading.querySelector(".pokedex-back-btn");
+        backButton.addEventListener("click", closePokedex);
+
         section.appendChild(heading);
 
         const grid = document.createElement("div");
@@ -1122,8 +1149,41 @@ function renderPokedex() {
 
         section.appendChild(grid);
         pokedexRegionsElement.appendChild(section);
+        
     });
 }
+        const regionButtons =
+    document.querySelectorAll(
+        "#region-container button"
+    );
+
+regionButtons.forEach(button => {
+
+    button.addEventListener(
+        "click",
+        () => {
+
+            const regionName =
+                button.dataset.region;
+
+            const regionSection =
+                document.getElementById(
+                    `region-${regionName}`
+                );
+
+            if (regionSection) {
+
+                regionSection.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        }
+    );
+
+});
 
 function createPokedexEntry(id, pokemon) {
     const entry = document.createElement("article");
@@ -1339,7 +1399,7 @@ hintButton.addEventListener(
     useHint
 );
 pokedexButton.addEventListener("click", openPokedex);
-backToGameButton.addEventListener("click", closePokedex);
+//backToGameButton.addEventListener("click", closePokedex);
 
 howToPlayButton.addEventListener("click", openRules);
 closeButton.addEventListener("click", closeRules);
