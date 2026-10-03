@@ -1,0 +1,1371 @@
+/* =========================================================
+   POKEMON STRANDS
+   ========================================================= */
+
+let currentPuzzleIndex = 0;
+
+let puzzle = puzzles[currentPuzzleIndex];
+
+
+/* =========================================================
+   GAME STATE
+========================================================= */
+
+let selectedCells = [];
+
+let foundWords = new Set();
+
+let isDragging = false;
+
+let bonusWords = new Set();
+
+let hintProgress = 0;
+
+let availableHints = 0;
+
+const WORDS_PER_HINT = 3;
+
+const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
+
+const pokemonTypeLineColors = {
+
+    normal: "#9b9b78",
+    fire: "#d8671d",
+    water: "#4e77d4",
+    electric: "#d1aa0f",
+    grass: "#5aaa32",
+    ice: "#65b8b5",
+    fighting: "#a94822",
+    poison: "#843582",
+    ground: "#bc9844",
+    flying: "#8871cc",
+    psychic: "#d83d70",
+    bug: "#879711",
+    rock: "#96842b",
+    ghost: "#5c4778",
+    dragon: "#5925d8",
+    dark: "#554236",
+    steel: "#9292aa",
+    fairy: "#b96890"
+
+};
+/* =========================================================
+   HTML ELEMENTS
+========================================================= */
+
+const board = document.getElementById("board");
+
+const themeElement = document.getElementById("theme");
+
+const difficultyElement = document.getElementById("difficulty");
+
+const currentWordElement = document.getElementById("current-word");
+
+const messageElement = document.getElementById("message");
+
+const foundWordsElement = document.getElementById("found-words");
+
+const progressElement = document.getElementById("progress");
+
+const clearButton = document.getElementById("clear-button");
+
+const submitButton = document.getElementById("submit-button");
+
+const resetButton = document.getElementById("reset-button");
+
+const previousPuzzleButton = document.getElementById("previous-puzzle");
+
+const nextPuzzleButton = document.getElementById("next-puzzle");
+
+const puzzleNumberElement = document.getElementById("puzzle-number");
+
+const hintProgressElement = document.getElementById("hint-progress");
+
+const hintCountElement = document.getElementById("hint-count");
+
+const hintButton = document.getElementById("hint-button");
+
+const connectionLines = document.getElementById("connection-lines");
+
+const gameView = document.querySelector(".game-container");
+const pokedexView = document.getElementById("pokedex-view");
+const pokedexButton = document.getElementById("pokedex-button");
+const backToGameButton = document.getElementById("back-to-game-button");
+const pokedexRegionsElement = document.getElementById("pokedex-regions");
+const pokedexOverallElement = document.getElementById("pokedex-overall");
+
+const headerView = document.querySelector(".header-row");
+const howToPlayView = document.getElementById("howto-view");
+const howToPlayButton = document.getElementById("howto-button");
+const closeButton = document.getElementById("close-button");
+//const coolButton = document.getElementById("")
+
+const loginButton = document.getElementById("login-button");
+
+function updateHintDisplay() {
+
+    hintProgressElement.textContent =
+        `${hintProgress} / ${WORDS_PER_HINT}`;
+
+    hintCountElement.textContent =
+        availableHints;
+
+
+    hintButton.disabled =
+        availableHints === 0;
+
+}
+
+    function loadPuzzle(index) {
+
+    // Prevent invalid puzzle numbers
+    if (index < 0 || index >= puzzles.length) {
+        return;
+    }
+
+    // Change current puzzle
+    currentPuzzleIndex = index;
+
+    puzzle = puzzles[currentPuzzleIndex];
+
+
+    // Reset game state
+    selectedCells = [];
+
+    foundWords.clear();
+
+    isDragging = false;
+
+
+    // Update puzzle number
+    puzzleNumberElement.textContent = `Puzzle #${puzzle.id}`;
+
+
+    // Update theme
+    themeElement.textContent = puzzle.theme;
+
+    // Update difficulty
+    difficultyElement.textContent = puzzle.difficulty;
+
+    connectionLines.innerHTML = "";
+    // Rebuild board
+    createBoard();
+
+
+    // Reset displays
+    updateFoundWords();
+
+    updateCurrentWord();
+
+
+    messageElement.textContent =
+        "Drag through neighboring letters to form a word.";
+
+
+    // Enable / disable navigation buttons
+
+    previousPuzzleButton.disabled =
+        currentPuzzleIndex === 0;
+
+    nextPuzzleButton.disabled =
+        currentPuzzleIndex === puzzles.length - 1;
+
+    bonusWords.clear();
+
+hintProgress = 0;
+
+availableHints = 0;
+
+updateHintDisplay();
+}
+
+function findWordPath(word) {
+
+    const rows = puzzle.grid.length;
+    const columns = puzzle.grid[0].length;
+
+    const directions = [
+        [-1, -1], [-1, 0], [-1, 1],
+        [0, -1],           [0, 1],
+        [1, -1],  [1, 0], [1, 1]
+    ];
+
+
+    function search(row, column, letterIndex, path, visited) {
+
+        if (
+            row < 0 ||
+            row >= rows ||
+            column < 0 ||
+            column >= columns
+        ) {
+            return null;
+        }
+
+
+        const key = `${row},${column}`;
+
+
+        if (visited.has(key)) {
+            return null;
+        }
+
+
+        if (
+            puzzle.grid[row][column] !==
+            word[letterIndex]
+        ) {
+            return null;
+        }
+
+
+        const newPath = [
+            ...path,
+            { row, column }
+        ];
+
+
+        if (letterIndex === word.length - 1) {
+            return newPath;
+        }
+
+
+        const newVisited = new Set(visited);
+
+        newVisited.add(key);
+
+
+        for (const [rowChange, columnChange] of directions) {
+
+            const result = search(
+                row + rowChange,
+                column + columnChange,
+                letterIndex + 1,
+                newPath,
+                newVisited
+            );
+
+
+            if (result) {
+                return result;
+            }
+        }
+
+
+        return null;
+    }
+
+
+    for (let row = 0; row < rows; row++) {
+
+        for (let column = 0; column < columns; column++) {
+
+            if (puzzle.grid[row][column] === word[0]) {
+
+                const result = search(
+                    row,
+                    column,
+                    0,
+                    [],
+                    new Set()
+                );
+
+
+                if (result) {
+                    return result;
+                }
+
+            }
+
+        }
+
+    }
+
+
+    return null;
+}
+
+
+
+/* =========================================================
+   CREATE BOARD
+========================================================= */
+
+function createBoard() {
+
+    board.innerHTML = "";
+
+    themeElement.textContent = puzzle.theme;
+    difficultyElement.textContent = puzzle.difficulty;
+
+    puzzle.grid.forEach((row, rowIndex) => {
+
+        row.forEach((letter, columnIndex) => {
+
+            const cell = document.createElement("div");
+
+            cell.classList.add("cell");
+
+            cell.textContent = letter;
+
+            cell.dataset.row = rowIndex;
+            cell.dataset.column = columnIndex;
+
+
+            /*
+               POINTER DOWN
+
+               Works for both mouse and touchscreen.
+            */
+
+            cell.addEventListener("pointerdown", (event) => {
+
+                event.preventDefault();
+
+                startSelection(cell);
+
+            });
+
+
+            /*
+               POINTER ENTER
+
+               When dragging over another letter,
+               attempt to add it.
+            */
+
+            cell.addEventListener("pointerenter", () => {
+
+                if (isDragging) {
+
+                    addCell(cell);
+
+                }
+
+            });
+
+
+            board.appendChild(cell);
+
+        });
+
+    });
+
+}
+
+
+/* =========================================================
+   START SELECTING
+========================================================= */
+
+function startSelection(cell) {
+
+    /*
+       Don't allow already solved cells
+       to start another word.
+    */
+
+    if (
+        cell.classList.contains("found") ||
+        cell.classList.contains("spangram")
+    ) {
+        return;
+    }
+
+
+    clearSelection();
+
+    isDragging = true;
+
+    selectedCells.push(cell);
+
+    cell.classList.add("selected");
+
+    updateCurrentWord();
+
+    drawSelectionLine();
+}
+
+function getCellCenter(cell) {
+    
+    const boardRect = board.getBoundingClientRect();
+    const cellRect = cell.getBoundingClientRect();
+
+    return {
+        x: cellRect.left - boardRect.left + cellRect.width / 2,
+
+        y: cellRect.top - boardRect.top + cellRect.height / 2
+    };
+}
+
+function drawSelectionLine() {
+
+    /*
+        Remove the previous temporary line.
+    */
+
+    const oldLine =
+        connectionLines.querySelector(
+            ".selection-line"
+        );
+
+    if (oldLine) {
+        oldLine.remove();
+    }
+
+
+    /*
+        We need at least 2 letters
+        before a line can exist.
+    */
+
+    if (selectedCells.length < 2) {
+        return;
+    }
+
+
+    const points =
+        selectedCells.map(cell => {
+
+            const center =
+                getCellCenter(cell);
+
+            return `${center.x},${center.y}`;
+
+        }).join(" ");
+
+
+    const polyline =
+        document.createElementNS(
+            SVG_NAMESPACE,
+            "polyline"
+        );
+
+
+    polyline.setAttribute(
+        "points",
+        points
+    );
+
+
+    polyline.classList.add(
+        "selection-line"
+    );
+
+
+    connectionLines.appendChild(
+        polyline
+    );
+}
+
+function createPermanentLine(
+    cells,
+    cssClass,
+    color = null
+) {
+
+    if (cells.length < 2) {
+        return;
+    }
+
+
+    const points =
+        cells.map(cell => {
+
+            const center =
+                getCellCenter(cell);
+
+            return `${center.x},${center.y}`;
+
+        }).join(" ");
+
+
+    const polyline =
+        document.createElementNS(
+            SVG_NAMESPACE,
+            "polyline"
+        );
+
+
+    polyline.setAttribute(
+        "points",
+        points
+    );
+
+
+    polyline.classList.add(
+        cssClass
+    );
+
+
+    if (color) {
+
+        polyline.style.stroke =
+            color;
+
+    }
+
+
+    connectionLines.appendChild(
+        polyline
+    );
+}
+
+/* =========================================================
+   ADD LETTER
+========================================================= */
+
+function addCell(cell) {
+
+    if (selectedCells.length === 0) {
+        return;
+    }
+
+    /*
+       Don't use solved letters again.
+    */
+
+    if (
+        cell.classList.contains("found") ||
+        cell.classList.contains("spangram")
+    ) {
+        return;
+    }
+
+
+    const lastCell =
+        selectedCells[selectedCells.length - 1];
+
+
+    /*
+       Ignore the same cell.
+    */
+
+    if (cell === lastCell) {
+        return;
+    }
+
+
+    /*
+       Allow player to drag backwards one letter.
+    */
+
+    if (
+        selectedCells.length >= 2 &&
+        cell === selectedCells[selectedCells.length - 2]
+    ) {
+
+        const removedCell = selectedCells.pop();
+
+        removedCell.classList.remove("selected");
+
+        updateCurrentWord();
+
+        drawSelectionLine();
+
+        return;
+
+    }
+
+
+    /*
+       Don't reuse a letter in the same word.
+    */
+
+    if (selectedCells.includes(cell)) {
+        return;
+    }
+
+
+    /*
+       Make sure the new cell is touching
+       the previous one.
+    */
+
+    if (!cellsAreAdjacent(lastCell, cell)) {
+        return;
+    }
+
+
+    selectedCells.push(cell);
+
+    cell.classList.add("selected");
+
+    updateCurrentWord();
+
+    drawSelectionLine();
+}
+
+
+/* =========================================================
+   CHECK ADJACENCY
+========================================================= */
+
+function cellsAreAdjacent(cell1, cell2) {
+
+    const row1 = Number(cell1.dataset.row);
+    const col1 = Number(cell1.dataset.column);
+
+    const row2 = Number(cell2.dataset.row);
+    const col2 = Number(cell2.dataset.column);
+
+
+    const rowDifference =
+        Math.abs(row1 - row2);
+
+    const columnDifference =
+        Math.abs(col1 - col2);
+
+
+    /*
+       Horizontal, vertical, and diagonal
+       movement are all allowed.
+    */
+
+    return (
+        rowDifference <= 1 &&
+        columnDifference <= 1 &&
+        !(rowDifference === 0 && columnDifference === 0)
+    );
+
+}
+
+
+/* =========================================================
+   GET CURRENT WORD
+========================================================= */
+
+function getCurrentWord() {
+
+    return selectedCells
+        .map(cell => cell.textContent)
+        .join("");
+
+}
+
+
+/* =========================================================
+   UPDATE WORD DISPLAY
+========================================================= */
+
+function updateCurrentWord() {
+
+    const word = getCurrentWord();
+
+    if (word.length === 0) {
+
+        currentWordElement.textContent =
+            "Select letters";
+
+    } else {
+
+        currentWordElement.textContent = word;
+
+    }
+
+}
+
+
+/* =========================================================
+   FINISH DRAGGING
+========================================================= */
+
+document.addEventListener("pointerup", () => {
+
+    if (!isDragging) {
+        return;
+    }
+
+    isDragging = false;
+
+});
+
+
+/* =========================================================
+   SUBMIT WORD
+========================================================= */
+
+async function submitWord() {
+    const word = getCurrentWord();
+
+    if (word.length === 0) {
+        messageElement.textContent = "Select some letters first.";
+        return;
+    }
+
+    if (word === puzzle.spangram) {
+        if (foundWords.has(word)) {
+            messageElement.textContent = "You already found that word.";
+            clearSelection();
+            return;
+        }
+
+        await markWordAsFound(true, word);
+        foundWords.add(word);
+        messageElement.textContent = `Spangram found: ${word}!`;
+        updateFoundWords();
+        clearSelection();
+        checkWin();
+        return;
+    }
+
+    if (puzzle.words.includes(word)) {
+        if (foundWords.has(word)) {
+            messageElement.textContent = "You already found that word.";
+            clearSelection();
+            return;
+        }
+
+        await markWordAsFound(false, word);
+        await discoverPokemon(word);
+        foundWords.add(word);
+        messageElement.textContent = `Found ${word}!`;
+        updateFoundWords();
+        clearSelection();
+        checkWin();
+        return;
+    }
+
+const hintCategories = await getHintWordCategories(word);
+
+    if (hintCategories.length > 0) {
+        if (bonusWords.has(word)) {
+            messageElement.textContent = `${word} already counted toward a hint.`;
+            clearSelection();
+            return;
+        }
+
+        bonusWords.add(word);
+        hintProgress++;
+        const sourceLabel = hintCategories.join(", ");
+
+        if (hintProgress >= WORDS_PER_HINT) {
+            availableHints++;
+            hintProgress = 0;
+            messageElement.textContent =
+                `${word} found (${sourceLabel})! You earned a hint!`;
+        } else {
+            messageElement.textContent =
+                `${word} found (${sourceLabel})! Hint progress: ${hintProgress}/${WORDS_PER_HINT}`;
+        }
+
+        updateHintDisplay();
+        clearSelection();
+        return;
+}
+    messageElement.textContent =
+        `${word} doesn't count toward this puzzle or hint progress.`;
+    clearSelection();
+
+}
+
+
+/* =========================================================
+   MARK CELLS AS SOLVED
+========================================================= */
+
+async function markWordAsFound(
+    isSpangram,
+    pokemonName
+) {
+
+    /*
+        IMPORTANT:
+        Save the path now.
+
+        selectedCells gets cleared later,
+        so we need our own copy.
+    */
+
+    const solvedCells =
+        [...selectedCells];
+
+
+    /*
+        SPANGRAM
+    */
+
+    if (isSpangram) {
+
+        solvedCells.forEach(cell => {
+
+            cell.classList.remove(
+                "selected"
+            );
+
+            cell.classList.add(
+                "spangram"
+            );
+
+        });
+
+
+        createPermanentLine(
+            solvedCells,
+            "spangram-line"
+        );
+
+
+        removeSelectionLine();
+
+        return;
+    }
+
+
+    /*
+        NORMAL POKEMON ANSWER
+    */
+
+    const pokemonData =
+        await getPokemonData(
+            pokemonName
+        );
+
+
+    const primaryType =
+        pokemonData?.primaryType;
+
+
+    solvedCells.forEach(cell => {
+
+        cell.classList.remove(
+            "selected"
+        );
+
+        cell.classList.add(
+            "found"
+        );
+
+
+        if (primaryType) {
+
+            cell.classList.add(
+                `type-${primaryType}`
+            );
+
+        }
+
+    });
+
+
+    /*
+        Add permanent type-colored line.
+    */
+
+    const lineColor =
+        pokemonTypeLineColors[
+            primaryType
+        ];
+
+
+    createPermanentLine(
+        solvedCells,
+        "solved-line",
+        lineColor
+    );
+
+
+    removeSelectionLine();
+} 
+
+/* =========================================================
+   CLEAR CURRENT SELECTION
+========================================================= */
+
+function clearSelection() {
+
+    selectedCells.forEach(cell => {
+
+        cell.classList.remove("selected");
+
+    });
+
+
+    selectedCells = [];
+
+    updateCurrentWord();
+
+    removeSelectionLine();
+}
+
+function removeSelectionLine() {
+
+    const selectionLine =
+        connectionLines.querySelector(
+            ".selection-line"
+        );
+
+
+    if (selectionLine) {
+
+        selectionLine.remove();
+
+    }
+}
+/* =========================================================
+   UPDATE FOUND WORD LIST
+========================================================= */
+
+function updateFoundWords() {
+
+    foundWordsElement.innerHTML = "";
+
+
+    if (foundWords.size === 0) {
+
+        const message =
+            document.createElement("p");
+
+        message.classList.add("empty-message");
+
+        message.textContent =
+            "No words found yet.";
+
+        foundWordsElement.appendChild(message);
+
+    }
+
+
+    foundWords.forEach(word => {
+
+        const pill =
+            document.createElement("div");
+
+        pill.classList.add("word-pill");
+
+
+        if (word === puzzle.spangram) {
+
+            pill.classList.add(
+                "spangram-pill"
+            );
+
+        }
+
+
+        pill.textContent = word;
+
+        foundWordsElement.appendChild(pill);
+
+    });
+
+
+    const totalAnswers =
+        puzzle.words.length + 1;
+
+
+    progressElement.textContent =
+        `${foundWords.size} / ${totalAnswers} found`;
+
+}
+
+function useHint() {
+
+    if (availableHints <= 0) {
+        return;
+    }
+
+
+    /*
+       Get answers the player hasn't found.
+    */
+
+    const allAnswers = [
+        ...puzzle.words,
+        puzzle.spangram
+    ];
+
+
+    const unfoundAnswers =
+        allAnswers.filter(word =>
+            !foundWords.has(word)
+        );
+
+
+    if (unfoundAnswers.length === 0) {
+
+        messageElement.textContent =
+            "You've already found everything!";
+
+        return;
+    }
+
+
+    /*
+       For now, choose a random unfound answer.
+    */
+
+    const randomIndex =
+        Math.floor(
+            Math.random() *
+            unfoundAnswers.length
+        );
+
+
+    const hintWord =
+        unfoundAnswers[randomIndex];
+
+
+    /*
+       Find that word on the board.
+    */
+
+    const path =
+        findWordPath(hintWord);
+
+
+    if (!path) {
+
+        console.error(
+            `Could not find ${hintWord} in the puzzle.`
+        );
+
+        return;
+    }
+
+
+    /*
+       Highlight every letter belonging
+       to the answer.
+    */
+
+    path.forEach(position => {
+
+        const cell =
+            document.querySelector(
+                `.cell[data-row="${position.row}"][data-column="${position.column}"]`
+            );
+
+
+        if (cell) {
+            cell.classList.add("hint");
+        }
+
+    });
+
+
+    availableHints--;
+
+    updateHintDisplay();
+
+
+    messageElement.textContent =
+        "Hint revealed! These letters form one of the remaining answers.";
+
+}
+
+/* =========================================================
+   POKEDEX
+========================================================= */
+
+const POKEDEX_REGIONS = [
+    { name: "Kanto", start: 1, end: 151 },
+    { name: "Johto", start: 152, end: 251 },
+    { name: "Hoenn", start: 252, end: 386 },
+    { name: "Sinnoh", start: 387, end: 493 },
+    { name: "Unova", start: 494, end: 649 },
+    { name: "Kalos", start: 650, end: 721 },
+    { name: "Alola", start: 722, end: 809 },
+    { name: "Galar", start: 810, end: 905 },
+    { name: "Paldea", start: 906, end: 1025 }
+];
+
+const TYPE_COLORS = {
+    normal: "#A8A77A", fire: "#EE8130", water: "#6390F0",
+    electric: "#F7D02C", grass: "#7AC74C", ice: "#96D9D6",
+    fighting: "#C22E28", poison: "#A33EA1", ground: "#E2BF65",
+    flying: "#A98FF3", psychic: "#F95587", bug: "#A6B91A",
+    rock: "#B6A136", ghost: "#735797", dragon: "#6F35FC",
+    dark: "#705746", steel: "#B7B7CE", fairy: "#D685AD"
+};
+
+function renderPokedex() {
+    const discoveredByName = getDiscoveredPokemon();
+    const discoveredById = {};
+
+    Object.values(discoveredByName).forEach(pokemon => {
+        if (pokemon?.id) discoveredById[pokemon.id] = pokemon;
+    });
+
+    const discoveredTotal = Object.keys(discoveredById)
+        .map(Number)
+        .filter(id => id >= 1 && id <= 1025)
+        .length;
+
+    pokedexOverallElement.textContent =
+        `${discoveredTotal} / 1025 discovered`;
+
+    pokedexRegionsElement.innerHTML = "";
+
+    POKEDEX_REGIONS.forEach(region => {
+        const section = document.createElement("section");
+        section.classList.add("pokedex-region");
+
+        const regionTotal = region.end - region.start + 1;
+        let regionFound = 0;
+        for (let id = region.start; id <= region.end; id++) {
+            if (discoveredById[id]) regionFound++;
+        }
+
+        const heading = document.createElement("div");
+        heading.classList.add("pokedex-region-title");
+        heading.innerHTML =
+            `<h2>${region.name}</h2><span class="pokedex-count">${regionFound} / ${regionTotal}</span>`;
+        section.appendChild(heading);
+
+        const grid = document.createElement("div");
+        grid.classList.add("pokedex-grid");
+
+        for (let id = region.start; id <= region.end; id++) {
+            grid.appendChild(createPokedexEntry(id, discoveredById[id]));
+        }
+
+        section.appendChild(grid);
+        pokedexRegionsElement.appendChild(section);
+    });
+}
+
+function createPokedexEntry(id, pokemon) {
+    const entry = document.createElement("article");
+    entry.classList.add("pokedex-entry");
+
+    const number = document.createElement("div");
+    number.classList.add("pokedex-number");
+    number.textContent = `#${String(id).padStart(3, "0")}`;
+    entry.appendChild(number);
+
+    if (!pokemon) {
+        const unknown = document.createElement("div");
+        unknown.classList.add("pokedex-unknown");
+        unknown.textContent = "?";
+        entry.appendChild(unknown);
+
+        const name = document.createElement("div");
+        name.classList.add("pokedex-name");
+        name.textContent = "???";
+        entry.appendChild(name);
+        return entry;
+    }
+
+    entry.classList.add("discovered");
+    entry.style.setProperty(
+        "--type-color",
+        TYPE_COLORS[pokemon.primaryType] || "#999999"
+    );
+
+    if (pokemon.sprite) {
+        const image = document.createElement("img");
+        image.classList.add("pokedex-sprite");
+        image.src = pokemon.sprite;
+        image.alt = pokemon.displayName || pokemon.name;
+        image.loading = "lazy";
+        entry.appendChild(image);
+    }
+
+    const name = document.createElement("div");
+    name.classList.add("pokedex-name");
+    name.textContent = pokemon.displayName || pokemon.name;
+    entry.appendChild(name);
+
+    const type = document.createElement("div");
+    type.classList.add("pokedex-type");
+    type.textContent = (pokemon.types || []).join(" / ");
+    entry.appendChild(type);
+
+    return entry;
+}
+
+function openPokedex() {
+    renderPokedex();
+    gameView.classList.add("hidden");
+    headerView.classList.add("hidden");
+    pokedexView.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function closePokedex() {
+    pokedexView.classList.add("hidden");
+    gameView.classList.remove("hidden");
+    headerView.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderRules() {
+    const newRule = document.createElement("div");
+
+    newRule.id = "rule-box";
+    newRule.classList.add("hidden");
+    newRule.textContent = "How to Play!";
+
+    const ruleBox = document.querySelector('#howto-view');
+    ruleBox.appendChild(newRule);  
+}
+
+
+function openRules() {
+    renderRules();
+     gameView.classList.add("hidden");
+     headerView.classList.add("hidden");
+     howToPlayView.classList.remove("hidden");
+}
+
+function closeRules() {
+    howToPlayView.classList.add("hidden");
+    gameView.classList.remove("hidden");
+    headerView.classList.remove("hidden");
+}
+
+/* =========================================================
+   CHECK FOR WIN
+========================================================= */
+function showCompletedAlert() {
+    document.getElementById("completedAlert");
+    document.getElementById("completedAlert").classList.remove("hidden");
+}
+
+function closeCompletedAlert() {
+    document.getElementById("completedAlert").classList.add("hidden");
+}
+
+function checkWin() {
+
+    const totalAnswers =
+        puzzle.words.length + 1;
+
+
+    if (foundWords.size === totalAnswers) {
+
+
+        messageElement.textContent = "Puzzle complete! You found them all!";
+        
+        showCompletedAlert();
+
+    }
+
+}
+
+
+/* =========================================================
+   RESET GAME
+========================================================= */
+
+function resetGame() {
+
+    selectedCells = [];
+
+    foundWords.clear();
+
+    isDragging = false;
+
+    bonusWords.clear();
+
+    hintProgress = 0;
+
+    availableHints = 0;
+
+    connectionLines.innerHTML = "";
+
+    document
+        .querySelectorAll(".cell")
+        .forEach(cell => {
+
+            cell.className = "cell";
+
+        });
+
+
+    messageElement.textContent =
+        "Drag through neighboring letters to form a word.";
+
+
+    updateCurrentWord();
+
+    updateFoundWords();
+
+    updateHintDisplay();
+}
+
+
+
+/* =========================================================
+   BUTTON EVENTS
+========================================================= */
+
+submitButton.addEventListener(
+    "click",
+    submitWord
+);
+
+
+clearButton.addEventListener(
+    "click",
+    () => {
+
+        clearSelection();
+
+        messageElement.textContent =
+            "Selection cleared.";
+
+    }
+);
+
+
+resetButton.addEventListener(
+    "click",
+    resetGame
+);
+
+previousPuzzleButton.addEventListener(
+    "click",
+    () => {
+
+        loadPuzzle(currentPuzzleIndex - 1);
+
+    }
+);
+
+
+nextPuzzleButton.addEventListener(
+    "click",
+    () => {
+
+        loadPuzzle(currentPuzzleIndex + 1);
+
+    }
+);
+
+hintButton.addEventListener(
+    "click",
+    useHint
+);
+pokedexButton.addEventListener("click", openPokedex);
+backToGameButton.addEventListener("click", closePokedex);
+
+howToPlayButton.addEventListener("click", openRules);
+closeButton.addEventListener("click", closeRules);
+
+
+loginButton.addEventListener("click",  (event) => {
+  event.preventDefault(); 
+  window.location.href = 'http://127.0.0.1:5500/login.html'; });
+
+
+
+/* =========================================================
+   START GAME
+========================================================= */
+
+function startGame() {
+
+    // Show the puzzle immediately. The expanded hint bank loads
+    // in the background and is cached for later refreshes.
+    loadPuzzle(0);
+
+    loadHintWordBank().catch(error => {
+        console.error("Could not finish loading hint word bank:", error);
+    });
+
+}
+
+
+startGame();

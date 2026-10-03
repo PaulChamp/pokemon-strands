@@ -1,0 +1,349 @@
+let pokemonWordBank = []; 
+let pokemonApiNameMap = {};
+let hintWordBank = new Set();
+let hintWordCategories = {};
+let hintWordBankLoadPromise = null;
+
+const HINT_WORD_BANK_CACHE_KEY = "pokemonHintWordBankV2";
+const POKEMON_DATA_CACHE_KEY = "pokemonDataCacheV1";
+const DISCOVERED_POKEMON_KEY = "discoveredPokemonV1";
+
+/*
+    Converts API/display names into the same format used
+    by the letter board.
+
+    Examples:
+    "mr-mime"       -> "MRMIME"
+    "ho-oh"         -> "HOOH"
+    "Team Rocket"   -> "TEAMROCKET"
+*/
+function normalizePokemonWord(word) {
+    return String(word || "")
+        .toUpperCase()
+        .replace(/[^A-Z]/g, "");
+}
+
+function addHintWord(rawWord, category) {
+    const word = normalizePokemonWord(rawWord);
+
+    if (!word || word.length < 2) {
+        return;
+    }
+
+    hintWordBank.add(word);
+
+    if (!hintWordCategories[word]) {
+        hintWordCategories[word] = [];
+    }
+
+    if (!hintWordCategories[word].includes(category)) {
+        hintWordCategories[word].push(category);
+    }
+}
+
+/*
+    Categories PokéAPI does not expose as simple name lists.
+    These are kept locally so they work even if the API is down.
+*/
+const CURATED_HINT_WORDS = {
+    "Important NPC": [
+        "Red", "Blue", "Green", "Yellow", "Oak", "Daisy", "Bill", "Fuji",
+        "Brock", "Misty", "Surge", "Erika", "Koga", "Sabrina", "Blaine", "Giovanni",
+        "Lorelei", "Bruno", "Agatha", "Lance",
+        "Elm", "Ethan", "Lyra", "Silver", "Falkner", "Bugsy", "Whitney", "Morty",
+        "Chuck", "Jasmine", "Pryce", "Clair", "Will", "Karen",
+        "Birch", "Brendan", "May", "Wally", "Roxanne", "Brawly", "Wattson", "Flannery",
+        "Norman", "Winona", "Tate", "Liza", "Wallace", "Steven",
+        "Rowan", "Lucas", "Dawn", "Barry", "Roark", "Gardenia", "Maylene", "Crasher Wake",
+        "Fantina", "Byron", "Candice", "Volkner", "Cynthia", "Looker",
+        "Juniper", "Hilbert", "Hilda", "Cheren", "Bianca", "N", "Ghetsis", "Alder", "Iris",
+        "Cilan", "Chili", "Cress", "Lenora", "Burgh", "Elesa", "Clay", "Skyla", "Brycen", "Drayden",
+        "Sycamore", "Calem", "Serena", "Shauna", "Tierno", "Trevor", "Diantha", "Korrina",
+        "Viola", "Grant", "Ramos", "Clemont", "Valerie", "Olympia", "Wulfric", "Lysandre",
+        "Kukui", "Hau", "Lillie", "Gladion", "Lusamine", "Guzma", "Ilima", "Lana", "Kiawe",
+        "Mallow", "Sophocles", "Acerola", "Mina", "Hala", "Olivia", "Nanu", "Hapu",
+        "Magnolia", "Sonia", "Hop", "Leon", "Marnie", "Bede", "Milo", "Nessa", "Kabu",
+        "Bea", "Allister", "Opal", "Gordie", "Melony", "Piers", "Raihan", "Rose", "Oleana",
+        "Sada", "Turo", "Nemona", "Arven", "Penny", "Clavell", "Jacq", "Dendra", "Miriam",
+        "Katy", "Brassius", "Iono", "Kofu", "Larry", "Ryme", "Tulip", "Grusha", "Geeta", "Hassel",
+        "Rika", "Poppy", "Atticus", "Giacomo", "Mela", "Ortega", "Eri"
+    ],
+
+    "Trainer class": [
+        "Ace Trainer", "Aroma Lady", "Artist", "Backpacker", "Beauty", "Biker", "Bird Keeper",
+        "Black Belt", "Bug Catcher", "Burglar", "Camper", "Channeler", "Collector", "Cooltrainer",
+        "Cowgirl", "Cyclist", "Dancer", "Dragon Tamer", "Engineer", "Fisherman", "Gentleman",
+        "Guitarist", "Hex Maniac", "Hiker", "Idol", "Juggler", "Kindler", "Lass", "Ninja Boy",
+        "Parasol Lady", "Picnicker", "Pokefan", "Pokemon Breeder", "Pokemon Ranger", "Pokemon Trainer",
+        "Psychic", "Rich Boy", "Rocker", "Ruin Maniac", "Sailor", "School Kid", "Scientist",
+        "Skier", "Swimmer", "Tamer", "Twins", "Veteran", "Waiter", "Waitress", "Youngster",
+        "Team Rocket Grunt", "Team Magma Grunt", "Team Aqua Grunt", "Galactic Grunt", "Plasma Grunt",
+        "Flare Grunt", "Skull Grunt", "Aether Employee", "Macro Cosmos", "Team Star Grunt"
+    ],
+
+    "Evil organization": [
+        "Team Rocket", "Team Magma", "Team Aqua", "Team Galactic", "Team Plasma", "Neo Team Plasma",
+        "Team Flare", "Team Skull", "Aether Foundation", "Macro Cosmos", "Team Yell", "Team Star",
+        "Cipher", "Team Snagem", "Go Rock Squad", "Phobos Battalion"
+    ]
+};
+
+function seedCuratedHintWords() {
+    Object.entries(CURATED_HINT_WORDS).forEach(([category, words]) => {
+        words.forEach(word => addHintWord(word, category));
+    });
+}
+
+async function fetchNamedResource(endpoint) {
+    const response = await fetch(
+        `https://pokeapi.co/api/v2/${endpoint}?limit=10000`
+    );
+
+    if (!response.ok) {
+        throw new Error(`PokéAPI ${endpoint} error: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.results || [];
+}
+
+function restoreHintBankFromCache(cached) {
+    hintWordBank = new Set(cached.words || []);
+    hintWordCategories = cached.categories || {};
+    pokemonWordBank = cached.pokemonWords || [];
+    pokemonApiNameMap = cached.pokemonApiNameMap || {};
+}
+
+function saveHintBankToCache() {
+    localStorage.setItem(
+        HINT_WORD_BANK_CACHE_KEY,
+        JSON.stringify({
+            words: [...hintWordBank],
+            categories: hintWordCategories,
+            pokemonWords: pokemonWordBank,
+            pokemonApiNameMap
+        })
+    );
+}
+
+/*
+    Builds the large bonus-word bank used for hint progress.
+    The first load makes several small list requests, then the
+    entire result is cached in localStorage for future refreshes.
+*/
+async function loadHintWordBank() {
+    if (hintWordBankLoadPromise) {
+        return hintWordBankLoadPromise;
+    }
+
+    hintWordBankLoadPromise = (async () => {
+        seedCuratedHintWords();
+
+        const cached = localStorage.getItem(HINT_WORD_BANK_CACHE_KEY);
+
+        if (cached) {
+            try {
+                restoreHintBankFromCache(JSON.parse(cached));
+                console.log(`Loaded ${hintWordBank.size} hint words from cache.`);
+                return hintWordBank;
+            } catch (error) {
+                console.warn("Hint-word cache was invalid; rebuilding it.", error);
+            }
+        }
+
+        const resourceJobs = [
+            ["pokemon-species", "Pokémon"],
+            ["berry", "Berry"],
+            ["item", "Item"],
+            ["move", "Move"],
+            ["nature", "Nature"],
+            ["egg-group", "Egg group"],
+            ["type", "Type"],
+            ["stat", "Stat"],
+            ["location", "City/Town"]
+        ];
+
+        const results = await Promise.allSettled(
+            resourceJobs.map(async ([endpoint, category]) => {
+                const entries = await fetchNamedResource(endpoint);
+                return { endpoint, category, entries };
+            })
+        );
+
+        for (const result of results) {
+            if (result.status !== "fulfilled") {
+                console.warn("Could not load one hint-word category:", result.reason);
+                continue;
+            }
+
+            const { endpoint, category, entries } = result.value;
+
+            for (const entry of entries) {
+                const normalized = normalizePokemonWord(entry.name);
+
+                if (endpoint === "location") {
+                    const locationName = entry.name.toLowerCase();
+                    const isSettlement =
+                        locationName.includes("city") ||
+                        locationName.includes("town") ||
+                        locationName.includes("village");
+
+                    if (!isSettlement) {
+                        continue;
+                    }
+                }
+
+                addHintWord(entry.name, category);
+
+                if (endpoint === "berry") {
+                    addHintWord(`${entry.name} berry`, category);
+                }
+
+                if (endpoint === "pokemon-species") {
+                    pokemonWordBank.push(normalized);
+                    pokemonApiNameMap[normalized] = entry.name;
+                }
+            }
+        }
+
+        pokemonWordBank = [...new Set(pokemonWordBank)];
+        saveHintBankToCache();
+
+        console.log(`Built and cached ${hintWordBank.size} hint words.`);
+        return hintWordBank;
+    })();
+
+    return hintWordBankLoadPromise;
+}
+
+/* Backward-compatible name used by older script versions. */
+async function loadPokemonWordBank() {
+    await loadHintWordBank();
+    return pokemonWordBank;
+}
+
+/*
+  Checks if a word exists in the local English dictionary.
+*/
+function isNormalEnglishWord(word) {
+    return englishWordBank.has(
+        word.toUpperCase()
+    );
+}
+
+/*
+    Returns the category that make this word eligible.
+    Empty array = word does not count.
+*/
+async function getHintWordCategories(word) {
+    const normalized = normalizePokemonWord(word);
+
+    await loadHintWordBank();
+
+    //check the pokemon word bank first
+    if (hintWordBank.has(normalized)) {
+        return (
+            hintWordCategories[normalized] || ["Pokemon Term"]);
+        }
+
+    //Then check english bank, 4 letters +
+    if (normalized.length >= 4 && isNormalEnglishWord(normalized))
+
+    {
+        return ["English Word"];
+    }
+
+    return [];
+}
+
+function getPokemonDataCache() {
+    try {
+        return JSON.parse(localStorage.getItem(POKEMON_DATA_CACHE_KEY)) || {};
+    } catch {
+        return {};
+    }
+}
+
+function getDiscoveredPokemon() {
+    try {
+        return JSON.parse(localStorage.getItem(DISCOVERED_POKEMON_KEY)) || {};
+    } catch {
+        return {};
+    }
+}
+
+async function getPokemonData(name) {
+    const normalizedName = normalizePokemonWord(name);
+    const cache = getPokemonDataCache();
+
+    if (cache[normalizedName]) {
+        return cache[normalizedName];
+    }
+
+    /* Make sure special API slugs such as mr-mime are available. */
+    await loadHintWordBank();
+
+    const apiName =
+        pokemonApiNameMap[normalizedName] ||
+        String(name).toLowerCase();
+
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${apiName}`
+        );
+
+        if (!response.ok) {
+            throw new Error(`Could not find ${name}`);
+        }
+
+        const data = await response.json();
+        const types = [...data.types]
+            .sort((a, b) => a.slot - b.slot)
+            .map(entry => entry.type.name);
+
+        const pokemonData = {
+            id: data.id,
+            name: normalizedName,
+            displayName: data.name
+                .split("-")
+                .map(part => part.charAt(0).toUpperCase() + part.slice(1))
+                .join(" "),
+            primaryType: types[0] || null,
+            types,
+            sprite:
+                data.sprites.other?.["official-artwork"]?.front_default ||
+                data.sprites.front_default ||
+                null
+        };
+
+        cache[normalizedName] = pokemonData;
+        localStorage.setItem(POKEMON_DATA_CACHE_KEY, JSON.stringify(cache));
+        return pokemonData;
+    } catch (error) {
+        console.error(`Could not get Pokemon data for ${name}:`, error);
+        return null;
+    }
+}
+
+async function getPokemonPrimaryType(name) {
+    const data = await getPokemonData(name);
+    return data?.primaryType || null;
+}
+
+async function discoverPokemon(name) {
+    const normalizedName = normalizePokemonWord(name);
+    const discovered = getDiscoveredPokemon();
+
+    if (discovered[normalizedName]) {
+        return discovered[normalizedName];
+    }
+
+    const data = await getPokemonData(name);
+    if (!data || data.id < 1 || data.id > 1025) {
+        return null;
+    }
+
+    discovered[normalizedName] = data;
+    localStorage.setItem(DISCOVERED_POKEMON_KEY, JSON.stringify(discovered));
+    return data;
+}
