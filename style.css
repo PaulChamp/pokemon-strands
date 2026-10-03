@@ -614,6 +614,168 @@ header h1 {
     margin-right: 80px;
 }
 
+.all-puzzles{
+    padding: 21px 50px;
+
+    border: 1px solid #bbbbbb;
+    border-top-style: none;
+    border-bottom-style: none;
+    color: rgb(221, 244, 255);
+    background-color: #4d7186;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin-left: 80px;
+    margin-right: 80px; 
+}
+
+.kanto-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.johto-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.hoenn-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.sinnoh-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.unova-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.kalos-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.alola-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.galar-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+        margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+.paldea-button {
+    padding: 10px 12px;
+    border-top: 1px solid #4d7186;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
+    color: white;
+    background-color: #4d7186;
+    font-size: 28px;
+    cursor: pointer;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    
+}
+
 /* ------------------------------
    FOUND WORDS
 -------------------------------- */
@@ -927,38 +1089,127 @@ header h1 {
 /* ------------------------------
    POKEDEX
 -------------------------------- */
+.region-container {
+    width: 99%;
+    max-width: 1000px;
+    margin-bottom: 5px;
+    text-align: center;
+    background-color: #4d7186;
+}
 .hidden { display: none !important; }
+
 .pokedex-back {
-    margin-top: 12px; margin-bottom: 12px; padding: 9px 30px; border: 1px solid #bbbbbb;
-    border-radius: 8px; background: #ffffff; font-weight: bold; cursor: pointer; font-size: 16px;     margin-left: 80px;     margin-right: 80px;
+    margin-top: 12px; 
+    margin-bottom: 12px; 
+    padding: 9px 30px; 
+    border: 1px solid #bbbbbb;
+    border-radius: 8px; 
+    background: #ffffff; 
+    font-weight: bold; 
+    cursor: pointer; 
+    font-size: 16px; 
+    margin-left: 80px;     
+    margin-right: 80px;
+    position: sticky;
+    top: 0;
+}
+
+.pokedex-back-btn {
+    padding: 10px;
+    border: 1px solid black;
+    color: white;
+    border-radius: px;
+    background: #4d7186;
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+
+    cursor: pointer;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: 10px;
 }
 .pokedex-container { width: 100%; max-width: 1000px; margin: 0 auto; }
-.pokedex-header { text-align: center; margin-bottom: 28px; }
-.pokedex-header h1 { margin: 14px 0 6px; }
-.pokedex-region { margin-bottom: 34px; }
-.pokedex-region-title {
-    display: flex; justify-content: space-between; align-items: baseline;
-    border-bottom: 2px solid #222; padding-bottom: 8px; margin-bottom: 14px;
+
+.pokedex-header { text-align: center; 
+    margin-bottom: 28px; 
 }
-.pokedex-region-title h2 { margin: 0; }
-.pokedex-count { font-weight: bold; color: #666; }
+
+.pokedex-header h1 { 
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 48px;
+  margin: 14px 0 6px; 
+}
+.pokedex-region { 
+    margin-bottom: 34px; 
+}
+.pokedex-region-title {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: baseline;
+    border-bottom: 2px solid #222; 
+    padding-bottom: 8px; 
+    margin-bottom: 14px;
+}
+.pokedex-region-title h2 { 
+    margin: 0; 
+}
+.pokedex-count { 
+    font-weight: bold; 
+    color: #222; 
+}
 .pokedex-grid {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px;
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); 
+    gap: 10px;
 }
 .pokedex-entry {
-    min-height: 128px; border: 1px solid #dddddd; border-radius: 10px;
-    padding: 7px; text-align: center; background: #fafafa;
-    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    min-height: 128px; 
+    border: 1px solid #dddddd; 
+    border-radius: 10px;
+    padding: 7px; 
+    text-align: center;
+    background: #588199;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: space-between;
 }
-.pokedex-entry.discovered { border-top: 5px solid var(--type-color, #999); background: #fff; }
-.pokedex-number { font-size: 11px; color: #777; font-weight: bold; }
-.pokedex-sprite { width: 72px; height: 72px; object-fit: contain; image-rendering: auto; }
+.pokedex-entry.discovered {
+    border-top: 5px solid var(--type-color, #999); 
+    background: #fff; 
+}
+.pokedex-number { 
+    font-size: 11px; 
+    color: #222; 
+    font-weight: bold;
+ }
+.pokedex-sprite { 
+    width: 72px; 
+    height: 72px; 
+    object-fit: contain; 
+    image-rendering: auto; }
 .pokedex-unknown {
-    width: 72px; height: 72px; display: grid; place-items: center;
-    font-size: 30px; font-weight: bold; color: #cccccc;
+    width: 72px; 
+    height: 72px; 
+    display: grid; 
+    place-items: center;
+    font-size: 30px; 
+    font-weight: bold; 
+    color: #cccccc;
 }
-.pokedex-name { font-size: 11px; font-weight: bold; overflow-wrap: anywhere; }
-.pokedex-type { font-size: 10px; text-transform: uppercase; color: #666; }
+.pokedex-name { 
+    font-size: 11px; 
+    font-weight: bold; 
+    overflow-wrap: anywhere; }
+.pokedex-type { 
+    font-size: 10px; 
+    text-transform: uppercase; 
+    color: #666; }
+    
 @media (max-width: 500px) {
     .pokedex-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .pokedex-entry { min-height: 116px; padding: 5px; }
