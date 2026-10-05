@@ -101,6 +101,8 @@ const closeButton = document.getElementById("close-button");
 //const coolButton = document.getElementById("")
 
 const loginButton = document.getElementById("login-button");
+const allPuzzleBtn = document.getElementById("all-puzzles");
+const randomButton = document.getElementById("random-puzzle-button");
 
 function updateHintDisplay() {
 
@@ -1394,6 +1396,25 @@ nextPuzzleButton.addEventListener(
     }
 );
 
+const randomPuzzle = Math.floor(Math.random() * currentPuzzleIndex.length);
+function randomPuzzles() {
+  if (puzzles.length <= 1){
+        return;
+       }
+       let randomPuzzleIndex;
+       do {
+        randomPuzzleIndex = Math.floor(Math.random() * puzzles.length);
+       } while (
+        randomPuzzleIndex === currentPuzzleIndex );
+        loadPuzzle(randomPuzzleIndex)
+        console.log(`Loaded puzzle #${puzzles[randomPuzzleIndex].id}`);
+}
+randomButton.addEventListener(
+    "click", 
+ randomPuzzles
+    
+);
+
 hintButton.addEventListener(
     "click",
     useHint
@@ -1409,6 +1430,10 @@ loginButton.addEventListener("click",  (event) => {
   event.preventDefault(); 
   window.location.href = 'http://127.0.0.1:5500/login.html'; });
 
+allPuzzleBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.location.href = 'all-puzzles.html';}
+);
 
 
 /* =========================================================
