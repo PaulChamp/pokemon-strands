@@ -23,7 +23,7 @@
                 <button id="pokedex-button" class="pokedex-button">Pokedex</button>
                 <button id="howto-button" class="howto-button">How To Play</button>
                 <button id="random-puzzle-button" class="random-puzzle-button">Random Puzzle</button>
-                <button id="all-puzzles" class="all-puzzles">All Puzzles</button>
+                <button id="all-puzzles" class="all-puzzles" a href="all-puzzles.html">All Puzzles</button>
                 <button id="stats-button" class="stats-button">Stats</button>
                 </section>
             </header>
@@ -95,9 +95,7 @@
             <!-- Current selected word -->
             <section class="selection-section">
                 <div id="current-word">Select letters</div>
-                <p id="message">
-                    Drag through neighboring letters to form a word.
-                </p>
+
             </section>
 
             <!-- Buttons -->
@@ -120,9 +118,10 @@
             <div id="found-words">
                 <p class="empty-message">No words found yet.</p>
             </div>
-
+             <p id="message">
+                    Drag through neighboring letters to form a word.
+                </p>
         </aside>
-
     </div>
     </main>
 
@@ -184,7 +183,7 @@
     <div id="completedAlert" class="completedAlert hidden">
         <div class="completedAlert-box">
 
-            <h2>Puzzle Complete!</h2>
+            <h2 id="complete-msg">Puzzle Complete!</h2>
 
             <p>You Caught 'em all!</p>
             <p>Work towards completing your Pokedex!</p>
