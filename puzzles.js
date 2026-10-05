@@ -317,7 +317,7 @@ const puzzles = [
            ["E", "R", "S", "T", "O", "N"],
            ["L", "A", "K", "A", "M", "E"],
            ["W", "B", "A", "E", "U", "R"],
-           ["A", "R", "R", "L", "D", "A"],
+           ["A", "R", "R", "L", "A", "D"],
            ["E", "V", "C", "D", "O", "T"],
            ["E", "E", "E", "D", "E", "C"]
     ]
@@ -325,8 +325,177 @@ const puzzles = [
    },
 
 
+   {
+    id: 13,
 
-//        {
+    theme: "8 Times!?",
+    difficulty: "Medium",
+    spangram: "EEVEELUTIONS",
+
+    words: [
+        "FLAREON",
+        "JOLTEON",
+        "VAPOREON",
+        "LEAFEON",
+        "GLACEON"
+    ],
+
+    grid: [
+           ["C", "E", "O", "J", "E", "E"],
+           ["L", "A", "N", "O", "V", "N"],
+           ["G", "T", "L", "E", "E", "O"],
+           ["N", "E", "U", "L", "O", "E"],
+           ["O", "O", "T", "F", "P", "R"],
+           ["E", "N", "I", "L", "V", "A"],
+           ["F", "E", "O", "A", "R", "E"],
+           ["A", "L", "N", "S", "N", "O"]
+    ]
+
+   },
+
+      {
+    id: 14,
+
+    theme: "New & Newer",
+    difficulty: "Hard",
+    spangram: "EVOLVEWITHMOVE",
+
+    words: [
+        "DIPPLIN",
+        "DUNSPARCE",
+        "PRIMEAPE",
+        "YANMA",
+        "EEVEE"
+    ],
+
+    grid: [
+           ["E", "E", "D", "I", "P", "L"],
+           ["V", "O", "C", "R", "P", "I"],
+           ["M", "H", "T", "I", "A", "N"],
+           ["E", "V", "A", "W", "S", "P"],
+           ["E", "E", "M", "E", "V", "N"],
+           ["P", "E", "N", "A", "L", "U"],
+           ["R", "I", "P", "Y", "O", "D"],
+           ["M", "E", "A", "E", "V", "E"]
+    ]
+
+   },
+
+         {
+    id: 15,
+
+    theme: "Scared of the Dark",
+    difficulty: "Easy",
+    spangram: "PSYCHICTYPES",
+
+    words: [
+        "MEWTWO",
+        "SPOINK",
+        "UXIE",
+        "BEHEEYEM",
+        "RALTS",
+        "FLITTLE"
+    ],
+
+    grid: [
+           ["L", "E", "T", "L", "A", "P"],
+           ["T", "T", "S", "R", "S", "W"],
+           ["L", "I", "C", "Y", "E", "T"],
+           ["F", "M", "H", "M", "W", "S"],
+           ["E", "I", "E", "S", "O", "P"],
+           ["Y", "C", "I", "X", "E", "O"],
+           ["E", "E", "T", "U", "P", "I"],
+           ["H", "E", "B", "Y", "K", "N"]
+    ]
+
+   },
+            {
+    id: 16,
+
+    theme: "One Day Old",
+    difficulty: "Medium",
+    spangram: "BABYPOKEMON",
+
+    words: [
+        "TOXEL",
+        "RIOLU",
+        "TOGEPI",
+        "SMOOCHUM",
+        "WYNAUT",
+        "HAPPINY"
+    ],
+
+    grid: [
+           ["R", "U", "H", "O", "U", "T"],
+           ["I", "M", "C", "O", "A", "I"],
+           ["U", "O", "M", "Y", "N", "P"],
+           ["B", "L", "B", "S", "W", "E"],
+           ["E", "A", "P", "Y", "O", "G"],
+           ["M", "K", "O", "H", "A", "T"],
+           ["O", "X", "E", "L", "P", "Y"],
+           ["N", "O", "T", "P", "I", "N"]
+    ]
+
+   },
+   {
+    id: 17,
+
+    theme: "Like Lightning",   difficulty: "Medium",
+    spangram: "REALLYFAST",
+
+    words: [
+        "REGIELEKI",
+        "NINJASK",
+        "ZERAORA",
+        "ELECTRODE",
+        "ZACIAN"
+    ],
+
+    grid: [
+    ["E",	"D",	"O",	"L",	"S",	"T"],
+    ["C",	"T",	"R",	"E",	"E",	"A"],
+    ["E",	"N",	"G",	"I",	"K",	"F"],
+    ["L",	"A",	"E",	"I",	"Y",	"K"],
+    ["E",	"I",	"R",	"L",	"S",	"A"],
+    ["C",	"A",	"L",	"N",	"J",	"Z"],
+    ["A",	"E",	"N",	"I",	"E",	"R"],
+    ["Z",   "R",	"A",	"R",	"O",	"A"]
+    ]
+},
+{
+    id: 18,
+
+    theme: "Youngster Joey",
+    difficulty: "Hard",
+    spangram: "REGIONALRODENT",
+
+    words: [
+        "RATTATA",
+        "LECHONK",
+        "PATRAT",
+        "YUNGOOS",
+        "SKWOVET"
+    ],
+
+    grid: [
+           ["T", "E", "V", "O", "W", "K"],
+           ["A", "P", "H", "E", "L", "S"],
+           ["T", "O", "N", "C", "N", "A"],
+           ["R", "A", "G", "K", "O", "L"],
+           ["T", "E", "O", "I", "R", "O"],
+           ["R", "S", "U", "O", "G", "D"],
+           ["A", "Y", "T", "N", "T", "E"],
+           ["T", "A", "T", "A", "R", "N"]
+    ]
+
+   },
+
+
+
+
+
+
+       
 //        id: 6,
 
 //        theme: "",
