@@ -103,6 +103,7 @@ const closeButton = document.getElementById("close-button");
 const loginButton = document.getElementById("login-button");
 const allPuzzleBtn = document.getElementById("all-puzzles");
 const randomButton = document.getElementById("random-puzzle-button");
+const indexButton = document.getElementById("back-to-index");
 
 function updateHintDisplay() {
 
@@ -1077,6 +1078,14 @@ if (unfoundThemeWords.length > 0) {
         "Hint revealed! These letters form one of the remaining answers.";
 
 }
+/* =========================================================
+   ALL PUZZLES
+========================================================= */
+
+//function renderPuzzleBtns(){
+//    const puzzleID = {};
+//    const puzzleName = {};
+//}
 
 /* =========================================================
    POKEDEX
@@ -1154,10 +1163,7 @@ function renderPokedex() {
         
     });
 }
-        const regionButtons =
-    document.querySelectorAll(
-        "#region-container button"
-    );
+    const regionButtons = document.querySelectorAll("#region-container button");
 
 regionButtons.forEach(button => {
 
@@ -1432,9 +1438,11 @@ loginButton.addEventListener("click",  (event) => {
 
 allPuzzleBtn.addEventListener("click", (event) => {
     event.preventDefault();
-    window.location.href = 'all-puzzles.html';}
-);
+    window.location.href = 'all-puzzles.html';});
 
+//indexButton.addEventListener("click", (event) => {
+//    event.preventDefault();
+//    window.location.href = 'index.html'; });
 
 /* =========================================================
    START GAME
