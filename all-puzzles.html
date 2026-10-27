@@ -3,25 +3,53 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Blaka&family=Carter+One&family=Ceviche+One&family=Honk:MORF,SHLN@15,63.1&family=Jersey+10&family=Passero+One&family=Shojumaru&family=Stalinist+One&display=swap" rel="stylesheet">
     <title>All Strands Puzzles</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
+
 <body>
-    <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"> </h1>
-                    <section class="button-backs">
-                <button id="login-button" class="login-button" a href="login.html">Login</button>
-                <button id="back-to-index" class="back-to-index" a href="index.html">Back</button>
-                </section>
-    <h1>Puzzle Archive</h1>
+    <header class="header-row">
 
-    <div class="puzzle-container">
-        <h1>Select a puzzle</h1>
-        <section id="puzzle-picker" class="puzzle-picker"></section>
-    </div>
+        <h1 class="ceviche-one-regular">
 
-<script src="index.html"></script>
-<script src="puzzles.js"></script>
-<script src="pokemonAPI.js"></script>
-<script src="script.js"></script>
+            <img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon Strands">
+
+        </h1>
+
+
+        <section class="button-backs">
+
+            <button id="back-to-index" class="back-to-index">
+                Back
+            </button>
+
+        </section>
+
+    </header>
+
+
+
+    <main class="puzzle-container">
+
+        <h1>Puzzle Archive</h1>
+
+        <h3>Select a puzzle</h3>
+
+        <section id="puzzle-picker" class="puzzle-picker">
+                <!-- JS will create -->
+        </section>
+
+    </main>
+
+    <script src="puzzles.js"></script>
+
+    <script src="allPuzzles.js"></script>
+
 </body>
+
 </html>

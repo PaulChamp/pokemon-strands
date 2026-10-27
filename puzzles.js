@@ -8,22 +8,22 @@ const puzzles = [
 
         words: [
             "MEOWTH",
-            "CHIMCHAR",
-            "FALINKS",
-            "CINDERACE",
-            "DITTO",
+            "WAILMER",
+            "AMPHAROS",
+            "NACLSTACK",
+            "LUXIO",
             "ARBOK"
         ],
 
         grid: [
-            ["M", "E", "A", "R", "E", "D"],
+            ["M", "E", "A", "R", "E", "O"],
             ["O", "W", "T", "B", "P", "I"],
-            ["C", "H", "K", "O", "Y", "T"],
-            ["I", "E", "R", "T", "R", "T"],
-            ["N", "D", "A", "O", "A", "O"],
-            ["F", "A", "C", "N", "H", "C"],
-            ["L", "K", "E", "O", "I", "M"],
-            ["I", "N", "S", "M", "H", "C"]
+            ["N", "H", "K", "O", "Y", "X"],
+            ["A", "L", "T", "T", "A", "U"],
+            ["C", "S", "A", "O", "M", "L"],
+            ["W", "A", "C", "N", "H", "P"],
+            ["L", "I", "K", "O", "A", "O"],
+            ["M", "E", "R", "M", "R", "S"]
         ]
 
     },
@@ -32,7 +32,7 @@ const puzzles = [
         id: 2,
 
         theme: "Stay Grounded",
-        difficulty: "Medium",
+        difficulty: "Hard",
         spangram: "CANTLEARNFLY",
 
         words: [
@@ -191,72 +191,73 @@ const puzzles = [
        {
        id: 8,
 
-       theme: "Hawaii Changes", difficulty: "Easy", spangram: "ALOLANFORMS",
+       theme: "Hawaii Changes", difficulty: "Medium", spangram: "ALOLANFORMS",
 
        words: [
-           "GLOOM",
-           "WEEPINBELL",
-           "PANSAGE",
-           "NUZLEAF",
-            "EXEGGCUTE"
+           "EXEGGUTOR",
+           "NINETALES",
+           "DUGTRIO",
+           "MAROWAK",
+            "GOLEM"
        ],
 
        grid: [
-           ["`", "`", "E", "T", "U", "N"],
-           ["`", "`", "C", "U", "Z", "E"],
-           ["`", "`", "A", "S", "L", "A"],
-           ["`", "`", "F", "T", "O", "F"],
-           ["B", "L", "O", "O", "N", "E"],
-           ["E", "N", "I", "M", "W", "S"],
-           ["L", "E", "P", "E", "E", "A"],
-           ["L", "G", "A", "S", "N", "P"]
+           ["M", "E", "O", "G", "I", "N"],
+           ["O", "L", "E", "S", "N", "S"],
+           ["I", "R", "T", "L", "E", "M"],
+           ["R", "G", "U", "A", "T", "R"],
+           ["E", "O", "T", "D", "O", "K"],
+           ["X", "G", "U", "F", "A", "W"],
+           ["E", "O", "G", "N", "O", "R"],
+           ["A", "L", "L", "A", "A", "M"]
        ]
    },
 
    { 
     id: 9,
-    theme: "Head in the Clouds", difficulty: "Easy", spangram: "REGIONALBIRD",
+    theme: "Head in the Clouds", difficulty: "Hard", spangram: "REGIONALBIRD",
 
     words: [
-        "MUNNA",
-        "NIDORINO",
-        "NIDORINA",
-        "CLEFAIRY",
-        "JIGGLYPUFF"
+        "PIDGEY",
+        "STARLY",
+        "FLETCHLING",
+        "PIDOVE",
+        "ROOKIDEE"
     ],
 
     grid: [
-           ["'", "N", "M", "F", "F", "M"],
-           ["'", "I", "O", "U", "A", "U"],
-           ["'", "I", "O", "P", "N", "N"],
-           ["`", "A", "N", "Y", "G", "G"],
-           ["`", "E", "S", "L", "N", "I"],
-           ["L", "F", "T", "O", "I", "J"],
-           ["A", "I", "O", "D", "O", "R"],
-           ["Y", "R", "E", "N", "I", "N"]
+           ["D", "A", "N", "O", "I", "G"],
+           ["R", "L", "R", "L", "Y", "E"],
+           ["I", "B", "A", "H", "L", "R"],
+           ["I", "D", "T", "C", "I", "N"],
+           ["P", "G", "S", "T", "E", "G"],
+           ["R", "O", "E", "Y", "L", "E"],
+           ["O", "I", "P", "I", "F", "V"],
+           ["K", "D", "E", "E", "D", "O"]
     ]
 
    },
    { id: 10,
-    theme: "Sick of Water", difficulty: "Medium", spangram: "SUNSTONEEVO",
+    theme: "Sick of Water", difficulty: "Hard", spangram: "TEAMMAGMA",
 
     words: [
-        "GLOOM",
-        "SUNKERN",
-        "COTTONEE",
-        "PETILIL",
-        "HELIOPTILE"
+        "POOCHYENA",
+        "NUMEL",
+        "ZUBAT",
+        "BALTOY",
+        "CAMERUPT",
+        "CROBAT"
     ],
 
     grid: [
-           ["`", "R", "E", "P", "O", "I"],
-           ["`", "E", "L", "T", "L", "E"],
-           ["`", "K", "N", "I", "E", "E"],
-           ["`", "E", "E", "U", "H", "N"],
-           ["`", "L", "N", "S", "O", "T"],
-           ["O", "M", "O", "T", "O", "T"],
-           ["E", "L", "I", "S", "N", "C"],
-           ["P", "T", "I", "L", "S", "U"]
+           ["R", "O", "B", "C", "H", "E"],
+           ["C", "A", "O", "O", "Y", "N"],
+           ["A", "T", "P", "A", "A", "T"],
+           ["Y", "M", "M", "Z", "E", "C"],
+           ["O", "G", "M", "A", "U", "A"],
+           ["T", "L", "A", "T", "B", "M"],
+           ["A", "U", "M", "L", "E", "R"],
+           ["B", "N", "E", "T", "P", "U"]
     ]
 
    },
@@ -501,7 +502,57 @@ const puzzles = [
     ]
 
    },
+     { id: 20,
+    theme: "Sick of Land!",
+    difficulty: "Hard",
+    spangram: "TEAMAQUA",
 
+    words: [
+        "MIGHTYENA",
+        "CARVANHA",
+        "SHARPEDO",
+        "GOLBAT",
+        "POOCHYENA"
+    ],
+
+    grid: [
+           ["C", "A", "H", "A", "O", "A"],
+           ["M", "R", "N", "E", "D", "N"],
+           ["I", "V", "A", "P", "R", "E"],
+           ["G", "H", "S", "H", "A", "Y"],
+           ["Y", "T", "M", "A", "P", "H"],
+           ["N", "E", "A", "Q", "O", "C"],
+           ["A", "E", "T", "L", "U", "O"],
+           ["T", "A", "B", "G", "O", "A"]
+    ]
+
+   },
+     { id: 21,
+    theme: "Across the Board",
+    difficulty: "Hard",
+    spangram: "SIXHUNDREDS",
+
+    words: [
+        "CELEBI",
+        "JIRACHI",
+        "MANAPHY",
+        "SHAYMIN",
+        "VICTINI",
+        "MEW"
+    ],
+
+    grid: [
+           ["Y", "M", "I", "I", "M", "E"],
+           ["A", "H", "S", "N", "B", "W"],
+           ["S", "D", "E", "C", "L", "E"],
+           ["P", "H", "R", "E", "I", "T"],
+           ["A", "Y", "D", "N", "N", "C"],
+           ["N", "C", "A", "U", "I", "I"],
+           ["A", "H", "R", "H", "X", "V"],
+           ["M", "I", "I", "J", "I", "S"]
+    ]
+
+   },
 
 
 

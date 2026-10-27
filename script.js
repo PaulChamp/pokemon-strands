@@ -23,7 +23,11 @@ let hintProgress = 0;
 
 let availableHints = 0;
 
+let revealedHints = new Set();
+
 const WORDS_PER_HINT = 3;
+
+const PUZZLE_PROGRESS_KEY = "pokemonStrandsPuzzleProgressV1";
 
 const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
 
@@ -118,8 +122,330 @@ function updateHintDisplay() {
         availableHints === 0;
 
 }
+/* =========================================================
+   PUZZLE PROGRESS SAVE SYSTEM
+========================================================= */
 
-    function loadPuzzle(index) {
+
+/*
+    Get all saved puzzle progress.
+*/
+
+function getAllPuzzleProgress() {
+
+    try {
+
+        return JSON.parse(
+            localStorage.getItem(
+                PUZZLE_PROGRESS_KEY
+            )
+        ) || {};
+
+    } catch (error) {
+
+        console.error(
+            "Could not load puzzle progress:",
+            error
+        );
+
+        return {};
+    }
+}
+
+
+/*
+    Save the current puzzle.
+*/
+
+function savePuzzleProgress() {
+
+    const allProgress =
+        getAllPuzzleProgress();
+
+
+    allProgress[puzzle.id] = {
+
+        foundWords:
+            [...foundWords],
+
+        bonusWords:
+            [...bonusWords],
+
+        hintProgress:
+            hintProgress,
+
+        availableHints:
+            availableHints,
+
+        revealedHints:
+            [...revealedHints],
+
+        completed:
+            foundWords.size ===
+            puzzle.words.length + 1
+
+    };
+
+
+    localStorage.setItem(
+        PUZZLE_PROGRESS_KEY,
+        JSON.stringify(allProgress)
+    );
+
+
+    console.log(
+        `Saved progress for Puzzle #${puzzle.id}`
+    );
+}
+
+
+/*
+    Get saved data for the current puzzle.
+*/
+
+function getSavedPuzzleProgress() {
+
+    const allProgress =
+        getAllPuzzleProgress();
+
+
+    return (
+        allProgress[puzzle.id] ||
+        null
+    );
+}
+
+
+/*
+    Delete progress for the current puzzle.
+*/
+
+function clearSavedPuzzleProgress() {
+
+    const allProgress =
+        getAllPuzzleProgress();
+
+
+    delete allProgress[puzzle.id];
+
+
+    localStorage.setItem(
+        PUZZLE_PROGRESS_KEY,
+        JSON.stringify(allProgress)
+    );
+
+
+    console.log(
+        `Cleared progress for Puzzle #${puzzle.id}`
+    );
+}
+async function restorePuzzleProgress() {
+
+    const saved =
+        getSavedPuzzleProgress();
+
+
+    /*
+        No save exists for this puzzle.
+    */
+
+    if (!saved) {
+        return;
+    }
+
+
+    /*
+        Restore basic game state.
+    */
+
+    foundWords =
+        new Set(
+            saved.foundWords || []
+        );
+
+
+    bonusWords =
+        new Set(
+            saved.bonusWords || []
+        );
+
+
+    hintProgress =
+        saved.hintProgress || 0;
+
+
+    availableHints =
+        saved.availableHints || 0;
+
+
+    revealedHints =
+        new Set(
+            saved.revealedHints || []
+        );
+
+
+    /*
+        Restore solved answers.
+    */
+
+    for (const word of foundWords) {
+
+        const path =
+            findWordPath(word);
+
+
+        if (!path) {
+
+            console.warn(
+                `Could not restore path for ${word}`
+            );
+
+            continue;
+        }
+
+
+        const cells =
+            path
+                .map(position => {
+
+                    return document.querySelector(
+                        `.cell[data-row="${position.row}"][data-column="${position.column}"]`
+                    );
+
+                })
+                .filter(Boolean);
+
+
+        /*
+            Restore spangram.
+        */
+
+        if (word === puzzle.spangram) {
+
+            cells.forEach(cell => {
+
+                cell.classList.add(
+                    "spangram"
+                );
+
+            });
+
+
+            createPermanentLine(
+                cells,
+                "spangram-line"
+            );
+
+
+            continue;
+        }
+
+
+        /*
+            Restore Pokémon answer.
+        */
+
+        const pokemonData =
+            await getPokemonData(word);
+
+
+        const primaryType =
+            pokemonData?.primaryType;
+
+
+        cells.forEach(cell => {
+
+            cell.classList.add(
+                "found"
+            );
+
+
+            if (primaryType) {
+
+                cell.classList.add(
+                    `type-${primaryType}`
+                );
+
+            }
+
+        });
+
+
+        const lineColor =
+            pokemonTypeLineColors[
+                primaryType
+            ];
+
+
+        createPermanentLine(
+            cells,
+            "solved-line",
+            lineColor
+        );
+
+    }
+
+
+    /*
+        Restore revealed hint cells.
+    */
+
+    revealedHints.forEach(word => {
+
+        /*
+            Don't restore the hint highlight
+            if the player already solved it.
+        */
+
+        if (foundWords.has(word)) {
+            return;
+        }
+
+
+        const path =
+            findWordPath(word);
+
+
+        if (!path) {
+            return;
+        }
+
+
+        path.forEach(position => {
+
+            const cell =
+                document.querySelector(
+                    `.cell[data-row="${position.row}"][data-column="${position.column}"]`
+                );
+
+
+            if (cell) {
+
+                cell.classList.add(
+                    "hint"
+                );
+
+            }
+
+        });
+
+    });
+
+
+    /*
+        Refresh UI.
+    */
+
+    updateFoundWords();
+
+    updateHintDisplay();
+
+
+    console.log(
+        `Restored Puzzle #${puzzle.id}`
+    );
+}
+    async function loadPuzzle(index) {
 
     // Prevent invalid puzzle numbers
     if (index < 0 || index >= puzzles.length) {
@@ -178,8 +504,15 @@ function updateHintDisplay() {
 hintProgress = 0;
 
 availableHints = 0;
-
+revealedHints.clear();
 updateHintDisplay();
+
+/*
+    Restore saved progress if this puzzle
+    has been played before.
+*/
+
+await restorePuzzleProgress();
 }
 
 function findWordPath(word) {
@@ -705,6 +1038,9 @@ async function submitWord() {
 
         await markWordAsFound(true, word);
         foundWords.add(word);
+
+        savePuzzleProgress();
+
         messageElement.textContent = `Spangram found: ${word}!`;
         updateFoundWords();
         clearSelection();
@@ -722,6 +1058,9 @@ async function submitWord() {
         await markWordAsFound(false, word);
         await discoverPokemon(word);
         foundWords.add(word);
+
+        savePuzzleProgress();
+
         messageElement.textContent = `Found ${word}!`;
         updateFoundWords();
         clearSelection();
@@ -752,6 +1091,7 @@ const hintCategories = await getHintWordCategories(word);
                 `${word} found (${sourceLabel})! Hint progress: ${hintProgress}/${WORDS_PER_HINT}`;
         }
 
+        savePuzzleProgress();
         updateHintDisplay();
         clearSelection();
         return;
@@ -818,7 +1158,6 @@ async function markWordAsFound(
     /*
         NORMAL POKEMON ANSWER
     */
-
     const pokemonData =
         await getPokemonData(
             pokemonName
@@ -1030,7 +1369,7 @@ if (unfoundThemeWords.length > 0) {
     const hintWord =
         unfoundAnswers[randomIndex];
 
-
+    revealedHints.add(hintWord);
     /*
        Find that word on the board.
     */
@@ -1070,6 +1409,8 @@ if (unfoundThemeWords.length > 0) {
 
 
     availableHints--;
+
+    revealedHints.add(hintWord);
 
     updateHintDisplay();
 
@@ -1318,7 +1659,8 @@ function checkWin() {
 ========================================================= */
 
 function resetGame() {
-
+    clearSavedPuzzleProgress();
+    
     selectedCells = [];
 
     foundWords.clear();
@@ -1326,6 +1668,8 @@ function resetGame() {
     isDragging = false;
 
     bonusWords.clear();
+
+    revealedHints.clear();
 
     hintProgress = 0;
 
@@ -1351,20 +1695,30 @@ function resetGame() {
     updateFoundWords();
 
     updateHintDisplay();
+
+    closeConfirmReset();
+}
+function showConfirmReset() {
+    document.getElementById("confirmReset");
+    document.getElementById("confirmReset").classList.remove("hidden");
 }
 
+function closeConfirmReset() {
+    document.getElementById("confirmReset").classList.add("hidden");
+}
 
 
 /* =========================================================
    BUTTON EVENTS
 ========================================================= */
-
+if (submitButton){
 submitButton.addEventListener(
     "click",
     submitWord
 );
+}
 
-
+if (clearButton){
 clearButton.addEventListener(
     "click",
     () => {
@@ -1375,14 +1729,15 @@ clearButton.addEventListener(
             "Selection cleared.";
 
     }
-);
+);}
 
 
-resetButton.addEventListener(
+if (resetButton){ resetButton.addEventListener(
     "click",
-    resetGame
-);
+    showConfirmReset
+);}
 
+if (previousPuzzleButton){
 previousPuzzleButton.addEventListener(
     "click",
     () => {
@@ -1390,9 +1745,9 @@ previousPuzzleButton.addEventListener(
         loadPuzzle(currentPuzzleIndex - 1);
 
     }
-);
+);}
 
-
+if(nextPuzzleButton){
 nextPuzzleButton.addEventListener(
     "click",
     () => {
@@ -1400,7 +1755,7 @@ nextPuzzleButton.addEventListener(
         loadPuzzle(currentPuzzleIndex + 1);
 
     }
-);
+);}
 
 const randomPuzzle = Math.floor(Math.random() * currentPuzzleIndex.length);
 function randomPuzzles() {
@@ -1415,50 +1770,93 @@ function randomPuzzles() {
         loadPuzzle(randomPuzzleIndex)
         console.log(`Loaded puzzle #${puzzles[randomPuzzleIndex].id}`);
 }
+
+if (randomButton) {
 randomButton.addEventListener(
     "click", 
  randomPuzzles
-    
 );
-
+}
+if (hintButton) {
 hintButton.addEventListener(
     "click",
     useHint
-);
-pokedexButton.addEventListener("click", openPokedex);
+);}
+
+if (pokedexButton){
+pokedexButton.addEventListener(
+    "click", openPokedex);}
 //backToGameButton.addEventListener("click", closePokedex);
+if (howToPlayButton) {
+howToPlayButton.addEventListener(
+    "click", openRules);
+}
+if (closeButton) {
+closeButton.addEventListener(
+    "click", closeRules);
+}
 
-howToPlayButton.addEventListener("click", openRules);
-closeButton.addEventListener("click", closeRules);
+//loginButton.addEventListener("click",  (event) => {
+//  event.preventDefault(); 
+//  window.location.href = 'http://127.0.0.1:5500/login.html'; });
 
-
-loginButton.addEventListener("click",  (event) => {
-  event.preventDefault(); 
-  window.location.href = 'http://127.0.0.1:5500/login.html'; });
-
+if (allPuzzleBtn) {
 allPuzzleBtn.addEventListener("click", (event) => {
     event.preventDefault();
-    window.location.href = 'all-puzzles.html';});
-
-//indexButton.addEventListener("click", (event) => {
-//    event.preventDefault();
-//    window.location.href = 'index.html'; });
-
+    window.location.href = 'all-puzzles.html';});   
+}
+if (indexButton) {
+indexButton.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.location.href = 'index.html'; });
+}
 /* =========================================================
    START GAME
 ========================================================= */
 
 function startGame() {
 
-    // Show the puzzle immediately. The expanded hint bank loads
-    // in the background and is cached for later refreshes.
-    loadPuzzle(0);
+    /*
+        Check the URL for a puzzle.
+    */
 
-    loadHintWordBank().catch(error => {
-        console.error("Could not finish loading hint word bank:", error);
-    });
+    const urlParameters =
+        new URLSearchParams(
+            window.location.search);
+
+    const requestedPuzzle =
+        Number(
+            urlParameters.get("puzzle"));
+
+    /*
+        Make sure the requested puzzle actually exists.
+    */
+
+    let startingPuzzle = 0;
+
+    if (
+        Number.isInteger(requestedPuzzle) && requestedPuzzle >= 0 && requestedPuzzle < puzzles.length
+    ) 
+    {
+        startingPuzzle = requestedPuzzle;
+    }
+
+    /*
+        Load requested puzzle.
+    */
+
+    loadPuzzle(
+        startingPuzzle
+    );
+
+    loadHintWordBank()
+        .catch(error => {
+
+            console.error("Could not finish loading hint word bank:",
+                error
+            );
+        });
 
 }
-
 
 startGame();

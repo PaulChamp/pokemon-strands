@@ -273,56 +273,241 @@ function getDiscoveredPokemon() {
 }
 
 async function getPokemonData(name) {
-    const normalizedName = normalizePokemonWord(name);
-    const cache = getPokemonDataCache();
+
+    const normalizedName =
+        normalizePokemonWord(name);
+
+    const cache =
+        getPokemonDataCache();
+
+
+    /*
+        1. Check localStorage first.
+
+        This prevents us from repeatedly
+        requesting the same Pokémon.
+    */
 
     if (cache[normalizedName]) {
         return cache[normalizedName];
     }
 
-    /* Make sure special API slugs such as mr-mime are available. */
+
+    /*
+        Make sure our species-name map exists.
+    */
+
     await loadHintWordBank();
 
-    const apiName =
+
+    const speciesName =
         pokemonApiNameMap[normalizedName] ||
         String(name).toLowerCase();
 
-    try {
-        const response = await fetch(
-            `https://pokeapi.co/api/v2/pokemon/${apiName}`
-        );
 
-        if (!response.ok) {
-            throw new Error(`Could not find ${name}`);
+    try {
+
+        /*
+            2. Look up the SPECIES first.
+
+            This gives us the real National
+            Pokédex number and its varieties.
+        */
+
+        const speciesResponse =
+            await fetch(
+                `https://pokeapi.co/api/v2/pokemon-species/${speciesName}`
+            );
+
+
+        if (!speciesResponse.ok) {
+
+            throw new Error(
+                `Could not find species ${name}`
+            );
+
         }
 
-        const data = await response.json();
-        const types = [...data.types]
-            .sort((a, b) => a.slot - b.slot)
-            .map(entry => entry.type.name);
+
+        const speciesData =
+            await speciesResponse.json();
+
+
+        /*
+            3. Find the default variety.
+
+            For normal Pokémon this is just
+            the normal Pokémon.
+
+            For Pokémon with multiple forms,
+            this gives us the default form.
+        */
+
+        const defaultVariety =
+            speciesData.varieties.find(
+                variety =>
+                    variety.is_default
+            );
+
+
+        if (!defaultVariety) {
+
+            throw new Error(
+                `No default form found for ${name}`
+            );
+
+        }
+
+
+        /*
+            4. Load the actual Pokémon/form.
+
+            This resource contains:
+            - types
+            - sprites
+            - form information
+        */
+
+        const pokemonResponse =
+            await fetch(
+                defaultVariety.pokemon.url
+            );
+
+
+        if (!pokemonResponse.ok) {
+
+            throw new Error(
+                `Could not load default form for ${name}`
+            );
+
+        }
+
+
+        const data =
+            await pokemonResponse.json();
+
+
+        /*
+            5. Sort its types.
+
+            Slot 1 becomes the primary type.
+        */
+
+        const types =
+            [...data.types]
+
+                .sort(
+                    (a, b) =>
+                        a.slot - b.slot
+                )
+
+                .map(
+                    entry =>
+                        entry.type.name
+                );
+
+
+        /*
+            6. Build the object used by
+            script.js and the Pokédex.
+        */
 
         const pokemonData = {
-            id: data.id,
-            name: normalizedName,
-            displayName: data.name
-                .split("-")
-                .map(part => part.charAt(0).toUpperCase() + part.slice(1))
-                .join(" "),
-            primaryType: types[0] || null,
+
+            /*
+                IMPORTANT:
+
+                Use speciesData.id instead of
+                data.id.
+
+                This guarantees we store the
+                National Pokédex number rather
+                than a form-specific ID.
+            */
+
+            id:
+                speciesData.id,
+
+            name:
+                normalizedName,
+
+            /*
+                Use the species name for display.
+
+                SHAYMIN stays "Shaymin"
+                instead of something such as
+                "Shaymin Land".
+            */
+
+            displayName:
+                speciesData.name
+
+                    .split("-")
+
+                    .map(
+                        part =>
+                            part
+                                .charAt(0)
+                                .toUpperCase()
+                            +
+                            part.slice(1)
+                    )
+
+                    .join(" "),
+
+            primaryType:
+                types[0] || null,
+
             types,
+
             sprite:
-                data.sprites.other?.["official-artwork"]?.front_default ||
-                data.sprites.front_default ||
+
+                data.sprites
+                    .other
+                    ?.["official-artwork"]
+                    ?.front_default
+
+                ||
+
+                data.sprites
+                    .front_default
+
+                ||
+
                 null
+
         };
 
-        cache[normalizedName] = pokemonData;
-        localStorage.setItem(POKEMON_DATA_CACHE_KEY, JSON.stringify(cache));
+
+        /*
+            7. Cache the completed result.
+        */
+
+        cache[normalizedName] =
+            pokemonData;
+
+
+        localStorage.setItem(
+            POKEMON_DATA_CACHE_KEY,
+            JSON.stringify(cache)
+        );
+
+
         return pokemonData;
-    } catch (error) {
-        console.error(`Could not get Pokemon data for ${name}:`, error);
-        return null;
+
     }
+
+    catch (error) {
+
+        console.error(
+            `Could not get Pokemon data for ${name}:`,
+            error
+        );
+
+        return null;
+
+    }
+
 }
 
 async function getPokemonPrimaryType(name) {

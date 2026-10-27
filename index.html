@@ -19,12 +19,12 @@
                 <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"> </h1>
                <!-- <p class="subtitle-ceviche-one-regular">A Pokemon word puzzle</p> -->
                 <section class="button-backs">
-                <button id="login-button" class="login-button" a href="login.html">Login</button>
+                <!-- <button id="login-button" class="login-button" a href="login.html">Login</button> -->
                 <button id="pokedex-button" class="pokedex-button">Pokedex</button>
                 <button id="howto-button" class="howto-button">How To Play</button>
                 <button id="random-puzzle-button" class="random-puzzle-button">Random Puzzle</button>
                 <button id="all-puzzles" class="all-puzzles" a href="all-puzzles.html">All Puzzles</button>
-                <button id="stats-button" class="stats-button">Stats</button>
+                <!-- <button id="stats-button" class="stats-button">Stats</button> -->
                 </section>
             </header>
     <main class="game-container">
@@ -35,7 +35,7 @@
 
 
             <section class="theme-section">
-                <p class="theme-label">TODAY'S THEME</p>
+                <p class="theme-label">THEME:</p>
                 <h2 id="theme">Loading...</h2>
                 <p class="difficulty-label">Difficulty:</p>
                 <h3 id="difficulty">Loading... </h3>
@@ -126,34 +126,191 @@
 
 
 
-    <main id="howto-view" class="howto-container hidden">
-        <section class="howto-header">
-                <div id="howtoplay-header">
-                <button id="close-button">← BACK</button>
-                <h1 id="howto-header">How to Play</h1>
-                <img src="UnownQuestion.png" id="question-image" alt="Unown '?'">   
-                </div> 
-        <div id="rule-box-one">
-            <p> Drag to create words. Find theme words to fill the board. </p>
-           <p>Theme words stay highlighted in the corresponding Pokemon's type when found.</p>
-           <p>Theme words fill the board entirely. No theme words overlap.</p>
-        </div>
-            <div id="rule-box-two">
-           <p>The spangram describes the puzzle's theme and touches two opposite sides of the board. It may be one or more words.
-                The spangram highlights in gold when found.</p>
-                <p>Example: The spanagram could be <span style="color: #f4cf62;">FIRE TYPE</span> and words would be; <span style="color: #EE8130;">MAGMAR, CHARMANDER, </span> <span style="color: #A6B91A;"> VOLCARONA </span>  etc.</p>
-                <p><img src="pkmn-strands-example.png" id="example-screenshot" alt="example screenshot"></p>
-            <br>
+<main id="howto-view" class="howto-container hidden">
+
+    <section class="howto-header">
+
+        <button id="close-button">
+            ← BACK
+        </button>
+
+        <div class="howto-title-row">
+
+            <div>
+                <p class="howto-eyebrow">Pokémon Strands Guide</p>
+
+                <h1 id="howto-header">
+                    How to Play
+                </h1>
             </div>
-            <div id="rule-box-three">
-            <p>Find non-theme words to get hints. </p>
-           <p> For every 3 non-theme words you find, you earn a hint. </p>
-           <p> Hints show the letters of a theme word. </p>
-                
-           </div>
-           
-        </section>
-    </main>
+
+            <img
+                src="UnownQuestion.png"
+                id="question-image"
+                alt="Unown question mark"
+            >
+
+        </div>
+
+    </section>
+
+
+    <section class="howto-content">
+
+
+        <!-- BASIC RULES -->
+
+        <article class="howto-card">
+
+            <div class="howto-card-number">
+                1
+            </div>
+
+            <div class="howto-card-content">
+
+                <h2>
+                    Find the Theme Words
+                </h2>
+
+                <p>
+                    Drag through neighboring letters to create words.
+                    Find every Pokémon that matches the puzzle's theme.
+                </p>
+
+                <p>
+                    When a theme word is found, its letters stay
+                    highlighted using that Pokémon's primary type color.
+                </p>
+
+                <p>
+                    Theme words completely fill the board and never
+                    overlap one another.
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- SPANGRAM -->
+
+        <article class="howto-card howto-card-spangram">
+
+            <div class="howto-card-number">
+                2
+            </div>
+
+            <div class="howto-card-content">
+
+                <h2>
+                    Find the Spangram
+                </h2>
+
+                <p>
+                    The spangram describes the puzzle's overall theme
+                    and connects two opposite sides of the board.
+                </p>
+
+                <p>
+                    It may contain one or more words and highlights
+                    in gold when discovered.
+                </p>
+
+
+                <div class="howto-example-text">
+
+                    <strong>Example</strong>
+
+                    <p>
+                        The spangram could be
+                        <span class="example-spangram">
+                            FIRE TYPE
+                        </span>
+                        with Pokémon such as
+                        <span class="example-fire">
+                            MAGMAR
+                        </span>,
+                        <span class="example-fire">
+                            CHARMANDER
+                        </span>
+                        and
+                        <span class="example-bug">
+                            VOLCARONA
+                        </span>.
+                    </p>
+
+                </div>
+
+
+                <div class="howto-example-image">
+
+                    <img
+                        src="pkmn-strands-example.png"
+                        id="example-screenshot"
+                        alt="Example Pokémon Strands puzzle"
+                    >
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- HINTS -->
+
+        <article class="howto-card">
+
+            <div class="howto-card-number">
+                3
+            </div>
+
+            <div class="howto-card-content">
+
+                <h2>
+                    Earn Hints
+                </h2>
+
+                <p>
+                    Finding valid non-theme words increases your
+                    hint progress.
+                </p>
+
+                <div class="hint-rule">
+
+                    <span class="hint-number">
+                        3
+                    </span>
+
+                    <span>
+                        non-theme words
+                    </span>
+
+                    <span class="hint-arrow">
+                        →
+                    </span>
+
+                    <span>
+                        One hint
+                    </span>
+
+                </div>
+
+                <p>
+                    Using a hint highlights every letter belonging
+                    to one remaining theme word.
+                </p>
+
+            </div>
+
+        </article>
+
+        <button id="close-button">
+            ← BACK
+        </button>
+    </section>
+
+</main>
 
     <main id="pokedex-view" class="pokedex-container hidden">
         <section class="pokedex-header">
@@ -188,6 +345,16 @@
             <button onclick="closeCompletedAlert()" >Cool</button>
         </div>
     </div>
+
+     <!--Reset Puzzle Confirmation-->
+     <div id="confirmReset" class="confirmReset hidden">
+        <div class="confirmReset-box">
+            <h2 id="confirmReset-msg">Are you sure you want to reset this puzzle?</h2>
+            <p>Doing so will erase this puzzle's save data.</p>
+            <button onclick="closeConfirmReset()">No</button>
+            <button onclick="resetGame()">Yes</button>
+        </div>
+     </div>
 
 <script src="englishWords-part1.js"></script>
 <script src="englishWords-part2.js"></script>

@@ -66,11 +66,20 @@ body {
 
 .button-backs {
     background-color: #4d7186;
+     display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(260px, 1fr)
+        );
+
+    gap: 20px;
 }
 
 #pokemon-logo {
-    width: 350px;
-    height: 150px;
+    width: 400px;
+    height: 200px;
 }
 
 header {
@@ -190,7 +199,7 @@ font-family: "Carter One", system-ui;
 }
 
 .puzzle-navigation button:hover:not(:disabled) {
-    background-color: #f2f2f2;
+    background-color: #4d7186;
 }
 
 .puzzle-navigation button:disabled {
@@ -380,7 +389,7 @@ font-family: "Carter One", system-ui;
 }
 
 .cell.type-electric {
-    background-color: #F7D02C;
+    background-color: #e2e046;
     border-color: #C5A315;
 }
 
@@ -458,7 +467,7 @@ font-family: "Carter One", system-ui;
 /* Spangram */
 
 .cell.spangram {
-    background-color: #f4cf62;
+    background-color: #e9c455;
     border-color: #d5aa28;
 }
 
@@ -519,7 +528,7 @@ font-family: "Carter One", system-ui;
 }
 
 .controls button:hover {
-    background-color: #f2f2f2;
+    background-color: #4d7186;
 }
 
 #submit-button {
@@ -531,42 +540,51 @@ font-family: "Carter One", system-ui;
 
 #submit-button:hover {
     background-color: #444444;
+    transform: translateY(-2px);
 }
 
 .pokedex-button {
-    padding: 22px 50px;
+    padding: 20px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
-    border-bottom-style: none;
+
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
-    font-size: 16px;
-    font-weight: bold;
-
+    font-size: 20px;
     cursor: pointer;
 
-    margin-left: 80px;
-    margin-right: 80px;   
+    font-family: "Carter One", system-ui;
+    margin-left:auto;
+    margin-right: auto;  
+}
+
+.pokedex-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
 }
 
 #howto-button {
-    padding: 21px 50px;
+    padding: 20px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
-    border-bottom-style: none;
+
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
-    font-size: 16px;
-    font-weight: bold;
-
+    font-size: 20px;
     cursor: pointer;
 
-    margin-left: 80px;
-    margin-right: 80px;
+    font-family: "Carter One", system-ui;
+    margin-left:auto;
+    margin-right: auto;  
+}
+
+#howto-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
 }
 
 .login-button {
@@ -587,55 +605,98 @@ font-family: "Carter One", system-ui;
     margin-right: 80px;
 }
 
-.random-puzzle-button {
-    padding: 21px 50px;
+.back-to-index{
+    padding: 20px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
     border-bottom-style: none;
+
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
-    font-size: 16px;
-    font-weight: bold;
-
+    font-size: 20px;
     cursor: pointer;
-    margin-left: 80px;
-    margin-right: 80px;
+
+    font-family: "Carter One", system-ui;
+  
 }
+
+.back-to-index:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
+
+
+.random-puzzle-button {
+    padding: 20px;
+
+    border: 1px solid #bbbbbb;
+
+    border-bottom-style: none;
+    
+    color: rgb(221, 244, 255);
+    background-color: #4d7186;
+
+    font-size: 20px;
+    cursor: pointer;
+
+    font-family: "Carter One", system-ui;
+    margin-left:auto;
+    margin-right: auto;  
+}
+
+.random-puzzle-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
+
 
 .stats-button {
-    padding: 21px 50px;
+    padding: 20px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
     border-bottom-style: none;
+
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
-    font-size: 16px;
-    font-weight: bold;
-
+    font-size: 20px;
     cursor: pointer;
-    margin-left: 80px;
-    margin-right: 80px;
+
+    font-family: "Carter One", system-ui;
+    margin-left:auto;
+    margin-right: auto;  
 }
 
+.stats-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
+
+
 .all-puzzles{
-    padding: 21px 50px;
+    padding: 20px;
 
     border: 1px solid #bbbbbb;
-    border-top-style: none;
+
     border-bottom-style: none;
+
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
-    font-size: 16px;
-    font-weight: bold;
-
+    font-size: 20px;
     cursor: pointer;
-    margin-left: 80px;
-    margin-right: 80px; 
+
+    font-family: "Carter One", system-ui;
+    margin-left:auto;
+    margin-right: auto;  
+}
+
+.all-puzzles:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
 }
 
 .kanto-button {
@@ -652,7 +713,11 @@ font-family: "Carter One", system-ui;
     font-family: "Jersey 10", sans-serif;
     font-weight: 400;
     font-style: normal;
-    
+}
+
+.kanto-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
 }
 .johto-button {
     padding: 10px 12px;
@@ -670,6 +735,11 @@ font-family: "Carter One", system-ui;
     font-style: normal;
     
 }
+
+.johto-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
 .hoenn-button {
     padding: 10px 12px;
     border-top: 1px solid #4d7186;
@@ -686,6 +756,11 @@ font-family: "Carter One", system-ui;
     font-style: normal;
     
 }
+
+.hoenn-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
 .sinnoh-button {
     padding: 10px 12px;
     border-top: 1px solid #4d7186;
@@ -700,7 +775,14 @@ font-family: "Carter One", system-ui;
     font-family: "Jersey 10", sans-serif;
     font-weight: 400;
     font-style: normal;
-    
+}
+.sinnoh-button:hover {
+
+    background-color:
+        #5d859c;
+
+    transform:
+        translateY(-2px);
 }
 .unova-button {
     padding: 10px 12px;
@@ -718,6 +800,11 @@ font-family: "Carter One", system-ui;
     font-style: normal;
     
 }
+
+.unova-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
 .kalos-button {
     padding: 10px 12px;
     border-top: 1px solid #4d7186;
@@ -733,6 +820,11 @@ font-family: "Carter One", system-ui;
     font-weight: 400;
     font-style: normal;
     
+}
+
+.kalos-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
 }
 .alola-button {
     padding: 10px 12px;
@@ -750,6 +842,11 @@ font-family: "Carter One", system-ui;
     font-style: normal;
     
 }
+
+.galar-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
 .galar-button {
     padding: 10px 12px;
     border-top: 1px solid #4d7186;
@@ -766,6 +863,11 @@ font-family: "Carter One", system-ui;
     font-style: normal;
     
 }
+
+.paldea-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
+}
 .paldea-button {
     padding: 10px 12px;
     border-top: 1px solid #4d7186;
@@ -781,6 +883,11 @@ font-family: "Carter One", system-ui;
     font-weight: 400;
     font-style: normal;
     
+}
+
+.alola-button:hover{
+    background-color:#5d859c;
+    transform: translateY(-2px);
 }
 
 /* ------------------------------
@@ -839,7 +946,48 @@ font-family: "Carter One", system-ui;
     color: #ffffff;
     font-size: 14px;
 }
+/* ------------------------------
+   Reset Confirmation POPUP
+-------------------------------- */
+.confirmReset {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
 
+    display: flex;
+
+    z-index: 9999;
+}
+
+.confirmReset-box {
+    background-color: white;
+    padding:  30px 35px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+}
+
+.confirmReset-box h2{
+    margin-top: 0;
+}
+.confirmReset-box button {
+    margin-top: 15px;
+
+    padding: 10px 20px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #4d7186;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+}
 /* ------------------------------
    Completed POPUP
 -------------------------------- */
@@ -911,7 +1059,7 @@ font-family: "Carter One", system-ui;
 
 .hint-section {
     max-width: 430px;
-
+    font-family: "Carter One", system-ui;
     margin: 0 auto 20px;
 
     display: flex;
@@ -923,7 +1071,7 @@ font-family: "Carter One", system-ui;
     border: 1px solid #dddddd;
     border-radius: 10px;
 
-    background-color: #fafafa;
+    background-color: #7cc8fc;
 }
 
 .hint-info {
@@ -961,6 +1109,297 @@ font-family: "Carter One", system-ui;
     animation: hintPulse 0.5s ease;
 }
 
+/* ------------------------------
+   Puzzle Archive
+-------------------------------- */
+.puzzle-container {
+    width: min(1100px, 92%);
+    margin: 0 auto;
+    text-align: center;
+}
+
+
+/* Main archive title */
+
+.puzzle-container > h1 {
+    font-family: "Jersey 10", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 50px;
+
+    margin-bottom: 5px;
+}
+
+
+/* Subtitle */
+
+.puzzle-container > h2 {
+    font-family: "Carter One", system-ui;
+    font-size: 20px;
+    font-weight: 400;
+
+    margin-top: 0;
+    margin-bottom: 25px;
+
+    opacity: 0.75;
+}
+
+.puzzle-picker {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(260px, 1fr)
+        );
+
+    gap: 20px;
+
+    width: 100%;
+
+    padding: 10px 0 40px;
+
+    font-family:
+        "Carter One",
+        system-ui;
+}
+
+.puzzle-card {
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 280px;
+
+    border: 2px solid #000000;
+
+    background-color: #7cc8fc;
+
+    padding: 18px;
+
+    border-radius: 20px;
+
+    text-align: left;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+.puzzle-card:hover {
+
+    transform:
+        translateY(-4px);
+
+    box-shadow:
+        0 8px 0 rgba(0, 0, 0, 0.18);
+}
+.puzzle-card-header {
+
+    display: flex;
+
+    justify-content:
+        space-between;
+
+    align-items: center;
+
+    gap: 10px;
+}
+.puzzle-card-number {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    opacity: 0.75;
+}
+.puzzle-status {
+
+    padding:
+        5px 10px;
+
+    border-radius:
+        999px;
+
+    border:
+        2px solid #000;
+
+    font-size:
+        11px;
+
+    text-transform:
+        uppercase;
+
+    letter-spacing:
+        0.5px;
+}
+
+.status-completed {
+
+    background-color:
+        #8de68d;
+}
+
+
+.status-in-progress {
+
+    background-color:
+        #ffe36e;
+}
+
+
+.status-not-started {
+
+    background-color:
+        #e2e2e2;
+}
+
+.difficulty-easy {
+    background-color: #77bdfb;
+}
+
+.difficulty-medium {
+    background-color: #f4a340;
+}
+
+.difficulty-hard {
+    background-color: #ef6461;
+}
+.puzzle-card-theme {
+
+    font-family:
+        "Jersey 10",
+        sans-serif;
+
+    font-size:
+        34px;
+
+    font-weight:
+        400;
+
+    margin:
+        18px 0 12px;
+}
+.puzzle-card-info {
+
+    display: flex;
+
+    gap: 10px;
+
+    margin-bottom:
+        15px;
+}
+
+.puzzle-card-difficulty {
+    margin: 0;
+    padding: 5px 10px;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: bold;
+
+    border: 1px solid rgba(0, 0, 0, 0.35);
+}
+.puzzle-card-answer-count {
+
+    margin: 0;
+
+    padding:
+        5px 9px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            0.5
+        );
+
+    border-radius:
+        8px;
+
+    font-size:
+        12px;
+}
+
+.puzzle-progress-text {
+
+    margin:
+        auto 0 15px;
+
+    font-size:
+        13px;
+
+    opacity:
+        0.8;
+}
+
+/* ------------------------------
+   Play Button
+-------------------------------- */
+
+.puzzle-select {
+
+    width: 100%;
+
+    padding:
+        11px 15px;
+
+    border:
+        2px solid #000;
+
+    border-radius:
+        10px;
+
+    background:
+        white;
+
+    font-family:
+        "Carter One",
+        system-ui;
+
+    cursor:
+        pointer;
+
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease;
+}
+
+
+.puzzle-select:hover {
+
+    background-color:
+        #f4f4f4;
+
+    transform:
+        translateY(-2px);
+}
+
+
+/* ------------------------------
+   Mobile
+-------------------------------- */
+
+@media (
+    max-width: 600px
+) {
+
+    .puzzle-container > h1 {
+
+        font-size:
+            42px;
+    }
+
+
+    .puzzle-picker {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
 @keyframes hintPulse {
 
     0% {
@@ -1018,95 +1457,407 @@ font-family: "Carter One", system-ui;
 }
 
 /* ------------------------------
-   RULE BOX
+   HOW TO PLAY PAGE
 -------------------------------- */
-#howtoplay-header {
+
+.howto-container {
+    min-height: 100vh;
+
+    background-color: #e9f4fb;
+
+    padding-bottom: 60px;
+}
+
+
+/* ------------------------------
+   HEADER
+-------------------------------- */
+
+.howto-header {
     background-color: #4d7186;
-    max-height: 130px;
-    /*position: sticky;*/
-    top: 0;
-    text-align: center;
+
+    border-bottom: 3px solid #000;
+
+    padding: 18px 24px 24px;
+}
+
+
+#close-button {
+    padding: 8px 16px;
+
+    border: 2px solid #000;
+
+    border-radius: 8px;
+
+    background-color: #96c4df;
+
+    cursor: pointer;
+
+    font-family: "Jersey 10", sans-serif;
+
+    font-size: 24px;
+
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease;
+}
+
+
+#close-button:hover {
+    background-color: #afd6ec;
+
+    transform: translateY(-2px);
+}
+
+
+/* Header title area */
+
+.howto-title-row {
+    width: min(900px, 92%);
+
+    margin: 18px auto 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 25px;
+}
+
+
+.howto-eyebrow {
+    margin: 0 0 4px;
+
+    font-family: "Carter One", system-ui;
+
+    font-size: 14px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1px;
+
+    opacity: 0.75;
 }
 
 
 #howto-header {
-    text-align: center;
-    text-decoration: underline;
-    color: #020202;
-      font-family: "Carter One", system-ui;
-  font-weight: 400;
-  font-style: normal;
+    margin: 0;
 
+    font-family: "Jersey 10", sans-serif;
+
+    font-size: 58px;
+
+    font-weight: 400;
+
+    color: #000;
 }
+
 
 #question-image {
-    transform: translate(1050px, -80px); 
-    display: flex; 
-    justify-content: space-between; 
-    align-items:first baseline;
-    width: 64px;
-    height: 64px;
+    width: 85px;
+
+    height: 85px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
 }
 
-#rule-box-one {
+
+/* ------------------------------
+   MAIN CONTENT
+-------------------------------- */
+
+.howto-content {
+    width: min(900px, 92%);
+
+    margin: 35px auto;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 24px;
+}
+
+
+/* ------------------------------
+   RULE CARDS
+-------------------------------- */
+
+.howto-card {
+    position: relative;
+
+    display: flex;
+
+    gap: 20px;
+
+    background-color: #ade1ff;
+
+    border: 2px solid #000;
+
+    border-radius: 18px;
+
+    padding: 24px;
+
+    text-align: left;
+
+    box-shadow:
+        0 6px 0 rgba(0, 0, 0, 0.15);
+
+    font-family: "Carter One", system-ui;
+}
+
+
+/* Number bubble */
+
+.howto-card-number {
+    width: 48px;
+
+    height: 48px;
+
+    min-width: 48px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border: 2px solid #000;
+
+    border-radius: 50%;
+
+    background-color: #75a8c5;
+
+    font-family: "Jersey 10", sans-serif;
+
+    font-size: 30px;
+}
+
+
+.howto-card-content {
+    width: 100%;
+}
+
+
+.howto-card-content h2 {
+    margin: 0 0 12px;
+
+    font-family: "Jersey 10", sans-serif;
+
+    font-size: 34px;
+
+    font-weight: 400;
+}
+
+
+.howto-card-content p {
+    line-height: 1.6;
+
+    margin: 8px 0;
+}
+
+
+/* ------------------------------
+   SPANGRAM CARD
+-------------------------------- */
+
+.howto-card-spangram {
+    border-color: #9b7b22;
+}
+
+
+.example-spangram {
+    color: #b58a0b;
+
+    font-weight: bold;
+}
+
+
+.example-fire {
+    color: #EE8130;
+
+    font-weight: bold;
+}
+
+
+.example-bug {
+    color: #7c9010;
+
+    font-weight: bold;
+}
+
+
+.howto-example-text {
+    margin-top: 18px;
+
+    padding: 14px 16px;
+
+    background-color: #f7f4e5;
+
+    border-left: 5px solid #d4af37;
+
+    border-radius: 8px;
+}
+
+
+/* ------------------------------
+   EXAMPLE IMAGE
+-------------------------------- */
+
+.howto-example-image {
+    margin-top: 20px;
+
     text-align: center;
-    border: 2px solid black;
-    background-color: #4d7186;
-    padding-left: 1px;
-    padding-right: 1px;
-    border-radius: 10px;
-    width: 50%;
-    margin: auto;
-  font-family: "Carter One", system-ui;
-  font-weight: 400;
-  font-style: normal;
 }
 
-#rule-box-two {
-      text-align: center;
-    border: 2px solid black;
-    background-color: #4d7186;
-    padding-left: 1px;
-    padding-right: 1px;
-    border-radius: 10px;
-    width: 50%;
-    margin: auto;
-      font-family: "Carter One", system-ui;
-  font-weight: 400;
-  font-style: normal;
-}
 
 #example-screenshot {
-    border: 1px solid black;
-    border-radius: 10px;
+    display: block;
+
+    width: 100%;
+
+    max-width: 650px;
+
+    margin: 0 auto;
+
+    border: 2px solid #000;
+
+    border-radius: 14px;
+
+    box-shadow:
+        0 5px 0 rgba(0, 0, 0, 0.15);
 }
 
-#rule-box-three {
-      text-align: center;
-    border: 2px solid black;
-    background-color: #4d7186;
-    padding-left: 1px;
-    padding-right: 1px;
-    border-radius: 10px;
-    width: 50%;
-    margin: auto;
-      font-family: "Carter One", system-ui;
-  font-weight: 400;
-  font-style: normal;
-}
 
-#close-button {
-    margin-top: 12px; 
-    padding: 9px 16px; 
-    border: 1px solid #000000;
-    cursor: pointer;
-    background: #96c4df;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    font-size: 24px;
+/* ------------------------------
+   HINT EXAMPLE
+-------------------------------- */
+
+.hint-rule {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    margin: 20px 0;
+
+    padding: 14px;
+
+    background-color: #b5e1f8;
+
+    border: 2px dashed #4d7186;
+
+    border-radius: 12px;
+
     text-align: center;
-    
+}
+
+
+.hint-number {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 38px;
+
+    height: 38px;
+
+    background-color: #96c4df;
+
+    border: 2px solid #000;
+
+    border-radius: 50%;
+
+    font-family: "Jersey 10", sans-serif;
+
+    font-size: 26px;
+}
+
+
+.hint-arrow {
+    font-size: 24px;
+
+    font-weight: bold;
+}
+
+
+/* ------------------------------
+   MOBILE
+-------------------------------- */
+
+@media (max-width: 650px) {
+
+    .howto-header {
+        padding:
+            14px 16px 20px;
+    }
+
+
+    .howto-title-row {
+        align-items:
+            flex-end;
+    }
+
+
+    #howto-header {
+        font-size:
+            44px;
+    }
+
+
+    #question-image {
+        width:
+            64px;
+
+        height:
+            64px;
+    }
+
+
+    .howto-card {
+        flex-direction:
+            column;
+
+        padding:
+            18px;
+    }
+
+
+    .howto-card-number {
+        width:
+            42px;
+
+        height:
+            42px;
+
+        min-width:
+            42px;
+
+        font-size:
+            26px;
+    }
+
+
+    .howto-card-content h2 {
+        font-size:
+            30px;
+    }
+
+
+    .hint-rule {
+        flex-wrap:
+            wrap;
+    }
+
 }
 
 
@@ -1154,6 +1905,15 @@ font-family: "Carter One", system-ui;
     margin-right: 10px;
     margin-bottom: 10px;
 }
+.pokedex-back-btn:hover {
+
+    background-color:
+        #5d859c;
+
+    transform:
+        translateY(-2px);
+}
+
 .pokedex-container { width: 100%; max-width: 1000px; margin: 0 auto; }
 
 .pokedex-header { text-align: center; 
@@ -1177,6 +1937,7 @@ font-family: "Carter One", system-ui;
     border-bottom: 2px solid #222; 
     padding-bottom: 8px; 
     margin-bottom: 14px;
+    font-family: "Carter One", system-ui;
 }
 .pokedex-region-title h2 { 
     margin: 0; 
