@@ -94,18 +94,19 @@
 
             </section>
 
-            <!-- Buttons -->
-            <section class="controls">
-                <button id="clear-button">Clear</button>
-                <button id="submit-button">Submit</button>
-                <button id="reset-button">Reset</button>
-            </section>
+
         </div>
 
     <!--Found Word-->
-        
-        <aside class="found-section">
 
+        <aside class="found-section">
+                        <!-- Buttons -->
+            <aside class="controls">
+               
+                <button id="submit-button">Submit</button>
+                 <button id="clear-button">Clear</button>
+
+                            </aside>
             <h3>Found Words:</h3>
             <section class="progress-section">
                         <span id="progress">0 / 7 found</span>
@@ -117,6 +118,7 @@
              <p id="message">
                     Drag through neighboring letters to form a word.
                 </p>
+                <button id="reset-button">Reset Puzzle</button>
         </aside>
     </div>
     </main>
@@ -131,25 +133,15 @@
     <section class="howto-header">
 
         <button id="close-button">
-            ← BACK
-        </button>
+            ← BACK</button>
 
         <div class="howto-title-row">
 
             <div>
                 <p class="howto-eyebrow">Pokémon Strands Guide</p>
-
-                <h1 id="howto-header">
-                    How to Play
-                </h1>
+                <h1 id="howto-header">How to Play</h1> 
             </div>
-
-            <img
-                src="UnownQuestion.png"
-                id="question-image"
-                alt="Unown question mark"
-            >
-
+            <img src="UnownQuestion.png" id="question-image" alt="Unown question mark">
         </div>
 
     </section>
@@ -162,33 +154,25 @@
 
         <article class="howto-card">
 
-            <div class="howto-card-number">
-                1
-            </div>
+            <div class="howto-card-number">1</div>
 
             <div class="howto-card-content">
 
                 <h2>
-                    Find the Theme Words
-                </h2>
+                    Find the Theme Words</h2>
 
                 <p>
                     Drag through neighboring letters to create words.
-                    Find every Pokémon that matches the puzzle's theme.
-                </p>
+                    Find every Pokémon that matches the puzzle's theme.</p>
 
                 <p>
                     When a theme word is found, its letters stay
-                    highlighted using that Pokémon's primary type color.
-                </p>
+                    highlighted using that Pokémon's primary type color. </p>
 
                 <p>
                     Theme words completely fill the board and never
-                    overlap one another.
-                </p>
-
+                    overlap one another.</p>
             </div>
-
         </article>
 
 
@@ -196,60 +180,39 @@
 
         <article class="howto-card howto-card-spangram">
 
-            <div class="howto-card-number">
-                2
-            </div>
+            <div class="howto-card-number"> 2 </div>
+
 
             <div class="howto-card-content">
 
                 <h2>
-                    Find the Spangram
-                </h2>
+                    Find the Spangram</h2>
 
                 <p>
                     The spangram describes the puzzle's overall theme
-                    and connects two opposite sides of the board.
-                </p>
+                    and connects two opposite sides of the board.</p>
 
                 <p>
                     It may contain one or more words and highlights
-                    in gold when discovered.
-                </p>
-
+                    in gold when discovered.</p>
 
                 <div class="howto-example-text">
 
                     <strong>Example</strong>
-
                     <p>
                         The spangram could be
-                        <span class="example-spangram">
-                            FIRE TYPE
-                        </span>
+                        <span class="example-spangram">FIRE TYPE</span>
                         with Pokémon such as
-                        <span class="example-fire">
-                            MAGMAR
-                        </span>,
-                        <span class="example-fire">
-                            CHARMANDER
-                        </span>
+                        <span class="example-fire">MAGMAR</span>,
+                        <span class="example-fire">CHARMANDER</span>
                         and
-                        <span class="example-bug">
-                            VOLCARONA
-                        </span>.
+                        <span class="example-bug">VOLCARONA</span>.
                     </p>
-
                 </div>
 
 
                 <div class="howto-example-image">
-
-                    <img
-                        src="pkmn-strands-example.png"
-                        id="example-screenshot"
-                        alt="Example Pokémon Strands puzzle"
-                    >
-
+                    <img src="pkmn-strands-example.png" id="example-screenshot" alt="Example Pokémon Strands puzzle">
                 </div>
 
             </div>
@@ -261,51 +224,32 @@
 
         <article class="howto-card">
 
-            <div class="howto-card-number">
-                3
-            </div>
+            <div class="howto-card-number">3</div>
 
             <div class="howto-card-content">
 
-                <h2>
-                    Earn Hints
-                </h2>
+                <h2> Earn Hints </h2>
 
-                <p>
-                    Finding valid non-theme words increases your
-                    hint progress.
-                </p>
+                <p> Finding valid non-theme words increases yourhint progress. </p>
 
                 <div class="hint-rule">
 
-                    <span class="hint-number">
-                        3
-                    </span>
+                    <span class="hint-number"> 3 </span>
+                        
+                    <span>  non-theme words </span>
 
-                    <span>
-                        non-theme words
-                    </span>
-
-                    <span class="hint-arrow">
-                        →
-                    </span>
-
-                    <span>
-                        One hint
-                    </span>
+                    <span class="hint-arrow"> →</span>
+                    
+                    <span>One hint</span>
 
                 </div>
 
-                <p>
-                    Using a hint highlights every letter belonging
-                    to one remaining theme word.
-                </p>
-
+                <p> Using a hint highlights every letter belonging
+                    to one remaining theme word.</p>
             </div>
-
         </article>
 
-        <button id="close-button">
+        <button id="close-button-btm">
             ← BACK
         </button>
     </section>
@@ -330,8 +274,13 @@
         <button data-region="paldea" class="paldea-button">Paldea</button>
         </div>
         <div id="pokedex-regions"></div>
-    </main>
 
+    </main>
+        <div id="info-box" class="info-box hidden">
+        <button id="close-info-button">←</button>
+
+        <div id="pokemon-info-content"></div>
+        </div>
     <!--Completed Puzzle-->
     <div id="completedAlert" class="completedAlert hidden">
         <div class="completedAlert-box">
@@ -356,6 +305,9 @@
         </div>
      </div>
 
+<div class="legal-box" id="legal-box">
+    <p>PaulChamp Games is not affiliated with Nintendo and does not own or claim any rights to any Nintendo trademark or the Pokémon trademark, and all references to such are used for commentary and informational purposes only.</p>
+</div>
 <script src="englishWords-part1.js"></script>
 <script src="englishWords-part2.js"></script>
 <script src="englishWords-part3.js"></script>
