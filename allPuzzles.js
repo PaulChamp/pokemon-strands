@@ -2,11 +2,13 @@
    ALL PUZZLES PAGE
 ========================================================= */
 
-const puzzlePicker =
-    document.getElementById("puzzle-picker");
+const puzzlePicker = document.getElementById("puzzle-picker");
 
-const backButton =
-    document.getElementById("back-to-index");
+const backButton = document.getElementById("back-to-index");
+
+const indexButtonBtm = document.getElementById("back-to-index-bottom");
+
+const filterButtons = document.querySelectorAll(".filter-button");
 
 const PUZZLE_PROGRESS_KEY =
     "pokemonStrandsPuzzleProgressV1";
@@ -136,71 +138,43 @@ function renderAllPuzzles() {
                 document.createElement("article");
 
 
-            puzzleCard.classList.add(
-                "puzzle-card"
-            );
+            puzzleCard.classList.add("puzzle-card");
 
+            puzzleCard.dataset.difficulty = puzzle.difficulty;
 
             /* -------------------------
                Card Header
             ------------------------- */
 
-            const cardHeader =
-                document.createElement("div");
+            const cardHeader = document.createElement("div");
 
 
-            cardHeader.classList.add(
-                "puzzle-card-header"
-            );
+            cardHeader.classList.add("puzzle-card-header");
 
 
-            const puzzleNumber =
-                document.createElement("p");
+            const puzzleNumber = document.createElement("p");
 
 
-            puzzleNumber.classList.add(
-                "puzzle-card-number"
-            );
+            puzzleNumber.classList.add("puzzle-card-number");
 
 
-            puzzleNumber.textContent =
-                `Puzzle #${puzzle.id}`;
-
-
+            puzzleNumber.textContent = `Puzzle #${puzzle.id}`;
 
             /*
                 Status badge.
             */
 
-            const status =
-                getPuzzleStatus(puzzle);
+            const status = getPuzzleStatus(puzzle);
 
+            const statusBadge = document.createElement("span");
 
-            const statusBadge =
-                document.createElement("span");
+            statusBadge.classList.add("puzzle-status", status.className);
 
+            statusBadge.textContent = status.text;
 
-            statusBadge.classList.add(
-                "puzzle-status",
-                status.className
-            );
+            cardHeader.appendChild(puzzleNumber);
 
-
-            statusBadge.textContent =
-                status.text;
-
-
-
-            cardHeader.appendChild(
-                puzzleNumber
-            );
-
-
-            cardHeader.appendChild(
-                statusBadge
-            );
-
-
+            cardHeader.appendChild(statusBadge);
 
             /* -------------------------
                Theme
@@ -390,13 +364,11 @@ function renderAllPuzzles() {
             ------------------------- */
 
             puzzleCard.appendChild(
-                cardHeader
-            );
+                cardHeader);
 
 
             puzzleCard.appendChild(
-                puzzleTheme
-            );
+                puzzleTheme);
 
 
             puzzleCard.appendChild(
@@ -422,12 +394,63 @@ function renderAllPuzzles() {
     );
 }
 
+/* =========================================================
+   PUZZLE FILTERS
+========================================================= */
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        // Remove active class from every button
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        // Make clicked button active
+        button.classList.add("active");
+
+        const difficulty = button.dataset.difficulty;
+
+        filterPuzzles(difficulty);
+    });
+
+});
+
+function filterPuzzles(difficulty) {
+
+    const puzzleCards = document.querySelectorAll(".puzzle-card");
+
+    puzzleCards.forEach(card => {
+
+        const cardDifficulty = card.dataset.difficulty;
+
+        if (
+            difficulty === "All" ||
+            cardDifficulty === difficulty
+        ) {
+            card.classList.remove("hidden");
+        } else {
+            card.classList.add("hidden");
+        }
+
+    });
+}
 
 /* =========================================================
    BACK BUTTON
 ========================================================= */
 
 backButton.addEventListener(
+    "click",
+    () => {
+
+        window.location.href =
+            "index.html";
+
+    }
+);
+
+indexButtonBtm.addEventListener(
     "click",
     () => {
 

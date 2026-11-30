@@ -22,7 +22,7 @@
         </h1>
 
 
-        <section class="button-backs">
+        <section class="button-backs2">
 
             <button id="back-to-index" class="back-to-index">
                 Back
@@ -40,16 +40,31 @@
 
         <h3>Select a puzzle</h3>
 
+<div class="puzzle-filters">
+    <button class="filter-button active" data-difficulty="All">All</button>
+    <button class="filter-button" data-difficulty="Easy">Easy</button>
+    <button class="filter-button" data-difficulty="Medium">Medium</button>
+    <button class="filter-button" data-difficulty="Hard">Hard</button>
+</div>
         <section id="puzzle-picker" class="puzzle-picker">
                 <!-- JS will create -->
         </section>
+        <section class="button-backs2">
 
+            <button id="back-to-index-bottom" class="back-to-index">
+                Back
+            </button>
+
+        </section>
     </main>
 
     <script src="puzzles.js"></script>
 
     <script src="allPuzzles.js"></script>
-
+<div class="legal-box" id="legal-box">
+    <p>PaulChamp Games is not affiliated with Nintendo and does not own or claim any rights to any Nintendo trademark or the Pokémon trademark, and all references to such are used for commentary and informational purposes only.</p>
+    <p>New puzzles at midnight EST | For bugs or feedback: contact@pchamp.com</p>
+</div>
 </body>
 
 </html>

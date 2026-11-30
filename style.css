@@ -28,10 +28,8 @@ color: red;
 
 body {
     margin: 0;
-
-
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #35aeff;
+    background-color: #3593ff;
    /*  background-color: #74a1f4; */
    /* background-color: #1f2b40; */
     color: #222222;
@@ -65,16 +63,14 @@ body {
 }
 
 .button-backs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 10px;
+
+    width: 100%;
+    box-sizing: border-box;
+
     background-color: #4d7186;
-     display: grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(260px, 1fr)
-        );
-
-    gap: 20px;
 }
 
 #pokemon-logo {
@@ -119,7 +115,6 @@ header h1 {
     font-weight: bold;
 
     letter-spacing: 1.5px;
-
     color: #ffffff;
 }
 
@@ -130,7 +125,7 @@ header h1 {
     font-weight: bold;
 
     letter-spacing: 1.5px;
-
+    
     color: #ffffff;
 }
 
@@ -139,6 +134,7 @@ font-family: "Carter One", system-ui;
   font-weight: 400;
   font-style: normal;
   font-size: 28px;
+
 }
 
 #difficulty {
@@ -148,12 +144,14 @@ font-family: "Carter One", system-ui;
     font-weight: bold;
 
     letter-spacing: 1.5px;
-
+    border-bottom: 1px solid lightblue;
     color: #ffffff;
 }
 
+
 .theme-section h2 {
-    margin: 6px 0;
+    margin-top: 0;
+    margin-bottom: 6px;
     font-size: 24px;
 }
 
@@ -199,7 +197,7 @@ font-family: "Carter One", system-ui;
 }
 
 .puzzle-navigation button:hover:not(:disabled) {
-    background-color: #4d7186;
+    background-color: rgb(154, 230, 255);
 }
 
 .puzzle-navigation button:disabled {
@@ -505,13 +503,15 @@ font-family: "Carter One", system-ui;
    BUTTONS
 -------------------------------- */
 
-.controls {
+ .controls {
     display: flex;
+    flex-direction: column; 
     justify-content: center;
     gap: 10px;
-
+        position: relative;
     margin-bottom: 28px;
-}
+
+} 
 
 .controls button {
     padding: 10px 18px;
@@ -527,24 +527,49 @@ font-family: "Carter One", system-ui;
     cursor: pointer;
 }
 
-.controls button:hover {
-    background-color: #4d7186;
-}
 
 #submit-button {
-    background-color: #222222;
-    color: #ffffff;
-
+    color: #222222;
+    background-color: rgb(113, 201, 223);
+    font-size: 22px;
     border-color: #222222;
 }
 
+#reset-button {
+    padding: 8px 85px;
+    border: 1px solid #bbbbbb;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #ffffff;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    text-align: center;
+    color: #e45252;
+}
+
+#clear-button:hover {
+    background-color: #afafaf;
+    transform: translateY(-1px);
+}
+
 #submit-button:hover {
-    background-color: #444444;
+    background-color: rgb(154, 230, 255);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+#reset-button:hover {
+    background-color: #afafaf;
     transform: translateY(-2px);
 }
 
 .pokedex-button {
-    padding: 20px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px 10px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
@@ -553,20 +578,24 @@ font-family: "Carter One", system-ui;
     background-color: #4d7186;
 
     font-size: 20px;
-    cursor: pointer;
-
     font-family: "Carter One", system-ui;
-    margin-left:auto;
-    margin-right: auto;  
+
+    cursor: pointer;
+    text-align: center;
 }
 
 .pokedex-button:hover{
     background-color:#5d859c;
-    transform: translateY(-2px);
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 #howto-button {
-    padding: 20px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px 10px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
@@ -575,16 +604,16 @@ font-family: "Carter One", system-ui;
     background-color: #4d7186;
 
     font-size: 20px;
-    cursor: pointer;
-
     font-family: "Carter One", system-ui;
-    margin-left:auto;
-    margin-right: auto;  
+
+    cursor: pointer;
+    text-align: center;
 }
 
 #howto-button:hover{
     background-color:#5d859c;
-    transform: translateY(-2px);
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .login-button {
@@ -606,8 +635,9 @@ font-family: "Carter One", system-ui;
 }
 
 .back-to-index{
-    padding: 20px;
-
+    padding: 20px 10px;
+    width: 100%;
+    box-sizing: border-box;
     border: 1px solid #bbbbbb;
     border-top-style: none;
     border-bottom-style: none;
@@ -619,276 +649,96 @@ font-family: "Carter One", system-ui;
     cursor: pointer;
 
     font-family: "Carter One", system-ui;
-  
+     text-align: center;
 }
 
 .back-to-index:hover{
     background-color:#5d859c;
     transform: translateY(-2px);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
 }
 
 
 .random-puzzle-button {
-    padding: 20px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px 10px;
 
     border: 1px solid #bbbbbb;
+    border-top-style: none;
 
-    border-bottom-style: none;
-    
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
     font-size: 20px;
-    cursor: pointer;
-
     font-family: "Carter One", system-ui;
-    margin-left:auto;
-    margin-right: auto;  
+
+    cursor: pointer;
+    text-align: center;
 }
 
 .random-puzzle-button:hover{
     background-color:#5d859c;
-    transform: translateY(-2px);
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 
-.stats-button {
-    padding: 20px;
+.achievements-button {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px 10px;
 
     border: 1px solid #bbbbbb;
     border-top-style: none;
-    border-bottom-style: none;
 
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
     font-size: 20px;
-    cursor: pointer;
-
     font-family: "Carter One", system-ui;
-    margin-left:auto;
-    margin-right: auto;  
+
+    cursor: pointer;
+    text-align: center;
 }
 
-.stats-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
+.achievements-button:hover{
+background-color:#5d859c;
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
 
 .all-puzzles{
-    padding: 20px;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 20px 10px;
 
     border: 1px solid #bbbbbb;
-
-    border-bottom-style: none;
+    border-top-style: none;
 
     color: rgb(221, 244, 255);
     background-color: #4d7186;
 
     font-size: 20px;
-    cursor: pointer;
-
     font-family: "Carter One", system-ui;
-    margin-left:auto;
-    margin-right: auto;  
+
+    cursor: pointer;
+    text-align: center;
 }
 
 .all-puzzles:hover{
     background-color:#5d859c;
-    transform: translateY(-2px);
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
-.kanto-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-    margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-}
-
-.kanto-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.johto-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.johto-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.hoenn-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.hoenn-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.sinnoh-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-}
-.sinnoh-button:hover {
-
-    background-color:
-        #5d859c;
-
-    transform:
-        translateY(-2px);
-}
-.unova-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.unova-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.kalos-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.kalos-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.alola-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.galar-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.galar-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-        margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.paldea-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
-.paldea-button {
-    padding: 10px 12px;
-    border-top: 1px solid #4d7186;
-    border-left: 1px solid black;
-    border-right: 1px solid black;
-    color: white;
-    background-color: #4d7186;
-    font-size: 28px;
-    cursor: pointer;
-    margin-left: 10px;
-    margin-right: 10px;
-    font-family: "Jersey 10", sans-serif;
-    font-weight: 400;
-    font-style: normal;
-    
-}
-
-.alola-button:hover{
-    background-color:#5d859c;
-    transform: translateY(-2px);
-}
 
 /* ------------------------------
    FOUND WORDS
@@ -905,7 +755,7 @@ font-family: "Carter One", system-ui;
     background-color: #4d7186;
 
     position: relative;
-    top: 300px;
+    top: 225px;
 }
 
 .found-section h3 {
@@ -930,7 +780,7 @@ font-family: "Carter One", system-ui;
 
     border-radius: 8px;
 
-    background-color: #a7d8ff;
+    background-color: #688eda;
 
     font-size: 13px;
     font-weight: bold;
@@ -1130,7 +980,44 @@ font-family: "Carter One", system-ui;
     margin-bottom: 5px;
 }
 
+.puzzle-filters {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
 
+    gap: 10px;
+
+    margin: 25px 0;
+}
+
+.filter-button {
+    padding: 8px 18px;
+
+    border: 2px solid #000;
+    border-radius: 10px;
+
+    background-color: #ffffff;
+
+    font-family: "Carter One", system-ui;
+    font-size: 14px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease;
+}
+
+.filter-button:hover {
+    transform: translateY(-2px);
+    background-color: #eeeeee;
+}
+
+.filter-button.active {
+    background-color: #4d7186;
+    color: white;
+}
 /* Subtitle */
 
 .puzzle-container > h2 {
@@ -1191,8 +1078,7 @@ font-family: "Carter One", system-ui;
     transform:
         translateY(-4px);
 
-    box-shadow:
-        0 8px 0 rgba(0, 0, 0, 0.18);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
 }
 .puzzle-card-header {
 
@@ -1215,43 +1101,31 @@ font-family: "Carter One", system-ui;
 }
 .puzzle-status {
 
-    padding:
-        5px 10px;
+    padding:  5px 10px;
 
-    border-radius:
-        999px;
+    border-radius: 999px;
 
-    border:
-        2px solid #000;
+    border: 2px solid #000;
 
-    font-size:
-        11px;
+    font-size: 11px;
 
-    text-transform:
-        uppercase;
+    text-transform:uppercase;
 
-    letter-spacing:
-        0.5px;
+    letter-spacing:  0.5px;
 }
 
 .status-completed {
-
-    background-color:
-        #8de68d;
+    background-color: #8de68d;
 }
 
 
 .status-in-progress {
-
-    background-color:
-        #ffe36e;
+    background-color:  #ffe36e;
 }
 
 
 .status-not-started {
-
-    background-color:
-        #e2e2e2;
+    background-color: #e2e2e2;
 }
 
 .difficulty-easy {
@@ -1267,18 +1141,13 @@ font-family: "Carter One", system-ui;
 }
 .puzzle-card-theme {
 
-    font-family:
-        "Jersey 10",
-        sans-serif;
+    font-family:  "Jersey 10",sans-serif;
 
-    font-size:
-        34px;
+    font-size: 34px;
 
-    font-weight:
-        400;
+    font-weight:400;
 
-    margin:
-        18px 0 12px;
+    margin: 18px 0 12px;
 }
 .puzzle-card-info {
 
@@ -1286,8 +1155,7 @@ font-family: "Carter One", system-ui;
 
     gap: 10px;
 
-    margin-bottom:
-        15px;
+    margin-bottom:15px;
 }
 
 .puzzle-card-difficulty {
@@ -1304,34 +1172,22 @@ font-family: "Carter One", system-ui;
 
     margin: 0;
 
-    padding:
-        5px 9px;
+    padding: 5px 9px;
 
-    background:
-        rgba(
-            255,
-            255,
-            255,
-            0.5
-        );
+    background: rgba( 255,255, 255, 0.5);
 
-    border-radius:
-        8px;
+    border-radius: 8px;
 
-    font-size:
-        12px;
+    font-size: 12px;
 }
 
 .puzzle-progress-text {
 
-    margin:
-        auto 0 15px;
+    margin: auto 0 15px;
 
-    font-size:
-        13px;
+    font-size:13px;
 
-    opacity:
-        0.8;
+    opacity:0.8;
 }
 
 /* ------------------------------
@@ -1374,86 +1230,6 @@ font-family: "Carter One", system-ui;
 
     transform:
         translateY(-2px);
-}
-
-
-/* ------------------------------
-   Mobile
--------------------------------- */
-
-@media (
-    max-width: 600px
-) {
-
-    .puzzle-container > h1 {
-
-        font-size:
-            42px;
-    }
-
-
-    .puzzle-picker {
-
-        grid-template-columns:
-            1fr;
-
-    }
-
-}
-@keyframes hintPulse {
-
-    0% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.12);
-    }
-
-    100% {
-        transform: scale(1);
-    }
-
-}
-
-/* ------------------------------
-   MOBILE
--------------------------------- */
-
-@media (max-width: 800px) {
-
-    body {
-        padding: 20px 12px;
-    }
-
-    .board {
-        gap: 6px;
-    }
-
-    .cell {
-        font-size: 19px;
-    }
-
-    header h1 {
-        font-size: 27px;
-    }
-
-    .game-layout {
-        grid-template-columns: 1fr;
-        gap: 25px;
-    }
-
-    .found-section {
-        position: static;
-        max-width: 430px;
-        margin: 0 auto;
-    }
-
-    #found-words {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
 }
 
 /* ------------------------------
@@ -1507,9 +1283,36 @@ font-family: "Carter One", system-ui;
     background-color: #afd6ec;
 
     transform: translateY(-2px);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+
+#close-button-btm {
+    padding: 8px 16px;
+
+    border: 2px solid #000;
+
+    border-radius: 8px;
+
+    background-color: #96c4df;
+
+    cursor: pointer;
+
+    font-family: "Jersey 10", sans-serif;
+
+    font-size: 24px;
+
+    transition:
+        transform 0.15s ease,
+        background-color 0.15s ease;
 }
 
 
+#close-button-btm:hover {
+    background-color: #afd6ec;
+
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
 /* Header title area */
 
 .howto-title-row {
@@ -1728,8 +1531,7 @@ font-family: "Carter One", system-ui;
 
     border-radius: 14px;
 
-    box-shadow:
-        0 5px 0 rgba(0, 0, 0, 0.15);
+    box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
 }
 
 
@@ -1790,87 +1592,33 @@ font-family: "Carter One", system-ui;
 }
 
 
-/* ------------------------------
-   MOBILE
--------------------------------- */
 
-@media (max-width: 650px) {
-
-    .howto-header {
-        padding:
-            14px 16px 20px;
-    }
-
-
-    .howto-title-row {
-        align-items:
-            flex-end;
-    }
-
-
-    #howto-header {
-        font-size:
-            44px;
-    }
-
-
-    #question-image {
-        width:
-            64px;
-
-        height:
-            64px;
-    }
-
-
-    .howto-card {
-        flex-direction:
-            column;
-
-        padding:
-            18px;
-    }
-
-
-    .howto-card-number {
-        width:
-            42px;
-
-        height:
-            42px;
-
-        min-width:
-            42px;
-
-        font-size:
-            26px;
-    }
-
-
-    .howto-card-content h2 {
-        font-size:
-            30px;
-    }
-
-
-    .hint-rule {
-        flex-wrap:
-            wrap;
-    }
-
-}
 
 
 /* ------------------------------
    POKEDEX
 -------------------------------- */
-.region-container {
-    width: 99%;
-    max-width: 1000px;
-    margin-bottom: 5px;
-    text-align: center;
+
+
+.region-container button{
+    min-height: 65px;
+    border: 2px solid black;
+    color: #ffffff;
     background-color: #4d7186;
+    padding: 18px;
+    margin: 5px;
+    border-radius: 10px;
+    text-align: left;
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 28px;
 }
+.region-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+
 .hidden { display: none !important; }
 
 .pokedex-back {
@@ -1901,31 +1649,65 @@ font-family: "Carter One", system-ui;
   font-size: 24px;
 
     cursor: pointer;
-    margin-left: 10px;
-    margin-right: 10px;
-    margin-bottom: 10px;
+    margin: 10px
 }
 .pokedex-back-btn:hover {
-
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
     background-color:
         #5d859c;
-
     transform:
         translateY(-2px);
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
 }
 
-.pokedex-container { width: 100%; max-width: 1000px; margin: 0 auto; }
+.pokedex-container { width: 100%;  margin: 0 auto; background-color: #0257c5; 
+   /* border-left: 5px solid rgb(148, 0, 0);
+    border-right: 5px solid rgb(148, 0, 0); */}
 
-.pokedex-header { text-align: center; 
-    margin-bottom: 28px; 
+.pokedex-header { 
+    text-align: center; 
+    margin-bottom: 18px; 
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 26px;
+  width: 100%;
+  max-width: 1110px;
+  margin: 0 auto;
+  background-color: #4d7186;
+    border-left: 3px solid black;
+    border-right: 3px solid black;
+    /* border-top: 10px solid rgb(148, 0, 0); 
+    border-bottom: 3px solid #000;
+
+    padding: 18px 24px 24px; */ 
+}
+
+.region-container {
+    text-align: center;
+    width: 100%;
+    max-width: 1110px;
+    margin: 0 auto;
+    background-color: #f7f4e5 ;
+        border-left: 3px solid black;
+    border-right: 3px solid black;
 }
 
 .pokedex-header h1 { 
     font-family: "Jersey 10", sans-serif;
   font-weight: 400;
   font-style: normal;
-  font-size: 48px;
-  margin: 14px 0 6px; 
+  font-size: 52px;
+  margin: 0px 0 6px; 
+  /* background-color: rgb(148, 0, 0); */
+}
+#pokedex-tip {margin: 0;}
+#pokedex-regions {
+    max-width: 1110px;
+    margin: 0 auto;
+    background-color:  #acbbcf;
+    border-left: 1px solid black;
+    border-right: 1px solid black;
 }
 .pokedex-region { 
     margin-bottom: 34px; 
@@ -1934,7 +1716,8 @@ font-family: "Carter One", system-ui;
     display: flex; 
     justify-content: space-between; 
     align-items: baseline;
-    border-bottom: 2px solid #222; 
+    border-top: 3px solid #222;
+    border-bottom: 3px solid #222; 
     padding-bottom: 8px; 
     margin-bottom: 14px;
     font-family: "Carter One", system-ui;
@@ -1964,8 +1747,8 @@ font-family: "Carter One", system-ui;
     justify-content: space-between;
 }
 .pokedex-entry.discovered {
-    border-top: 5px solid var(--type-color, #999); 
-    background: #fff; 
+    border-top: 6px solid var(--type-color, #999); 
+    background: rgb(223, 246, 253); 
 }
 .pokedex-number { 
     font-size: 11px; 
@@ -1999,4 +1782,1046 @@ font-family: "Carter One", system-ui;
     .pokedex-grid { grid-template-columns: repeat(3, 1fr); gap: 7px; }
     .pokedex-entry { min-height: 116px; padding: 5px; }
     .pokedex-sprite, .pokedex-unknown { width: 62px; height: 62px; }
+}
+
+/* ------------------------------
+   POKEDEX INFO
+-------------------------------- */
+
+#info-box {
+    position: fixed;
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+    width: 850px;
+    height: 1000px;
+    max-width: 100%;
+    max-height: 100%;
+    background-color: white;
+    padding: 20px;
+    z-index: 1000;
+     overflow-y: auto;
+  overscroll-behavior: contain;
+      align-items: center;
+    justify-content: center;
+    background: none;
+}
+.info-top {
+    height: 60px;
+    background: #315d7b;
+
+    border-radius: 29px 29px 0 0;
+    border-bottom: 6px solid #d83b3b;
+}
+.pokemon-info-popup {
+        position: relative;
+
+    width: 850px;
+    
+    max-width: 100%;
+    max-height: 90vh;
+background: #f7f7f3;
+    top: 0;
+    border: 5px solid #111;
+    border-radius: 35px;
+
+    box-shadow:
+        0 0 0 5px white,
+        0 12px 30px rgba(0, 0, 0, 0.4);
+
+    overflow: visible;
+}
+
+.info-center-pokeball {
+    position: absolute;
+
+    /* Center horizontally */
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Move halfway outside the popup */
+    top: -20px;
+
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+
+    background: #f7f7f3;
+    border: 5px solid #111;
+    border-radius: 50%;
+
+    z-index: 5;
+}
+
+.info-bottom {
+    height: 35px;
+    background: #315d7b;
+    border-radius: 0 0 29px 29px;
+    border-top: 5px solid white;
+    z-index: 5;
+}
+#info-box h3 {
+        font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 36px;
+  margin: 1px;
+}
+
+#close-info-button{
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    border: 3px solid black;
+    color: white;
+    border-radius: 10px;
+    background: #4d7186;
+    width: 20%;
+    cursor: pointer;
+        font-size: 32px;
+    font-weight: bold;
+    line-height: 1;
+}
+#close-info-button:hover {
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+    background-color:
+        #5d859c;
+    transform:
+        translateY(-2px);
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+
+.pokedex-information.discovered {
+        max-width: 660px;
+        max-height: 765px;
+}
+
+#pokemon-info-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 30px 30px;
+    background: rgb(223, 246, 253);
+}
+
+.pokedex-number-info{
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 36px;
+  text-align: center;
+  color: #585858;
+}
+
+.pokedex-info-sprite{
+    text-align: center;
+    max-width: 300px;
+    max-height: 300px;
+    display: grid;
+    background: rgba(255, 255, 255, 0.5);
+}
+
+.pokedex-info-name{
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 46px;
+  margin: 0;
+  text-align: center;
+}
+.pokedex-info-type{
+        font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 32px;
+ background: linear-gradient( 110deg, var(--primary-type-color, #999) 50%, var(--secondary-type-color, #999) 50%);
+    border: 1px solid black;
+    border-radius: 14px;
+    max-width: 700px;
+    padding: 3px;
+    text-align: center;
+    margin: 8px 60px;
+    text-transform: uppercase; 
+}
+
+.pokedex-measurements {
+    max-width: 660px;
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    align-items: center;
+    gap: 100px;
+    font-size: 18px;
+    justify-content: center;
+    text-align: center;
+}
+
+.pokedex-height {
+    max-width: 275px;
+    width: 100%;
+    border: 1px inset rgb(154, 230, 255);
+    padding: 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.pokedex-weight{
+    max-width: 275px;
+    width: 100%;
+    border: 1px inset rgb(154, 230, 255);
+    padding: 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.pokedex-sprite-stats {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid black;
+}
+
+.pokedex-stats {
+    border: 1px solid black;
+    border-radius: 12px;
+    width: 300px;
+    padding: 10px 25px;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+    font-size: 20px;
+    background-color: rgb(113, 201, 223);
+}
+.pokedex-stats li {
+    height: 25px;
+}
+
+.pokedex-stat-section{
+    margin-bottom: 40px;
+    margin-left: 20px;
+}
+
+
+.pokedex-stat-row {
+    display: grid;
+    grid-template-columns: 7ch minmax(1.5rem, 1.5fr) 3ch;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 0.25rem;
+}
+
+.pokedex-stat-track {
+    height: 0.5rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #cacdd3;
+    width: 100px;
+}
+
+.pokedex-stat-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+.pokedex-stat-fill[data-band="verylow"]    { background: #810000; }   
+.pokedex-stat-fill[data-band="low"]    { background: #dc2626; }
+.pokedex-stat-fill[data-band="mediumlow"]    { background:#d97706; } 
+.pokedex-stat-fill[data-band="medium"] { background: #dcac26; }
+.pokedex-stat-fill[data-band="mediumhigh"]    { background: #5adc26; }
+.pokedex-stat-fill[data-band="high"]   { background: #16a34a; }
+.pokedex-stat-fill[data-band="ultra"] { background: #02FFFF;}
+
+.pokedex-stat-value {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    margin-left: 15px;
+}
+.pokedex-ability-row {
+    display: flex;
+    gap: 3rem;
+    white-space: nowrap;
+    overflow-x: auto;
+justify-content: center;
+margin: 18px 0;
+}
+
+.pokedex-ability-row > p {
+    margin: 0;
+}
+
+.pokedex-ability {
+    max-width: 300px;
+    width: 100%;
+    border: 1px inset rgb(154, 230, 255);
+    padding: 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
+
+.pokedex-ability-two {
+        max-width: 300px;
+    width: 100%;
+    border: 1px inset rgb(154, 230, 255);
+    padding: 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
+
+.pokedex-ability-three {
+    max-width: 300px;
+    width: 100%;
+    border: 1px inset rgb(154, 230, 255);
+    padding: 10px;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+}
+
+.pokedex-entries {
+    width: 700px;
+    border: 1px inset rgb(154, 230, 255);
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 12px;
+    padding: 5px;
+    text-align: center;
+}
+
+.legal-box{
+    border-top: 1px solid lightblue;
+    text-align: center;
+    font-size: 10px;
+}
+
+/* ------------------------------
+   ACHIEVEMENTS
+-------------------------------- */
+.achievements-page {
+    /* background-color: rgb(154, 230, 255); */
+    margin: 0;
+    text-align: center;
+}
+
+.achievements-page h1 {
+    font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 56px;
+  margin: 0 0 6px; 
+}
+#history-btn{
+    padding: 10px;
+    border: 1px solid black;
+    border-radius: 12px;
+    font-family: "Carter One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+    background-color: #7cc8fc;
+    cursor: pointer;
+}
+
+#history-btn:hover{
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+    transform:
+        translateY(-2px);
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);}
+
+.achievement-category h2 {
+    margin: 18px 50px;
+        font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 32px;
+}
+.achievement-category {
+    display: inline-grid;
+    grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+    gap: 20px;
+    padding: 10px 0 40px;
+
+}
+   /* display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(260px, 1fr)
+        );
+
+    gap: 20px;
+
+    width: 100%;
+
+    padding: 10px 0 40px; */
+
+
+.achievement-card.achievement-unlocked {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 80px;
+    margin: 10px 15px;
+
+    border: 2px solid #000000;
+    background-color: #7cc8fc;
+    padding: 8px;
+    border-radius: 20px;
+}
+
+.achievement-card.achievement-unlocked h3 {
+    font-family: "Carter One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+    margin-bottom: 0;}
+
+.achievement-card.achievement-unlocked p {
+    color: #4e4e4e;
+}
+
+.achievement-card.achievement-locked {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 80px;
+    margin: 10px 15px;
+    border: 2px dashed #000000;
+    background-color: #234257d0;
+    padding: 8px;
+    border-radius: 20px;
+}
+
+.achievement-card.achievement-locked h3 {
+font-family: "Carter One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 24px;
+margin-bottom: 0;}
+
+.achievement-status {
+    text-align: center;
+    font-family: "Carter One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 14px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.589);
+    padding: 11px 15px;
+    width: 100%;
+}
+
+/* Progress bar container */
+.achievement-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    margin-top: 15px;
+}
+
+/* Empty progress bar */
+.achievement-progress-bar {
+    flex: 1;
+    height: 12px;
+
+    background-color: #dddddd;
+
+    border: 1px solid #333333;
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+/* Filled portion */
+.achievement-progress-fill {
+    height: 100%;
+    width: 0%;
+
+    background-color: #407d88;
+
+    border-radius: 10px;
+
+    transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Progress numbers */
+.achievement-progress-text {
+    min-width: 65px;
+    color: #5487f7;
+    font-size: 13px;
+    font-weight: bold;
+
+    text-align: right;
+}
+
+/* Progress bar colors */
+
+.progress-red {
+    background-color: #e74d3cd0;
+}
+
+.progress-orange {
+    background-color: #f39d12d2;
+}
+
+.progress-yellow {
+    background-color: #f4d03fce;
+}
+
+.progress-green {
+    background-color: #2ecc70c7;
+}
+
+
+/* =====================================================
+   ACHIEVEMENT NOTIFICATIONS
+===================================================== */
+/* Achievement History */
+
+/* Full-screen overlay */
+.history-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    padding: 20px;
+}
+
+/* Keep hidden class working */
+.history-overlay.hidden {
+    display: none;
+}
+
+/* Main popup */
+.history-popup {
+    position: relative;
+
+    width: 850px;
+    max-width: 100%;
+    max-height: 90vh;
+
+    background: #f7f7f3;
+
+    border: 5px solid #111;
+    border-radius: 35px;
+
+    box-shadow:
+        0 0 0 5px white,
+        0 12px 30px rgba(0, 0, 0, 0.4);
+
+    overflow: visible;
+}
+
+/* Blue top section */
+.history-top {
+    height: 75px;
+    background: #315d7b;
+
+    border-radius: 29px 29px 0 0;
+    border-bottom: 6px solid #d83b3b;
+}
+
+/* Blue bottom section */
+.history-bottom {
+    height: 45px;
+    background: #315d7b;
+
+    border-radius: 0 0 29px 29px;
+    border-top: 5px solid white;
+}
+
+/* Main white area */
+.history-body {
+    padding: 25px 30px 30px;
+    background: #f7f7f3;
+}
+
+ .achievement-history-section h2{
+  font-family: "Jersey 10", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 56px;
+  margin: 0;
+ }
+
+.history-center-pokeball {
+    position: absolute;
+
+    /* Center horizontally */
+    left: 50%;
+    transform: translateX(-50%);
+
+    /* Move halfway outside the popup */
+    top: -40px;
+
+    width: 90px;
+    height: 90px;
+
+    object-fit: contain;
+
+    background: #f7f7f3;
+    border: 5px solid #111;
+    border-radius: 50%;
+
+    z-index: 5;
+}
+
+.history-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.history-heading h2 {
+    margin: 0;
+
+    font-family: "Jersey 10", sans-serif;
+    font-size: 48px;
+    color: #20252a;
+    text-align: center;
+}
+
+.history-heading img {
+    width: 35px;
+    height: 35px;
+    object-fit: contain;
+}
+
+.history-subtitle {
+    text-align: center;
+    font-size: 15px;
+    margin: 10px 0 25px;
+}
+
+
+
+
+#close-history{
+    border: 1px solid black;
+    color: white;
+    border-radius: 12px;
+    background: #4d7186;
+    height: 50px;
+    cursor: pointer;
+    margin: 5px;
+    display: flex;
+    font-size: 48px;
+    align-items: center;
+}
+#close-history:hover {
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+    background-color:
+        #5d859c;
+    transform:
+        translateY(-2px);
+        box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
+}
+
+.achievement-history-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 5px;
+    padding: 15px 20px;
+
+    background-color: #4d7186;
+    color: #ddf4ff;
+
+    border: 3px solid #283b79;
+    border-radius: 20px;
+}
+.achievement-history-content {
+    width: 500px;
+}
+
+.achievement-history-icon {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    border-radius: 75px;
+}
+
+.achievement-history-content h3 {
+    margin: 0 0 5px;
+    font-size: 22px;
+    font-family: "Carter One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+    max-width: 50%;
+}
+
+.achievement-history-content p {
+    margin: 0 0 8px;
+    font-size: 14px;
+    max-width: 50%;
+}
+
+.achievement-history-date {
+    display: flex;
+    color: #f4d03f;
+    font-size: 12px;
+    font-weight: bold;
+    justify-content: flex-end;
+}
+
+#achievement-notifications {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    width: min(350px, calc(100vw - 40px));
+
+    z-index: 9999;
+    pointer-events: none;
+}
+
+.achievement-notification {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 18px;
+
+    background-color: #344f63;
+    color: #ddf4ff;
+
+    border: 2px solid #f4d03f;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    pointer-events: auto;
+
+    animation: achievementSlideIn 0.4s ease-out;
+}
+
+.achievement-notification-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 45px;
+    height: 45px;
+
+    font-size: 30px;
+    color: #f4d03f;
+
+    background-color: #4d7186;
+    border-radius: 10px;
+}
+
+.achievement-notification-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.achievement-notification-content strong {
+    display: block;
+
+    color: #f4d03f;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.achievement-notification-content h3 {
+    margin: 5px 0;
+
+    font-size: 18px;
+    color: white;
+}
+
+.achievement-notification-content p {
+    margin: 0;
+
+    font-size: 13px;
+    color: #ddf4ff;
+}
+
+.achievement-notification-close {
+    align-self: flex-start;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+.notification-hide {
+    animation: achievementSlideOut 0.35s ease-in forwards;
+}
+.achievement-notification-icon img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    border-radius: 40px;
+}
+@keyframes achievementSlideIn {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes achievementSlideOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+}
+
+@media (max-width: 500px) {
+    #achievement-notifications {
+        top: 10px;
+        right: 10px;
+        width: calc(100vw - 20px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .achievement-notification,
+    .notification-hide {
+        animation: none;
+    }
+}
+
+/* ------------------------------
+   MOBILE
+-------------------------------- */
+
+@media (max-width: 650px) {
+
+    .howto-header {
+        padding: 14px 16px 20px;
+    }
+
+
+    .howto-title-row {
+        align-items:flex-end;
+    }
+
+
+    #howto-header {
+        font-size: 44px;
+    }
+
+
+    #question-image {
+        width: 64px;
+
+        height: 64px;
+    }
+
+
+    .howto-card {
+        flex-direction: column;
+
+        padding:  18px;
+    }
+
+
+    .howto-card-number {
+        width: 42px;
+
+        height: 42px;
+
+        min-width: 42px;
+
+        font-size: 26px;
+    }
+
+
+    .howto-card-content h2 {
+        font-size:30px;
+    }
+
+
+    .hint-rule {
+        flex-wrap: wrap;
+    }
+
+}
+
+/* ------------------------------
+   MOBILE
+-------------------------------- */
+
+@media (max-width: 800px) {
+
+    body {
+        padding: 20px 12px;
+    }
+
+    .board {
+        gap: 6px;
+    }
+
+    .cell {
+        font-size: 19px;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .found-section {
+        position: static;
+        max-width: 430px;
+        margin: 0 auto;
+    }
+
+    #found-words {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+
+/* ------------------------------
+   Mobile
+-------------------------------- */
+
+@media (
+    max-width: 600px
+) {
+
+    .puzzle-container > h1 {
+
+        font-size:
+            42px;
+    }
+
+
+    .puzzle-picker {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+}
+@keyframes hintPulse {
+
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+@media (max-width: 800px) {
+    .button-backs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .button-backs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pokedex-button {
+        padding: 12px 6px;
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .pokemon-info-popup {
+        max-height: 85vh;
+        border-radius: 22px;
+    }
+    .info-box {
+      max-height: 85vh;
+        border-radius: 22px;  
+    }
+    .pokemon-info-content {
+        padding: 25px 15px;
+    }
+
+    .info-center-pokeball {
+        width: 65px;
+        height: 65px;
+        top: -30px;
+    }
+
+}
+@media (max-width: 600px) {
+    .history-popup {
+        max-height: 85vh;
+        border-radius: 22px;
+    }
+
+    .history-body {
+        padding: 25px 15px;
+    }
+
+    .history-heading {
+        gap: 8px;
+    }
+
+    .history-heading h2 {
+        font-size: 32px;
+    }
+
+    .history-heading img {
+        width: 23px;
+        height: 23px;
+    }
+
+    .history-center-pokeball {
+        width: 65px;
+        height: 65px;
+        top: -30px;
+    }
+
+    .achievement-history-content h3 {
+        font-size: 16px;
+    }
+
+    #achievement-history {
+        max-height: 50vh;
+    }
 }

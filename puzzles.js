@@ -553,28 +553,115 @@ const puzzles = [
     ]
 
    },
+        { id: 22,
+    theme: "Judge by the Cover",
+    difficulty: "Medium",
+    spangram: "BOXLEGENDARY",
 
+    words: [
+        "ZEKROM",
+        "KYOGRE",
+        "XERNEAS",
+        "SOLGALEO",
+        "ZAMAZENTA"
+    ],
 
+    grid: [
+           ["O", "M", "Z", "R", "E", "B"],
+           ["R", "E", "G", "Y", "O", "X"],
+           ["K", "D", "O", "K", "L", "A"],
+           ["A", "N", "E", "G", "E", "T"],
+           ["R", "S", "O", "E", "N", "M"],
+           ["Y", "G", "L", "Z", "A", "A"],
+           ["A", "L", "A", "E", "N", "Z"],
+           ["O", "E", "S", "R", "E", "X"]
+    ]
 
+   },
+         { 
+    id: 23,
+    theme: "I Choose You!",
+    difficulty: "Hard",
+    spangram: "ANIMEDEBUT",
 
+    words: [
+        "HOOH",
+        "PIKACHU",
+        "SPEAROW",
+        "GENGAR",
+        "MANKEY",
+        "MAGIKARP"
+    ],
 
+    grid: [
+           ["E", "G", "A", "H", "O", "O"],
+           ["G", "N", "U", "N", "I", "H"],
+           ["A", "C", "H", "M", "M", "A"],
+           ["R", "A", "E", "D", "G", "K"],
+           ["W", "K", "I", "E", "I", "A"],
+           ["O", "R", "P", "B", "R", "N"],
+           ["E", "A", "U", "P", "A", "K"],
+           ["P", "S", "T", "M", "Y", "E"]
+    ]
 
+   },  
+{
+    id: 24,
 
+    theme: "Take Your Time",
 
+    difficulty: "Hard",
 
+    spangram: "SLOWEST",
 
+    words: [
+        "SHUCKLE",
+        "MUNCHLAX",
+        "PINECO",
+        "TRAPINCH",
+        "BONSLY",
+        "CLEFFA"
+    ],
 
+    grid: [
+        ["C", "L", "E", "R", "T", "C"],
+        ["Y", "F", "F", "A", "O", "E"],
+        ["L", "A", "I", "P", "I", "N"],
+        ["S", "H", "N", "L", "K", "P"],
+        ["N", "B", "C", "E", "C", "S"],
+        ["O", "E", "W", "O", "U", "H"],
+        ["T", "S", "L", "H", "L", "S"],
+        ["X", "A", "C", "N", "U", "M"]
+    ]
+},
+{
+    id: 25,
 
+    theme: "Almost Famous",
 
+    difficulty: "Medium",
 
+    spangram: "PSEUDOS",
 
+    words: [
+        "DRAGONITE",
+        "GOODRA",
+        "METAGROSS",
+        "GARCHOMP",
+        "DRAGAPULT"
+    ],
 
-
-
-
-
-
-
+    grid: [
+        ["H", "O", "P", "U", "P", "A"],
+        ["C", "A", "M", "L", "G", "R"],
+        ["R", "S", "G", "T", "A", "D"],
+        ["P", "E", "U", "D", "O", "S"],
+        ["D", "S", "O", "A", "T", "A"],
+        ["R", "S", "R", "G", "E", "R"],
+        ["A", "G", "O", "M", "G", "D"],
+        ["E", "T", "I", "N", "O", "O"]
+    ]
+},
     {
         id: 26,
 
@@ -601,6 +688,136 @@ const puzzles = [
             ["V", "U", "E", "C", "S", "O"]
         ]
     },
+{
+    id: 27,
+
+    theme: "Start with an Umbrella",
+
+    difficulty: "Easy",
+
+    spangram: "WATERSTARTER",
+
+    words: [
+        "SQUIRTLE",
+        "TOTODILE",
+        "MUDKIP",
+        "PIPLUP",
+        "OSHAWOTT"
+    ],
+
+    grid: [
+        ["P", "I", "E", "T", "O", "T"],
+        ["K", "D", "R", "I", "D", "O"],
+        ["T", "O", "U", "T", "L", "P"],
+        ["T", "W", "M", "R", "E", "U"],
+        ["O", "A", "T", "A", "I", "L"],
+        ["S", "H", "S", "W", "P", "P"],
+        ["T", "E", "R", "A", "O", "T"],
+        ["W", "A", "O", "S", "H", "T"]
+    ]
+},
+{
+    id: 28,
+
+    theme: "Eeeyuck!",
+
+    difficulty: "Hard",
+
+    spangram: "REGIONALBUG",
+
+    words: [
+        "CATERPIE",
+        "WURMPLE",
+        "KRICKETOT",
+        "GRUBBIN",
+        "NYMBLE"
+    ],
+
+    grid: [
+        ["R", "G", "R", "N", "Y", "M"],
+        ["U", "E", "W", "E", "G", "B"],
+        ["B", "L", "R", "U", "I", "L"],
+        ["B", "P", "M", "O", "E", "K"],
+        ["I", "E", "N", "I", "R", "K"],
+        ["N", "I", "A", "L", "C", "E"],
+        ["P", "R", "B", "U", "T", "O"],
+        ["E", "T", "A", "C", "G", "T"]
+    ]
+},
+{
+    id: 29,
+
+    theme: "Recreate it ALL",
+
+    difficulty: "Medium",
+
+    spangram: "TEAMGALACTIC",
+
+    words: [
+        "STUNKY",
+        "GLAMEOW",
+        "TOXICROAK",
+        "CROAGUNK",
+        "GOLBAT"
+    ],
+
+    grid: [
+        ["G", "O", "L", "A", "E", "T"],
+        ["A", "B", "M", "C", "T", "O"],
+        ["T", "N", "G", "R", "I", "X"],
+        ["K", "U", "A", "O", "C", "I"],
+        ["A", "G", "L", "A", "K", "T"],
+        ["O", "T", "S", "A", "C", "G"],
+        ["R", "K", "U", "W", "O", "L"],
+        ["C", "Y", "N", "E", "M", "A"]
+    ]
+},
+{
+    id: 30,
+
+    theme: "Not Ready Yet…",
+
+    difficulty: "Medium",
+
+    spangram: "CACOONS",
+
+    words: [
+        "METAPOD",
+        "KAKUNA",
+        "CASCOON",
+        "SILCOON",
+        "SWADLOON",
+        "SPEWPA"
+    ],
+
+    grid: [
+        ["N", "O", "O", "C", "I", "S"],
+        ["N", "A", "N", "L", "A", "S"],
+        ["O", "U", "K", "A", "P", "N"],
+        ["O", "S", "K", "W", "O", "P"],
+        ["C", "A", "E", "O", "O", "A"],
+        ["C", "P", "C", "D", "E", "T"],
+        ["S", "A", "A", "M", "N", "O"],
+        ["C", "S", "W", "D", "L", "O"]
+    ]
+},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
        {
        id: 34,
@@ -656,7 +873,7 @@ const puzzles = [
 
 
        
-//        id: 6,
+//        id: ,
 
 //        theme: "",
 //        spangram: "",

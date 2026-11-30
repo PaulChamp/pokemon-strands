@@ -457,7 +457,7 @@ async function getPokemonData(name) {
 
             primaryType:
                 types[0] || null,
-
+            secondaryType: types[0] || null,
             types,
 
             sprite:
@@ -491,7 +491,7 @@ async function getPokemonData(name) {
             POKEMON_DATA_CACHE_KEY,
             JSON.stringify(cache)
         );
-
+        checkAchievementNotifications();
 
         return pokemonData;
 
@@ -515,6 +515,11 @@ async function getPokemonPrimaryType(name) {
     return data?.primaryType || null;
 }
 
+async function getPokemonSecondaryType(name) {
+    const data = await getPokemonData(name);
+    return data?.secondaryType || null;
+}
+
 async function discoverPokemon(name) {
     const normalizedName = normalizePokemonWord(name);
     const discovered = getDiscoveredPokemon();
@@ -531,4 +536,183 @@ async function discoverPokemon(name) {
     discovered[normalizedName] = data;
     localStorage.setItem(DISCOVERED_POKEMON_KEY, JSON.stringify(discovered));
     return data;
+}
+
+//POKEDEX INFO DATA//
+
+const pokedexRequestCache = new Map();
+
+function fetchPokedexJson(url) {
+    if (!pokedexRequestCache.has(url)) {
+        const request = fetch(url)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`PokéAPI returned ${response.status} for ${url}`);
+                }
+
+                return response.json();
+            })
+            .catch(error => {
+                pokedexRequestCache.delete(url);
+                throw error;
+            });
+
+        pokedexRequestCache.set(url, request);
+    }
+
+    return pokedexRequestCache.get(url);
+}
+
+async function appendPokedexDetails(popup, pokemonId) {
+    const details = document.createElement("div");
+    const status = document.createElement("p");
+    status.textContent = "Loading Pokémon details…";
+    details.appendChild(status);
+    popup.appendChild(details);
+
+    let data;
+
+    try {
+        data = await fetchPokedexJson(
+            `https://pokeapi.co/api/v2/pokemon/${pokemonId}/`
+        );
+    } catch (error) {
+        status.textContent = "Could not load Pokémon details.";
+        console.error(error);
+        return;
+    }
+
+    details.innerHTML = `
+        <section class="pokedex-measurements">
+        <p class="pokedex-height"></p>
+        <p class="pokedex-weight"></p></section>
+        
+        <section class="pokedex-stat-section">
+        <h3>Base Stats</h3>
+        <table class="pokedex-stats"></table> 
+        <p class="pokedex-bst">BST: <strong class="pokedex-bst-value"></strong>
+        </p></section>
+
+<section class="pokedex-abilities">
+    <h3>Abilities</h3>
+    <div class="pokedex-ability-row">
+        <p class="pokedex-ability"></p>
+        <p class="pokedex-ability-two"></p>
+        <p class="pokedex-ability-three"></p>
+    </div>
+</section>
+
+            <h3>Pokedex Entry</h3>
+            <p class="pokedex-entries"></p>
+
+    `;
+
+    details.querySelector(".pokedex-height").textContent = `Height: ${data.height / 10} m`;
+    details.querySelector(".pokedex-weight").textContent = `Weight: ${data.weight / 10} kg`;
+    const formatName = name => name
+        .split("-")
+        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+
+const statLabels = {
+    hp: "HP",
+    attack: "Atk",
+    defense: "Def",
+    "special-attack": "Sp. Atk",
+    "special-defense": "Sp. Def",
+    speed: "Speed"
+};
+
+const statsList = details.querySelector(".pokedex-stats");
+const barScale = 255;
+let baseStatTotal = 0;
+
+for (const { stat, base_stat: value } of data.stats) {
+    baseStatTotal += value;
+
+    const row = document.createElement("li");
+    row.className = "pokedex-stat-row";
+    row.innerHTML = `
+        <abbr class="pokedex-stat-label"></abbr>
+        <span class="pokedex-stat-track" aria-hidden="true">
+            <span class="pokedex-stat-fill"></span>
+        </span>
+        <span class="pokedex-stat-value"></span>
+    `;
+
+    const label = row.querySelector(".pokedex-stat-label");
+    label.textContent = statLabels[stat.name];
+    label.title = stat.name === "hp" ? "HP" : formatName(stat.name);
+
+    const fill = row.querySelector(".pokedex-stat-fill");
+    fill.style.width = `${Math.min(value / barScale, 1) * 100}%`;
+    fill.dataset.band = value < 40 ? "verylow" : value < 69 ? "low" : value < 99 ? "mediumlow" : 
+    value < 101 ? "medium" : value < 129 ? "mediumhigh" : 
+    value < 149 ? "high" : "ultra"
+
+    row.querySelector(".pokedex-stat-value").textContent = value;
+    statsList.appendChild(row);
+}
+
+details.querySelector(".pokedex-bst-value").textContent = baseStatTotal;
+
+    const sprite = popup.querySelector(".pokedex-info-sprite");
+const statsSection = details.querySelector(".pokedex-stat-section");
+
+if (sprite) {
+    const row = document.createElement("div");
+    row.classList.add("pokedex-sprite-stats");
+
+    sprite.before(row);
+    row.append(sprite, statsSection);
+}
+
+const abilitySlots = details.querySelectorAll(".pokedex-ability-row > p");
+
+abilitySlots.forEach((slot, index) => {
+    const entry = data.abilities[index];
+
+    if (!entry) {
+        slot.remove();
+        return;
+    }
+
+    const name = formatName(entry.ability.name);
+    slot.textContent = entry.is_hidden ? `${name} (Hidden)` : name;
+});
+
+function fillList(list, items) {
+    list.replaceChildren();
+
+    for (const text of items) {
+        const item = document.createElement("div");
+        item.textContent = text;
+        list.appendChild(item);
+    }
+}
+
+const entriesList = details.querySelector(".pokedex-entries");
+fillList(entriesList, ["Loading Pokedex entries…"]);
+
+try {
+    const species = await fetchPokedexJson(data.species.url);
+    const englishEntries = species.flavor_text_entries.filter(
+        entry => entry.language.name === "en"
+    );
+
+    const entry =
+        englishEntries.find(entry => entry.version.name === "scarlet") ??
+        englishEntries.find(entry => entry.version.name === "sword") ??
+        englishEntries.find(entry => entry.version.name === "x");
+
+    if (entry) {
+        const text = entry.flavor_text.replace(/\s+/g, " ").trim();
+        fillList(entriesList, [`"${text}"`]);
+    } else {
+        fillList(entriesList, ["No Pokedex entry available."]);
+    }
+} catch (error) {
+    fillList(entriesList, ["Could not load the Pokédex entry."]);
+    console.error(error);
+}
 }

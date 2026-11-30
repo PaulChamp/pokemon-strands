@@ -102,12 +102,19 @@ const headerView = document.querySelector(".header-row");
 const howToPlayView = document.getElementById("howto-view");
 const howToPlayButton = document.getElementById("howto-button");
 const closeButton = document.getElementById("close-button");
+const closeButtonBtm = document.getElementById("close-button-btm");
 //const coolButton = document.getElementById("")
 
 const loginButton = document.getElementById("login-button");
 const allPuzzleBtn = document.getElementById("all-puzzles");
 const randomButton = document.getElementById("random-puzzle-button");
 const indexButton = document.getElementById("back-to-index");
+
+const pkmnInfoBox = document.querySelector(".info-box");
+const pkmnInfoContent = document.getElementById("pokemon-info-content");
+const closeInfoButton = document.getElementById("close-info-button");
+
+const achievementsBtn = document.getElementById("achievements-button");
 
 function updateHintDisplay() {
 
@@ -192,7 +199,7 @@ function savePuzzleProgress() {
         JSON.stringify(allProgress)
     );
 
-
+    checkAchievementNotifications();
     console.log(
         `Saved progress for Puzzle #${puzzle.id}`
     );
@@ -352,6 +359,7 @@ async function restorePuzzleProgress() {
         const primaryType =
             pokemonData?.primaryType;
 
+        
 
         cells.forEach(cell => {
 
@@ -1281,9 +1289,8 @@ function updateFoundWords() {
             pill.classList.add(
                 "spangram-pill"
             );
-
         }
-
+       
 
         pill.textContent = word;
 
@@ -1581,8 +1588,90 @@ function createPokedexEntry(id, pokemon) {
     type.textContent = (pokemon.types || []).join(" / ");
     entry.appendChild(type);
 
+    entry.addEventListener(
+        "click", () => {
+            openInfo(id, pokemon);
+        }
+    );
     return entry;
 }
+
+function openPkmnInfo(id, pokemon) {
+    const information = document.createElement("div");
+
+    information.classList.add("pokedex-information");
+    information.classList.add("discovered");
+
+    const numberInfo = document.createElement("div");
+
+    numberInfo.classList.add("pokedex-number-info");
+    numberInfo.textContent = `#${String(id).padStart(3, "0")}`;
+    information.appendChild(numberInfo);
+
+    const nameInfo = document.createElement("h2");
+
+    nameInfo.classList.add("pokedex-info-name");
+    nameInfo.textContent = pokemon.displayName || pokemon.name;
+
+    information.appendChild(nameInfo);
+
+    const typeInfo = document.createElement("p");
+
+    typeInfo.classList.add("pokedex-info-type");
+    typeInfo.textContent = `Type: ${(pokemon.types || []).join(" / ")}`;
+
+    information.appendChild(typeInfo);
+
+        information.style.setProperty(
+        "--type-color",
+        TYPE_COLORS[pokemon.primaryType] || "#999999"
+    );
+    const types = pokemon.types?.length
+    ? pokemon.types
+    : [pokemon.primaryType];
+
+const primaryColor = TYPE_COLORS[types[0]] || "#999";
+const secondaryColor = TYPE_COLORS[types[1]] || primaryColor;
+
+const typeDisplay = information.querySelector(".pokedex-info-type");
+
+typeDisplay.style.setProperty("--primary-type-color", primaryColor);
+typeDisplay.style.setProperty("--secondary-type-color", secondaryColor);
+
+typeDisplay.textContent = types.filter(Boolean).join(" / ");
+
+        if (pokemon.sprite) {
+        const imageInfo = document.createElement("img");
+
+        imageInfo.classList.add("pokedex-info-sprite");
+        imageInfo.src = pokemon.sprite;
+        imageInfo.alt = pokemon.displayName || pokemon.name;
+
+        information.appendChild(imageInfo);
+    }
+
+
+    appendPokedexDetails(information, pokemon.id ?? id);
+
+    return information;
+}
+
+function openInfo(id, pokemon) {
+    pkmnInfoContent.innerHTML = "";
+
+    const information =  openPkmnInfo(id, pokemon);
+    pkmnInfoContent.appendChild(information);
+
+   // pokedexView.classList.add("hidden");
+    pkmnInfoBox.classList.remove("hidden");
+
+}
+
+function closeInfo(){
+    pkmnInfoBox.classList.add("hidden");
+    //pokedexView.classList.remove("hidden");
+}
+closeInfoButton.addEventListener("click", closeInfo);
 
 function openPokedex() {
     renderPokedex();
@@ -1737,6 +1826,16 @@ if (resetButton){ resetButton.addEventListener(
     showConfirmReset
 );}
 
+const pkmnSp = document.querySelector(".pokedex-entry");
+if (pkmnSp){
+    pkmnSp.addEventListener(
+        "click", 
+        () => {
+        console.log("you hit me"); 
+    }
+    );}
+
+
 if (previousPuzzleButton){
 previousPuzzleButton.addEventListener(
     "click",
@@ -1771,6 +1870,8 @@ function randomPuzzles() {
         console.log(`Loaded puzzle #${puzzles[randomPuzzleIndex].id}`);
 }
 
+
+
 if (randomButton) {
 randomButton.addEventListener(
     "click", 
@@ -1795,6 +1896,10 @@ if (closeButton) {
 closeButton.addEventListener(
     "click", closeRules);
 }
+if (closeButtonBtm) {
+closeButtonBtm.addEventListener(
+    "click", closeRules);
+}
 
 //loginButton.addEventListener("click",  (event) => {
 //  event.preventDefault(); 
@@ -1809,6 +1914,12 @@ if (indexButton) {
 indexButton.addEventListener("click", (event) => {
     event.preventDefault();
     window.location.href = 'index.html'; });
+}
+
+if (achievementsBtn) {
+    achievementsBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.location.href = 'achievements.html';});  
 }
 /* =========================================================
    START GAME
