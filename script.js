@@ -1,9 +1,12 @@
 /* =========================================================
    POKEMON STRANDS
    ========================================================= */
+// Determine which page is being played
+const gameMode =
+    document.body.dataset.gameMode || "daily";
 
+// Current puzzle state
 let currentPuzzleIndex = 0;
-
 let puzzle = puzzles[currentPuzzleIndex];
 
 
@@ -107,7 +110,7 @@ const closeButtonBtm = document.getElementById("close-button-btm");
 
 const loginButton = document.getElementById("login-button");
 const allPuzzleBtn = document.getElementById("all-puzzles");
-const randomButton = document.getElementById("random-puzzle-button");
+const allPuzzleBtn2 = document.getElementById("all-puzzles2");
 const indexButton = document.getElementById("back-to-index");
 
 const pkmnInfoBox = document.querySelector(".info-box");
@@ -453,10 +456,30 @@ async function restorePuzzleProgress() {
         `Restored Puzzle #${puzzle.id}`
     );
 }
-    async function loadPuzzle(index) {
+async function loadPuzzle(index) {
 
     // Prevent invalid puzzle numbers
     if (index < 0 || index >= puzzles.length) {
+        return;
+    }
+
+    const selectedPuzzle = puzzles[index];
+
+    // Daily mode can only load today's puzzle
+    if (gameMode === "daily") {
+
+        const dailyPuzzle = getDailyPuzzle();
+
+        if (!dailyPuzzle || selectedPuzzle.id !== dailyPuzzle.id) 
+            {
+            return;
+        }
+    }
+
+    // Unlimited mode can only load released puzzles
+    if (
+        gameMode === "unlimited" && !isArchivePuzzleAvailable(selectedPuzzle.id)
+    ) {
         return;
     }
 
@@ -475,7 +498,16 @@ async function restorePuzzleProgress() {
 
 
     // Update puzzle number
-    puzzleNumberElement.textContent = `Puzzle #${puzzle.id}`;
+if (gameMode === "daily") {
+
+    puzzleNumberElement.textContent =
+        `Daily Puzzle #${puzzle.id}`;
+
+} else {
+
+    puzzleNumberElement.textContent =
+        `Puzzle #${puzzle.id}`;
+}
 
 
     // Update theme
@@ -501,11 +533,33 @@ async function restorePuzzleProgress() {
 
     // Enable / disable navigation buttons
 
-    previousPuzzleButton.disabled =
-        currentPuzzleIndex === 0;
+if (gameMode === "unlimited") {
 
-    nextPuzzleButton.disabled =
-        currentPuzzleIndex === puzzles.length - 1;
+    const archiveIds = getArchivePuzzles()
+        .map(p => p.id);
+
+    const position = archiveIds.indexOf(puzzle.id);
+
+    if (previousPuzzleButton) {
+        previousPuzzleButton.disabled = position <= 0;
+    }
+
+    if (nextPuzzleButton) {
+        nextPuzzleButton.disabled =
+            position === -1 ||
+            position >= archiveIds.length - 1;
+    }
+
+} else {
+
+    if (previousPuzzleButton) {
+        previousPuzzleButton.disabled = true;
+    }
+
+    if (nextPuzzleButton) {
+        nextPuzzleButton.disabled = true;
+    }
+}
 
     bonusWords.clear();
 
@@ -1718,6 +1772,9 @@ function closeRules() {
 ========================================================= */
 function showCompletedAlert() {
     document.getElementById("completedAlert");
+    if (gameMode === "daily") {
+    renderDailyResultsGrid();
+}
     document.getElementById("completedAlert").classList.remove("hidden");
 }
 
@@ -1740,6 +1797,173 @@ function checkWin() {
 
     }
 
+}
+
+/* ==========================================
+   SHARE DAILY PUZZLE
+========================================== */
+
+
+
+async function shareDailyPuzzle() {
+
+    if (gameMode !== "daily") return;
+
+    const results = getDailyResults();
+
+    const shareButton =
+        document.getElementById("share-daily-button");
+
+    const shareStatus =
+        document.getElementById("share-status");
+
+    const formattedDate = new Date().toLocaleDateString(
+        "en-US",
+        {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        }
+    );
+
+    const puzzleURL = new URL(
+        "index.html",
+        window.location.href
+    ).href;
+
+    const shareText =
+        `Pokemon Strands - Daily #${puzzle.id}\n` +
+        `${formattedDate}\n\n` +
+        `${results.grid}\n\n` +
+        `${results.wordsFound}/${results.totalWords} words found\n` +
+        `Hints revealed: ${results.hintsRevealed}\n\n` +
+        `Can you solve today's puzzle?\n` +
+        `${puzzleURL}`;
+
+    try {
+
+        // Copy directly to clipboard
+        await navigator.clipboard.writeText(shareText);
+
+        // Update button text
+        if (shareButton) {
+            shareButton.textContent = "Copied!";
+        }
+
+        if (shareStatus) {
+            shareStatus.textContent =
+                "Results copied to clipboard!";
+        }
+
+    } catch (error) {
+
+        console.error("Clipboard error:", error);
+
+        if (shareStatus) {
+            shareStatus.textContent =
+                "Please copy your results manually.";
+        }
+
+        // Fallback for browsers without clipboard access
+        window.prompt(
+            "Copy your puzzle results:",
+            shareText
+        );
+    }
+}
+
+
+
+/* ==========================================
+   SHARE BUTTON EVENT
+========================================== */
+
+const shareDailyButton =
+    document.getElementById("share-daily-button");
+
+if (shareDailyButton) {
+
+    shareDailyButton.addEventListener(
+        "click",
+        shareDailyPuzzle
+    );
+
+}
+
+/* ==========================================
+   DAILY PUZZLE EMOJI RESULTS
+========================================== */
+
+function getDailyResults() {
+
+    // Normalize words so spaces, hyphens and
+    // capitalization don't affect comparisons.
+    const normalizeWord = word =>
+        String(word).toUpperCase().replace(/[^A-Z]/g, "");
+
+    const spangram = normalizeWord(puzzle.spangram);
+
+    const themeWords = new Set(
+        puzzle.words.map(normalizeWord)
+    );
+
+    const results = [];
+
+    // Sets preserve the order words were found.
+    for (const word of foundWords) {
+
+        const normalized = normalizeWord(word);
+
+        if (normalized === spangram) {
+            results.push("🟨");
+        }
+        else if (themeWords.has(normalized)) {
+            results.push("🟦");
+        }
+    }
+
+    // Split the results into rows of 5 squares.
+    const rows = [];
+
+    for (let i = 0; i < results.length; i += 5) {
+        rows.push(
+            results.slice(i, i + 5).join("")
+        );
+    }
+
+    return {
+        grid: rows.join("\n"),
+        wordsFound: results.length,
+        totalWords: puzzle.words.length + 1,
+        hintsRevealed: revealedHints.size
+    };
+}
+
+/* ==========================================
+   DISPLAY RESULTS IN COMPLETION POPUP
+========================================== */
+
+function renderDailyResultsGrid() {
+
+    if (gameMode !== "daily") return;
+
+    const results = getDailyResults();
+
+    const gridElement =
+        document.getElementById("daily-results-grid");
+
+    const hintsElement =
+        document.getElementById("daily-results-hints");
+
+    if (gridElement) {
+        gridElement.textContent = results.grid;
+    }
+
+    if (hintsElement) {
+        hintsElement.textContent =
+            `${results.wordsFound}/${results.totalWords} words found` +
+            ` • ${results.hintsRevealed} hints revealed`;
+    }
 }
 
 
@@ -1836,48 +2060,45 @@ if (pkmnSp){
     );}
 
 
-if (previousPuzzleButton){
-previousPuzzleButton.addEventListener(
-    "click",
-    () => {
 
-        loadPuzzle(currentPuzzleIndex - 1);
+function navigateArchivePuzzle(direction) {
 
-    }
-);}
+    if (gameMode !== "unlimited") return;
 
-if(nextPuzzleButton){
-nextPuzzleButton.addEventListener(
-    "click",
-    () => {
+    const archive = getArchivePuzzles();
 
-        loadPuzzle(currentPuzzleIndex + 1);
+    const currentPosition = archive.findIndex(
+        p => p.id === puzzle.id
+    );
 
-    }
-);}
+    const nextPosition = currentPosition + direction;
 
-const randomPuzzle = Math.floor(Math.random() * currentPuzzleIndex.length);
-function randomPuzzles() {
-  if (puzzles.length <= 1){
+    if (
+        nextPosition < 0 ||
+        nextPosition >= archive.length
+    ) {
         return;
-       }
-       let randomPuzzleIndex;
-       do {
-        randomPuzzleIndex = Math.floor(Math.random() * puzzles.length);
-       } while (
-        randomPuzzleIndex === currentPuzzleIndex );
-        loadPuzzle(randomPuzzleIndex)
-        console.log(`Loaded puzzle #${puzzles[randomPuzzleIndex].id}`);
+    }
+
+    const nextPuzzle = archive[nextPosition];
+
+    // Navigate using the puzzle ID
+    window.location.href =
+        `puzzle.html?puzzle=${nextPuzzle.id}`;
 }
 
-
-
-if (randomButton) {
-randomButton.addEventListener(
-    "click", 
- randomPuzzles
-);
+if (previousPuzzleButton) {
+    previousPuzzleButton.addEventListener("click", () => {
+        navigateArchivePuzzle(-1);
+    });
 }
+
+if (nextPuzzleButton) {
+    nextPuzzleButton.addEventListener("click", () => {
+        navigateArchivePuzzle(1);
+    });
+}
+
 if (hintButton) {
 hintButton.addEventListener(
     "click",
@@ -1905,11 +2126,19 @@ closeButtonBtm.addEventListener(
 //  event.preventDefault(); 
 //  window.location.href = 'http://127.0.0.1:5500/login.html'; });
 
+if(allPuzzleBtn2) {
+    allPuzzleBtn2.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.location.href = 'all-puzzles.html';});
+    }
+
 if (allPuzzleBtn) {
 allPuzzleBtn.addEventListener("click", (event) => {
     event.preventDefault();
     window.location.href = 'all-puzzles.html';});   
 }
+
+
 if (indexButton) {
 indexButton.addEventListener("click", (event) => {
     event.preventDefault();
@@ -1921,53 +2150,125 @@ if (achievementsBtn) {
     event.preventDefault();
     window.location.href = 'achievements.html';});  
 }
+const dailyPuzzleBtn = document.getElementById("daily-puzzle-button");
+
+if (dailyPuzzleBtn) {
+dailyPuzzleBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    window.location.href = 'index.html'; });
+}
+// document.getElementById("daily-puzzle-button")
+//     ?.addEventListener("click", () => {
+
+//         const dailyPuzzle = getDailyPuzzle(puzzles);
+
+//         if (!dailyPuzzle) return;
+
+//         const index = puzzles.findIndex(
+//             puzzle => puzzle.id === dailyPuzzle.id
+//         );
+
+//         if (index === -1) return;
+
+//         currentPuzzleIndex = index;
+
+//         // Call your existing puzzle loading function here.
+//         loadPuzzle(currentPuzzleIndex);
+
+//     });
 /* =========================================================
    START GAME
 ========================================================= */
 
 function startGame() {
 
-    /*
-        Check the URL for a puzzle.
-    */
+    let startingPuzzleIndex = -1;
 
-    const urlParameters =
-        new URLSearchParams(
-            window.location.search);
+    /* ==================================
+       DAILY PUZZLE MODE
+    ================================== */
 
-    const requestedPuzzle =
-        Number(
-            urlParameters.get("puzzle"));
+    if (gameMode === "daily") {
+        const dailyDateElement =
+    document.getElementById("daily-puzzle-date");
 
-    /*
-        Make sure the requested puzzle actually exists.
-    */
+if (dailyDateElement) {
+    dailyDateElement.textContent =
+        new Date().toLocaleDateString("en-US", {
+            month: "long",
+            day: "numeric",
+            year: "numeric"
+        });
+}
+        const dailyPuzzle = getDailyPuzzle();
 
-    let startingPuzzle = 0;
+        if (dailyPuzzle) {
 
-    if (
-        Number.isInteger(requestedPuzzle) && requestedPuzzle >= 0 && requestedPuzzle < puzzles.length
-    ) 
-    {
-        startingPuzzle = requestedPuzzle;
+            startingPuzzleIndex = puzzles.findIndex(
+                p => p.id === dailyPuzzle.id
+            );
+
+            console.log(
+                `Today's Daily Puzzle: #${dailyPuzzle.id}`
+            );
+
+        } else {
+
+            puzzleNumberElement.textContent =
+                "Daily Puzzle Unavailable";
+
+            messageElement.textContent =
+                "Today's puzzle hasn't been added yet.";
+
+        }
     }
 
-    /*
-        Load requested puzzle.
-    */
+    /* ==================================
+       UNLIMITED PUZZLE MODE
+    ================================== */
 
-    loadPuzzle(
-        startingPuzzle
-    );
+    else if (gameMode === "unlimited") {
 
+        const urlParameters =
+            new URLSearchParams(window.location.search);
+
+        const requestedId =
+            Number(urlParameters.get("puzzle"));
+
+        if (
+            urlParameters.has("puzzle") &&
+            Number.isInteger(requestedId) &&
+            isArchivePuzzleAvailable(requestedId)
+        ) {
+
+            startingPuzzleIndex = puzzles.findIndex(
+                p => p.id === requestedId
+            );
+
+        } else {
+
+            // No valid released puzzle was requested
+            window.location.replace("all-puzzles.html");
+            return;
+        }
+    }
+
+    /* ==================================
+       LOAD THE SELECTED PUZZLE
+    ================================== */
+
+    if (startingPuzzleIndex !== -1) {
+        loadPuzzle(startingPuzzleIndex);
+    }
+
+    // Keep your existing hint word bank
     loadHintWordBank()
         .catch(error => {
-
-            console.error("Could not finish loading hint word bank:",
+            console.error(
+                "Could not finish loading hint word bank:",
                 error
             );
         });
-
 }
 
 startGame();

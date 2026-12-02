@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Blaka&family=Carter+One&family=Ceviche+One&family=Honk:MORF,SHLN@15,63.1&family=Jersey+10&family=Passero+One&family=Shojumaru&family=Stalinist+One&display=swap" rel="stylesheet">
+
+    <title>Pokemon Strands</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-game-mode="unlimited">
+
+                <header class="header-row">
+                <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"> </h1>
+               <!-- <p class="subtitle-ceviche-one-regular">A Pokemon word puzzle</p> -->
+                <section class="button-backs">
+                <!-- <button id="login-button" class="login-button" a href="login.html">Login</button> -->
+                 <button id="daily-puzzle-button" class="pokedex-button">Daily Puzzle</button>
+                <button id="pokedex-button" class="pokedex-button">Pokedex</button>
+                <button id="howto-button" class="howto-button">How To Play</button>
+                <button id="all-puzzles" class="all-puzzles" a href="all-puzzles.html">All Puzzles</button>
+                <button id="achievements-button" class="achievements-button" a href="achievements.html">Achievements</button>
+                </section>
+            </header>
+    <main class="game-container">
+
+    <div class="game-layout">
+
+        <div class="game-main">
+
+
+            <section class="theme-section">
+                <p class="theme-label">PUZZLE THEME:</p>
+                <h2 id="theme">Loading...</h2>
+                <p class="difficulty-label">Difficulty:</p>
+                <h3 id="difficulty">Loading... </h3>
+            </section>
+
+                <section class="puzzle-navigation">
+
+                <button id="previous-puzzle">
+                    ← Back
+                </button>
+
+                <span id="puzzle-number">
+                    Puzzle #1
+                </span>
+
+                <button id="next-puzzle">
+                    Next →
+                </button>
+
+                </section>
+
+                    
+
+    <section class="hint-section">
+
+            <div class="hint-info">
+
+            <span>
+                Hint progress:
+                <strong id="hint-progress">0 / 3</strong>
+            </span>
+
+            <span>
+                Hints:
+                <strong id="hint-count">0</strong>
+            </span>
+
+        </div>
+
+        <button id="hint-button" disabled>
+            Use Hint
+        </button>
+    </section>
+
+            <!-- Game board -->
+    <div class="board-wrapper">
+
+            <svg id="connection-lines" class="connection-lines" aria-hidden="true"></svg>
+
+            <section id="board"class="board"aria-label="Pokémon word puzzle"></section>
+    </div>
+
+            <!-- Current selected word -->
+            <section class="selection-section">
+                <div id="current-word">Select letters</div>
+
+            </section>
+
+
+        </div>
+
+    <!--Found Word-->
+
+        <aside class="found-section">
+                        <!-- Buttons -->
+            <aside class="controls">
+               
+                <button id="submit-button">Submit</button>
+                 <button id="clear-button">Clear</button>
+
+                            </aside>
+            <h3>Found Words:</h3>
+            <section class="progress-section">
+                        <span id="progress">0 / 7 found</span>
+                    </section>
+
+            <div id="found-words">
+                <p class="empty-message">No words found yet.</p>
+            </div>
+             <p id="message">
+                    Drag through neighboring letters to form a word.
+                </p>
+                <button id="reset-button">Reset Puzzle</button>
+        </aside>
+    </div>
+    </main>
+
+
+
+
+
+
+<main id="howto-view" class="howto-container hidden">
+
+    <section class="howto-header">
+
+        <button id="close-button">
+            ← BACK</button>
+
+        <div class="howto-title-row">
+
+            <div>
+                <p class="howto-eyebrow">Pokemon Strands Guide</p>
+                <h1 id="howto-header">How to Play</h1> 
+            </div>
+            <img src="UnownQuestion.png" id="question-image" alt="Unown question mark">
+        </div>
+
+    </section>
+
+
+    <section class="howto-content">
+
+
+        <!-- BASIC RULES -->
+
+        <article class="howto-card">
+
+            <div class="howto-card-number">1</div>
+
+            <div class="howto-card-content">
+
+                <h2>
+                    Find the Theme Words</h2>
+
+                <p>
+                    Drag through neighboring letters to create words.
+                    Find every Pokemon that matches the puzzle's theme.</p>
+
+                <p>
+                    When a theme word is found, its letters stay
+                    highlighted using that Pokemon's primary type color. </p>
+
+                <p>
+                    Theme words completely fill the board and never
+                    overlap one another.</p>
+            </div>
+        </article>
+
+
+        <!-- SPANGRAM -->
+
+        <article class="howto-card howto-card-spangram">
+
+            <div class="howto-card-number"> 2 </div>
+
+
+            <div class="howto-card-content">
+
+                <h2>
+                    Find the Spangram</h2>
+
+                <p>
+                    The spangram describes the puzzle's overall theme
+                    and connects two opposite sides of the board.</p>
+
+                <p>
+                    It may contain one or more words and highlights
+                    in gold when discovered.</p>
+
+                <div class="howto-example-text">
+
+                    <strong>Example</strong>
+                    <p>
+                        The spangram could be
+                        <span class="example-spangram">FIRE TYPE</span>
+                        with Pokémon such as
+                        <span class="example-fire">MAGMAR</span>,
+                        <span class="example-fire">CHARMANDER</span>
+                        and
+                        <span class="example-bug">VOLCARONA</span>.
+                    </p>
+                </div>
+
+
+                <div class="howto-example-image">
+                    <img src="pkmn-strands-example.png" id="example-screenshot" alt="Example Pokémon Strands puzzle">
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- HINTS -->
+
+        <article class="howto-card">
+
+            <div class="howto-card-number">3</div>
+
+            <div class="howto-card-content">
+
+                <h2> Earn Hints </h2>
+
+                <p> Finding valid non-theme words increases your hint progress. </p>
+
+                <div class="hint-rule">
+
+                    <span class="hint-number"> 3 </span>
+                        
+                    <span>  non-theme words </span>
+
+                    <span class="hint-arrow"> →</span>
+                    
+                    <span>One hint</span>
+
+                </div>
+
+                <p> Using a hint highlights every letter belonging
+                    to one remaining theme word.</p>
+            </div>
+        </article>
+                <article class="howto-card">
+
+            <div class="howto-card-number">4</div>
+
+            <div class="howto-card-content">
+
+                <h2> Bonus Content </h2>
+
+                <p> Each Pokemon you reveal gets recorded to your Pokedex! </p>
+
+                <p> Complete puzzles to unlock a variety of achievements. </p>
+            </div>
+                </article>
+        <button id="close-button-btm">
+            ← BACK
+        </button>
+    </section>
+
+</main>
+
+    <main id="pokedex-view" class="pokedex-container hidden">
+        <section class="pokedex-header">
+           <!-- <button id="back-to-game-button" class="pokedex-back">← Back to Puzzle</button> -->
+            <h1>Pokedex</h1>
+            <p id="pokedex-overall">0 / 1025 Discovered!</p>
+            <p id="pokedex-tip">Click on a discovered Pokemon for more information!</p>
+        </section>
+       <div id="region-container" class="region-container">
+        <button data-region="kanto" class="kanto-button">Kanto</button>
+        <button data-region="johto" class="johto-button">Johto</button>
+        <button data-region="hoenn" class="hoenn-button">Hoenn</button>
+        <button data-region="sinnoh" class="sinnoh-button">Sinnoh</button>
+        <button data-region="unova" class="unova-button">Unova</button>
+        <button data-region="kalos" class="kalos-button">Kalos</button>
+        <button data-region="alola" class="alola-button">Alola</button>
+        <button data-region="galar" class="galar-button">Galar</button>
+        <button data-region="paldea" class="paldea-button">Paldea</button>
+        </div>
+        <div id="pokedex-regions"></div>
+
+    </main>
+
+        <div id="info-box" class="info-box hidden">
+        <!-- <div id="pokemon-info-content-overlay" class="pokemon-info-content-overlay hidden"> -->
+            <div class="pokemon-info-popup">
+                <div class="info-top"></div>
+                <img src="pokeball.png" class="info-center-pokeball" alt="">
+                        <button id="close-info-button">←</button>
+        <div id="pokemon-info-content"></div>
+             <div class="info-bottom"></div>
+                    </div>
+   
+        </div>
+    <!--Completed Puzzle-->
+    <div id="completedAlert" class="completedAlert hidden">
+        <div class="completedAlert-box">
+
+            <h2 id="complete-msg">Puzzle Complete!</h2>
+
+            <p>You Caught 'em all!</p>
+            <p>Work towards completing your Pokedex!</p>
+            <p><img src="ditto-pokemon.gif" id="ditto-gif"></p>
+
+            <button onclick="closeCompletedAlert()" >Cool</button>
+        </div>
+    </div>
+
+     <!--Reset Puzzle Confirmation-->
+     <div id="confirmReset" class="confirmReset hidden">
+        <div class="confirmReset-box">
+            <h2 id="confirmReset-msg">Are you sure you want to reset this puzzle?</h2>
+            <p>Doing so will erase this puzzle's save data.</p>
+            <button onclick="closeConfirmReset()">No</button>
+            <button onclick="resetGame()">Yes</button>
+        </div>
+     </div>
+
+<div class="legal-box" id="legal-box">
+    <p>PaulChamp Games is not affiliated with Nintendo and does not own or claim any rights to any Nintendo trademark or the Pokémon trademark, and all references to such are used for commentary and informational purposes only.</p>
+    <p>New puzzles at midnight EST | For bugs or feedback: contact@pchamp.com</p>
+</div>
+<script src="englishWords-part1.js"></script>
+<script src="englishWords-part2.js"></script>
+<script src="englishWords-part3.js"></script>
+<script src="englishWords-part4.js"></script>
+<script src="englishWords-part5.js"></script>
+<script src="englishWords-part6.js"></script>
+<script src="englishWords-loader.js"></script>
+
+<script src="puzzles.js"></script>
+<script src="dailyPuzzle.js"></script>
+<script src="pokemonAPI.js"></script>
+<script src="script.js"></script>
+<script src="achievementData.js"></script>
+<script src="achievementNotifications.js"></script>
+
+</body>
+</html>

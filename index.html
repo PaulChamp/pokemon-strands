@@ -13,16 +13,16 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body>
+<body data-game-mode="daily">
 
                 <header class="header-row">
                 <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"> </h1>
                <!-- <p class="subtitle-ceviche-one-regular">A Pokemon word puzzle</p> -->
                 <section class="button-backs">
                 <!-- <button id="login-button" class="login-button" a href="login.html">Login</button> -->
-                <button id="random-puzzle-button" class="random-puzzle-button">Random Puzzle</button>
-                <button id="howto-button" class="howto-button">How To Play</button>
+                 <button id="daily-puzzle-button" class="pokedex-button">Daily Puzzle</button>
                 <button id="pokedex-button" class="pokedex-button">Pokedex</button>
+                <button id="howto-button" class="howto-button">How To Play</button>
                 <button id="all-puzzles" class="all-puzzles" a href="all-puzzles.html">All Puzzles</button>
                 <button id="achievements-button" class="achievements-button" a href="achievements.html">Achievements</button>
                 </section>
@@ -30,10 +30,12 @@
     <main class="game-container">
 
     <div class="game-layout">
-
         <div class="game-main">
-
-
+         <div id="daily-puzzle-banner">
+             <span>DAILY CHALLENGE</span>
+            <h2 id="daily-puzzle-date"></h2>
+             <p>Play a new Pokemon Strands puzzle every day!</p>
+         </div>
             <section class="theme-section">
                 <p class="theme-label">PUZZLE THEME:</p>
                 <h2 id="theme">Loading...</h2>
@@ -163,11 +165,11 @@
 
                 <p>
                     Drag through neighboring letters to create words.
-                    Find every Pokémon that matches the puzzle's theme.</p>
+                    Find every Pokemon that matches the puzzle's theme.</p>
 
                 <p>
                     When a theme word is found, its letters stay
-                    highlighted using that Pokémon's primary type color. </p>
+                    highlighted using that Pokemon's primary type color. </p>
 
                 <p>
                     Theme words completely fill the board and never
@@ -230,7 +232,7 @@
 
                 <h2> Earn Hints </h2>
 
-                <p> Finding valid non-theme words increases yourhint progress. </p>
+                <p> Finding valid non-theme words increases your hint progress. </p>
 
                 <div class="hint-rule">
 
@@ -249,6 +251,19 @@
             </div>
         </article>
 
+        <article class="howto-card">
+
+            <div class="howto-card-number">4</div>
+
+            <div class="howto-card-content">
+
+                <h2> Bonus Content </h2>
+
+                <p> Each Pokemon you reveal gets recorded to your Pokedex! </p>
+
+                <p> Complete puzzles to unlock a variety of achievements. </p>
+            </div>
+        </article>
         <button id="close-button-btm">
             ← BACK
         </button>
@@ -290,18 +305,41 @@
    
         </div>
     <!--Completed Puzzle-->
-    <div id="completedAlert" class="completedAlert hidden">
-        <div class="completedAlert-box">
+<div id="completedAlert" class="completedAlert hidden">
+    <div class="completedAlert-box">
 
-            <h2 id="complete-msg">Puzzle Complete!</h2>
+        <h2 id="complete-msg">Daily Puzzle Complete!</h2>
 
-            <p>You Caught 'em all!</p>
-            <p>Work towards completing your Pokedex!</p>
-            <p><img src="ditto-pokemon.gif" id="ditto-gif"></p>
+        <p>Come back tomorrow for a brand new challenge.</p>
 
-            <button onclick="closeCompletedAlert()" >Cool</button>
+        <p> <img src="ditto-pokemon.gif" id="ditto-gif"> </p>
+
+            <div class="daily-results">
+                <h3>Your Results</h3>
+
+                <pre id="daily-results-grid"></pre>
+
+                <p id="daily-results-hints"></p>
+            </div>
+
+        <div class="completion-buttons">
+
+            <button id="share-daily-button" type="button">
+                Share Puzzle
+            </button>
+
+            <button id="all-puzzles2" >All Puzzles</button>
+
+            <button onclick="closeCompletedAlert()">
+                Close
+            </button>
+
         </div>
+
+        <p id="share-status" aria-live="polite"></p>
+
     </div>
+</div>
 
      <!--Reset Puzzle Confirmation-->
      <div id="confirmReset" class="confirmReset hidden">
@@ -309,7 +347,7 @@
             <h2 id="confirmReset-msg">Are you sure you want to reset this puzzle?</h2>
             <p>Doing so will erase this puzzle's save data.</p>
             <button onclick="closeConfirmReset()">No</button>
-            <button onclick="resetGame()">Yes</button>
+            <button onclick="resetGame()" id="resetGame">Yes</button>
         </div>
      </div>
 
@@ -326,6 +364,7 @@
 <script src="englishWords-loader.js"></script>
 
 <script src="puzzles.js"></script>
+<script src="dailyPuzzle.js"></script>
 <script src="pokemonAPI.js"></script>
 <script src="script.js"></script>
 <script src="achievementData.js"></script>

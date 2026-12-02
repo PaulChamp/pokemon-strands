@@ -127,10 +127,10 @@ function createAchievementCard(achievement, stats) {
     // Status
     const status = document.createElement("span");
     status.classList.add("achievement-status");
-
+const percentage = Math.min( 100, (current / target) * 100);
     status.textContent = unlocked
         ? "Unlocked"
-        : "Locked🔒";
+        : `Locked🔒${Math.round(percentage)}%`;
 
     card.appendChild(name);
     card.appendChild(description);

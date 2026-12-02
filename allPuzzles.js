@@ -10,6 +10,8 @@ const indexButtonBtm = document.getElementById("back-to-index-bottom");
 
 const filterButtons = document.querySelectorAll(".filter-button");
 
+const randomButton = document.getElementById("random-puzzle-button");
+
 const PUZZLE_PROGRESS_KEY =
     "pokemonStrandsPuzzleProgressV1";
 
@@ -129,9 +131,10 @@ function renderAllPuzzles() {
 
     puzzlePicker.innerHTML = "";
 
+const archivePuzzles = getArchivePuzzles();
 
-    puzzles.forEach(
-        (puzzle, index) => {
+archivePuzzles.forEach(
+    (puzzle) => {
 
 
             const puzzleCard =
@@ -158,7 +161,7 @@ function renderAllPuzzles() {
             puzzleNumber.classList.add("puzzle-card-number");
 
 
-            puzzleNumber.textContent = `Puzzle #${puzzle.id}`;
+            puzzleNumber.textContent = `${puzzle.releaseDate}`;
 
             /*
                 Status badge.
@@ -351,8 +354,8 @@ function renderAllPuzzles() {
                 "click",
                 () => {
 
-                    window.location.href =
-                        `index.html?puzzle=${index}`;
+                window.location.href =
+                    `puzzle.html?puzzle=${puzzle.id}`;
 
                 }
             );
@@ -435,6 +438,28 @@ function filterPuzzles(difficulty) {
 
     });
 }
+
+function randomPuzzles() {
+
+    const availablePuzzles = getArchivePuzzles();
+
+    if (availablePuzzles.length === 0) {
+        return;
+    }
+
+    const randomIndex = Math.floor(
+        Math.random() * availablePuzzles.length
+    );
+
+    const selectedPuzzle = availablePuzzles[randomIndex];
+
+    window.location.href =
+        `puzzle.html?puzzle=${selectedPuzzle.id}`;
+}
+
+document.getElementById("random-puzzle-button")
+    ?.addEventListener("click", randomPuzzles);
+
 
 /* =========================================================
    BACK BUTTON

@@ -43,7 +43,29 @@ const puzzleAchievements = [
         description: "Complete 100 puzzles.",
         target: 100,
         progress: stats => stats.completedPuzzles
-    }
+    },
+        {
+        id: "onehundredfifty-puzzles",
+        name: "Gym Leader",
+        description: "Complete 150 puzzles.",
+        target: 150,
+        progress: stats => stats.completedPuzzles
+    },
+        {
+        id: "twohundred-puzzles",
+        name: "Elite Four Member",
+        description: "Complete 200 puzzles.",
+        target: 200,
+        progress: stats => stats.completedPuzzles
+    },
+    {
+        id: "threehundred-puzzles",
+        name: "Champion",
+        description: "Complete 300 puzzles.",
+        target: 300,
+        progress: stats => stats.completedPuzzles
+    },
+    
 ];
 
 const pokedexAchievements = [
@@ -88,6 +110,13 @@ const pokedexAchievements = [
         name: "Pokedex 75%",
         description: "Discover 750 different Pokemon.",
         target: 750,
+        progress: stats => stats.discoveredPokemon
+    },
+            {
+        id: "1025-pokemon",
+        name: "Pokemon Professor",
+        description: "Discover EVERY Pokemon.",
+        target: 1025,
         progress: stats => stats.discoveredPokemon
     }
 ];
@@ -146,6 +175,141 @@ const pokemonAchievements = [
 
     // Add more here later
 
+
+/* ==========================================
+   PUZZLE DIFFICULTY ACHIEVEMENTS
+========================================== */
+
+// Get saved completed puzzle IDs
+function getCompletedPuzzleIds() {
+
+    let savedProgress = {};
+
+    try {
+        savedProgress = JSON.parse(
+            localStorage.getItem(
+                "pokemonStrandsPuzzleProgressV1"
+            ) || "{}"
+        );
+    } catch (error) {
+        console.error("Could not read puzzle progress:", error);
+    }
+
+    return new Set(
+        Object.entries(savedProgress)
+            .filter(([id, progress]) => progress?.completed)
+            .map(([id]) => Number(id))
+    );
+}
+
+// Get every puzzle with a specific difficulty
+function getPuzzlesByDifficulty(difficulty) {
+
+    return puzzles.filter(
+        puzzle =>
+            puzzle.difficulty?.toLowerCase() ===
+            difficulty.toLowerCase()
+    );
+}
+
+// Count completed puzzles of that difficulty
+function countCompletedDifficulty(difficulty) {
+
+    const completedIds = getCompletedPuzzleIds();
+
+    return getPuzzlesByDifficulty(difficulty)
+        .filter(puzzle => completedIds.has(puzzle.id))
+        .length;
+}
+
+// New achievements
+const difficultyAchievements = [
+    {
+        id: "all-easy-puzzles",
+        name: "Easy Master",
+        description: "Complete every Easy puzzle.",
+        target: getPuzzlesByDifficulty("Easy").length,
+        progress: stats => countCompletedDifficulty("Easy")
+    },
+    {
+        id: "all-medium-puzzles",
+        name: "Medium Master",
+        description: "Complete every Medium puzzle.",
+        target: getPuzzlesByDifficulty("Medium").length,
+        progress: stats => countCompletedDifficulty("Medium")
+    },
+    {
+        id: "all-hard-puzzles",
+        name: "Hard Master",
+        description: "Complete every Hard puzzle.",
+        target: getPuzzlesByDifficulty("Hard").length,
+        progress: stats => countCompletedDifficulty("Hard")
+    }
+];
+
+// Add to your existing achievements
+puzzleAchievements.push(...difficultyAchievements);
+
+
+/* ==========================================
+   REGIONAL POKEDEX ACHIEVEMENTS
+========================================== */
+
+const regionalPokedexRanges = [
+    { region: "Kanto", start: 1, end: 151 },
+    { region: "Johto", start: 152, end: 251 },
+    { region: "Hoenn", start: 252, end: 386 },
+    { region: "Sinnoh", start: 387, end: 493 },
+    { region: "Unova", start: 494, end: 649 },
+    { region: "Kalos", start: 650, end: 721 },
+    { region: "Alola", start: 722, end: 809 },
+    { region: "Galar", start: 810, end: 905 },
+    { region: "Paldea", start: 906, end: 1025 }
+];
+
+
+function countDiscoveredInRange(stats, start, end) {
+
+    const discovered = getDiscoveredPokemonIds(
+        stats.discoveredData
+    );
+
+    let count = 0;
+
+    for (let id = start; id <= end; id++) {
+
+        if (discovered.has(id)) {
+            count++;
+        }
+
+    }
+
+    return count;
+}
+
+
+const regionalPokedexAchievements =
+    regionalPokedexRanges.map(region => ({
+
+        id: `${region.region.toLowerCase()}-pokedex-master`,
+
+        name: `${region.region} Pokedex Completed`,
+
+        description:
+            `Discover every Pokemon introduced in ${region.region}.`,
+
+        target: region.end - region.start + 1,
+
+        progress: stats =>
+            countDiscoveredInRange(
+                stats,
+                region.start,
+                region.end
+            )
+    }));
+
+// Add all 9 regional achievements
+pokedexAchievements.push(...regionalPokedexAchievements);
 
 /* =========================================================
    POKEMON SPECIFIC ACHIEVEMENTS
@@ -286,7 +450,33 @@ const paradoxPokemon = [
     1020, 1021, 1022, 1023,
     1007, 1008
 ];
-
+// All 11 Ultra Beast species
+const ultraBeastIds = [
+    793, // Nihilego
+    794, // Buzzwole
+    795, // Pheromosa
+    796, // Xurkitree
+    797, // Celesteela
+    798, // Kartana
+    799, // Guzzlord
+    803, // Poipole
+    804, // Naganadel
+    805, // Stakataka
+    806  // Blacephalon
+];
+// All 10 traditional pseudo-legendaries
+const pseudoLegendaryIds = [
+    149, // Dragonite
+    248, // Tyranitar
+    373, // Salamence
+    376, // Metagross
+    445, // Garchomp
+    635, // Hydreigon
+    706, // Goodra
+    784, // Kommo-o
+    887, // Dragapult
+    998  // Baxcalibur
+];
 // Convert discovered Pokémon into a Set of National Dex IDs
 function getDiscoveredPokemonIds(discoveredData) {
 
@@ -327,3 +517,34 @@ function countLegendaryRegions(discoveredData) {
 
     }).length;
 }
+
+
+const specialCollectionAchievements = [
+    {
+        id: "all-ultra-beasts",
+        name: "Interdimensional",
+        description: "Discover all 11 Ultra Beasts.",
+        target: ultraBeastIds.length,
+
+        progress: stats =>
+            countPokemonFromList(
+                stats.discoveredData,
+                ultraBeastIds
+            )
+    },
+    {
+        id: "all-pseudo-legendaries",
+        name: "The 600 Club",
+        description: "Discover all 10 pseudo legendary Pokemon.",
+        target: pseudoLegendaryIds.length,
+
+        progress: stats =>
+            countPokemonFromList(
+                stats.discoveredData,
+                pseudoLegendaryIds
+            )
+    }
+];
+
+// Add to your existing Pokemon achievements
+pokemonAchievements.push(...specialCollectionAchievements);

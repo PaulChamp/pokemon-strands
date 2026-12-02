@@ -1,7 +1,7 @@
 const puzzles = [
     {
         id: 1,
-
+        releaseDate: "Nov 1, 2026",
         theme: "Just Once!",
         difficulty: "Easy",
         spangram: "MONOTYPE",
@@ -30,7 +30,7 @@ const puzzles = [
 
     {
         id: 2,
-
+        releaseDate: "Nov 2, 2026",
         theme: "Stay Grounded",
         difficulty: "Hard",
         spangram: "CANTLEARNFLY",
@@ -57,7 +57,7 @@ const puzzles = [
     },
             {
         id: 3,
-
+        releaseDate: "Nov 3, 2026",
         theme: "Whetstone?!",
         difficulty: "Easy",
         spangram: "WATERSTONEEVO",
@@ -691,7 +691,7 @@ const puzzles = [
 {
     id: 27,
 
-    theme: "Start with an Umbrella",
+    theme: "Get an Umbrella!",
 
     difficulty: "Easy",
 
@@ -747,7 +747,7 @@ const puzzles = [
 {
     id: 29,
 
-    theme: "Recreate it ALL",
+    theme: "Re Do it ALL",
 
     difficulty: "Medium",
 
@@ -802,25 +802,8 @@ const puzzles = [
     ]
 },
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
        {
-       id: 34,
+       id: 31,
 
        theme: "Sticks and Stones",
        difficulty: "Easy",
@@ -845,6 +828,9 @@ const puzzles = [
            ["L", "G", "A", "S", "N", "P"]
        ]
    },
+
+
+
    { id: 38,
     theme: "Good Morning",
     difficulty: "Medium",

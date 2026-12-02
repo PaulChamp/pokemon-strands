@@ -35,13 +35,6 @@ body {
     color: #222222;
 }
 
-.game-container {
-    width: 100%;
-    max-width: 900px;
-    margin: 0 auto;
-    justify-content: center;
-}
-
 .game-layout {
     display: grid;
     grid-template-columns: minmax(0, 520px) 220px;
@@ -97,15 +90,38 @@ header h1 {
   font-style: normal;
   font-size: 28px;
 }
+#daily-puzzle-banner {
+    text-align: center;
+    border: 3px solid black;
+    border-radius: 20px;
+    padding: 12px;
+    max-height: 120px;
+     background-color: #4d7186;
+    color: #ddf4ff;
+}
+#daily-puzzle-banner span {
+    font-family: "Carter One", system-ui;
+    color: #f4d03f;
+    font-size: 18px;
+}
+#daily-puzzle-banner h2 {
+    font-family: "Jersey 10", sans-serif;
+    font-size: 40px;
+    letter-spacing: 0.1em;
+    margin: 4px 0;
+}
 
-
+#daily-puzzle-banner p {
+    margin: 0;
+}
 /* ------------------------------
    THEME
 -------------------------------- */
 
 .theme-section {
     text-align: center;
-    margin: 25px 0 10px;
+    margin: 25px 0 0 ;
+    /* background-color: #6574c7; */
 }
 
 .theme-label {
@@ -230,7 +246,12 @@ font-family: "Carter One", system-ui;
     margin: 0;
 }
 
-
+.game-main {
+    width: 600px;
+    margin-left: 70px;
+    /* border: 1px solid black;
+    border-radius: 20px; */
+}
 /*
     Line layer sits over the board.
 
@@ -502,7 +523,10 @@ font-family: "Carter One", system-ui;
 /* ------------------------------
    BUTTONS
 -------------------------------- */
-
+body[data-game-mode="daily"] #previous-puzzle,
+body[data-game-mode="daily"] #next-puzzle {
+    display: none;
+}
  .controls {
     display: flex;
     flex-direction: column; 
@@ -547,6 +571,8 @@ font-family: "Carter One", system-ui;
     text-align: center;
     color: #e45252;
 }
+
+
 
 #clear-button:hover {
     background-color: #afafaf;
@@ -658,34 +684,6 @@ font-family: "Carter One", system-ui;
     box-shadow: 0 8px 0 rgba(0, 0, 0, 0.18);
 }
 
-
-.random-puzzle-button {
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-
-    padding: 20px 10px;
-
-    border: 1px solid #bbbbbb;
-    border-top-style: none;
-
-    color: rgb(221, 244, 255);
-    background-color: #4d7186;
-
-    font-size: 20px;
-    font-family: "Carter One", system-ui;
-
-    cursor: pointer;
-    text-align: center;
-}
-
-.random-puzzle-button:hover{
-    background-color:#5d859c;
-    transform: translateY(2px);
-    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-}
-
-
 .achievements-button {
     width: 100%;
     min-width: 0;
@@ -747,7 +745,7 @@ background-color:#5d859c;
 .found-section {
     width: 300px;
     padding: 18px;
-    margin-left: 70px;
+    margin-left: 120px;
 
     border: 1px solid #000000;
     border-radius: 12px;
@@ -755,7 +753,7 @@ background-color:#5d859c;
     background-color: #4d7186;
 
     position: relative;
-    top: 225px;
+    top: 270px;
 }
 
 .found-section h3 {
@@ -837,6 +835,10 @@ background-color:#5d859c;
 
     font-weight: bold;
     cursor: pointer;
+}
+
+#resetGame {
+    background-color: darkred;
 }
 /* ------------------------------
    Completed POPUP
@@ -1017,6 +1019,28 @@ background-color:#5d859c;
 .filter-button.active {
     background-color: #4d7186;
     color: white;
+}
+.random-puzzle-button {
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+
+    padding: 8px 18px;
+
+    border: 2px solid #000;
+    border-radius: 10px;
+    background-color: #111111;
+    color: #ffffff;
+    font-size: 14px;
+    font-family: "Carter One", system-ui;
+
+    cursor: pointer;
+    text-align: center;
+}
+
+.random-puzzle-button:hover{
+    transform: translateY(-2px);
+    background-color: #000000;
 }
 /* Subtitle */
 
@@ -2114,14 +2138,14 @@ margin: 18px 0;
   margin: 0 0 6px; 
 }
 #history-btn{
-    padding: 10px;
-    border: 1px solid black;
+    padding: 9px;
+    border: 2px solid black;
     border-radius: 12px;
     font-family: "Carter One", system-ui;
     font-weight: 400;
     font-style: normal;
-    font-size: 18px;
-    background-color: #7cc8fc;
+    font-size: 16px;
+    background-color: #ffffff;
     cursor: pointer;
 }
 
@@ -2164,7 +2188,7 @@ margin: 18px 0;
     display: flex;
     flex-direction: column;
 
-    min-height: 80px;
+    max-height: fit-content;
     margin: 10px 15px;
 
     border: 2px solid #000000;
@@ -2178,7 +2202,7 @@ margin: 18px 0;
   font-weight: 400;
   font-style: normal;
   font-size: 24px;
-    margin-bottom: 0;}
+    margin: 0;}
 
 .achievement-card.achievement-unlocked p {
     color: #4e4e4e;
@@ -2201,7 +2225,7 @@ font-family: "Carter One", system-ui;
   font-weight: 400;
   font-style: normal;
   font-size: 24px;
-margin-bottom: 0;}
+margin: 0;}
 
 .achievement-status {
     text-align: center;
