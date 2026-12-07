@@ -3191,3 +3191,412 @@ html, body {
         padding: 9px 10px;
     }
 }
+
+
+/* ============================================================
+   MOBILE POKEDEX + ACHIEVEMENTS FIX (2026-12-07)
+   Keep after all existing stylesheet rules.
+   ============================================================ */
+
+/* POKEDEX: viewport-sized overlay; the overlay scrolls, not the card. */
+#info-box {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    transform: none;
+    z-index: 10000;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    padding: 28px clamp(12px, 3vw, 24px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.62);
+    -webkit-overflow-scrolling: touch;
+}
+
+#info-box .pokemon-info-popup {
+    flex: 0 1 850px;
+    width: 100%;
+    min-width: 0;
+    max-width: 850px;
+    max-height: none;
+    margin: auto;
+}
+
+#pokemon-info-content {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+#pokemon-info-content .pokedex-information,
+#pokemon-info-content .pokedex-information.discovered {
+    width: 100%;
+    min-width: 0;
+    max-width: 660px;
+    max-height: none;
+    margin-inline: auto;
+}
+
+.pokedex-sprite-stats {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}
+
+.pokedex-info-sprite,
+.pokedex-info-sprite img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.pokedex-info-type {
+    max-width: 100%;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.pokedex-measurements {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.pokedex-height,
+.pokedex-weight,
+.pokedex-stats,
+.pokedex-entries {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.pokedex-stat-section {
+    min-width: 0;
+    margin: 12px 0 22px;
+}
+
+.pokedex-stat-row {
+    grid-template-columns: minmax(56px, 7ch) minmax(0, 1fr) 3ch;
+    gap: 8px;
+}
+
+.pokedex-stat-track {
+    width: 100%;
+    min-width: 0;
+}
+
+.pokedex-stat-value {
+    margin-left: 0;
+}
+
+.pokedex-ability-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    white-space: normal;
+    overflow-x: visible;
+}
+
+.pokedex-ability,
+.pokedex-ability-two,
+.pokedex-ability-three {
+    flex: 1 1 130px;
+    min-width: 0;
+}
+
+#close-info-button {
+    width: 46px;
+    height: 44px;
+    right: 10px;
+    top: 9px;
+    z-index: 10;
+    font-size: 26px;
+}
+
+/* ACHIEVEMENTS: sections stack, cards form the responsive grid. */
+.achievements-page {
+    width: 100%;
+    max-width: 1180px;
+    min-width: 0;
+    margin-inline: auto;
+    padding: 18px clamp(12px, 3vw, 28px) 36px;
+}
+
+#achievements-container {
+    width: 100%;
+    min-width: 0;
+}
+
+.achievement-category {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 0 25px;
+}
+
+.achievement-category h2 {
+    margin: 14px 0 18px;
+}
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+}
+
+.achievement-list .achievement-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 14px;
+    overflow-wrap: anywhere;
+}
+
+.achievement-progress {
+    min-width: 0;
+}
+
+.achievement-progress-bar {
+    min-width: 0;
+}
+
+.achievement-progress-text {
+    min-width: 50px;
+    color: #1b3553;
+}
+
+/* Achievement history: keep all content inside the popup. */
+.history-overlay {
+    overflow-x: hidden;
+    overflow-y: auto;
+    align-items: flex-start;
+    padding: 28px 14px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.history-popup {
+    flex: 0 1 850px;
+    width: 100%;
+    min-width: 0;
+    max-height: none;
+    margin: auto;
+}
+
+.history-body {
+    min-width: 0;
+}
+
+.history-heading {
+    min-width: 0;
+}
+
+.history-heading h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#achievement-history {
+    max-height: min(55dvh, 550px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.achievement-history-card {
+    min-width: 0;
+}
+
+.achievement-history-content {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    text-align: left;
+}
+
+.achievement-history-content h3,
+.achievement-history-content p {
+    max-width: none;
+    overflow-wrap: anywhere;
+}
+
+#close-history {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    justify-content: center;
+    font-size: 30px;
+}
+
+@media (max-width: 600px) {
+    #info-box {
+        padding: 35px 12px 18px;
+    }
+
+    #info-box .pokemon-info-popup {
+        max-height: none;
+        border-width: 3px;
+        border-radius: 22px;
+    }
+
+    #info-box .info-top {
+        height: 52px;
+        border-radius: 18px 18px 0 0;
+    }
+
+    #info-box .info-bottom {
+        height: 26px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    #pokemon-info-content {
+        padding: 14px 12px 20px;
+    }
+
+    #info-box .info-center-pokeball {
+        width: 62px;
+        height: 62px;
+        top: -28px;
+        border-width: 3px;
+    }
+
+    #info-box .pokedex-sprite-stats {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+    }
+
+    #info-box .pokedex-info-sprite,
+    #info-box .pokedex-info-sprite img {
+        max-width: min(100%, 180px);
+        max-height: 180px;
+    }
+
+    #info-box .pokedex-info-name {
+        font-size: clamp(30px, 9vw, 44px);
+    }
+
+    #info-box .pokedex-info-type {
+        font-size: clamp(21px, 6vw, 30px);
+    }
+
+    #info-box .pokedex-measurements {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    #info-box .pokedex-height,
+    #info-box .pokedex-weight {
+        padding: 8px 5px;
+    }
+
+    #info-box .pokedex-stat-row {
+        grid-template-columns: 58px minmax(0, 1fr) 30px;
+        gap: 6px;
+        font-size: 13px;
+    }
+
+    #info-box .pokedex-stats {
+        padding: 10px;
+    }
+
+    #info-box .pokedex-entries {
+        font-size: 14px;
+    }
+
+    .achievements-page {
+        padding: 14px 12px 28px;
+    }
+
+    .achievements-page h1 {
+        font-size: 46px;
+    }
+
+    .achievement-category h2 {
+        font-size: 30px;
+    }
+
+    .achievement-list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .achievement-list .achievement-card h3 {
+        font-size: 20px;
+    }
+
+    .history-popup {
+        border-width: 3px;
+        border-radius: 22px;
+        max-height: none;
+    }
+
+    .history-top {
+        height: 58px;
+        border-radius: 18px 18px 0 0;
+    }
+
+    .history-bottom {
+        height: 28px;
+        border-radius: 0 0 18px 18px;
+    }
+
+    .history-body {
+        padding: 18px 12px;
+    }
+
+    .history-heading {
+        gap: 6px;
+    }
+
+    .history-heading h2 {
+        font-size: clamp(25px, 7vw, 34px);
+    }
+
+    .history-heading img {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+    }
+
+    .history-center-pokeball {
+        width: 62px;
+        height: 62px;
+        top: -28px;
+        border-width: 3px;
+    }
+
+    .achievement-history-card {
+        gap: 10px;
+        padding: 10px;
+        border-width: 2px;
+        border-radius: 12px;
+    }
+
+    .achievement-history-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .achievement-history-content h3 {
+        font-size: 16px;
+    }
+
+    .achievement-history-content p {
+        font-size: 12px;
+    }
+
+    .achievement-history-date {
+        justify-content: flex-start;
+    }
+}

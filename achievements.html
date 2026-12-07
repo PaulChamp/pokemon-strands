@@ -4,81 +4,54 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Blaka&family=Carter+One&family=Ceviche+One&family=Honk:MORF,SHLN@15,63.1&family=Jersey+10&family=Passero+One&family=Shojumaru&family=Stalinist+One&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Blaka&family=Carter+One&family=Ceviche+One&family=Honk:MORF,SHLN@15,63.1&family=Jersey+10&family=Passero+One&family=Shojumaru&family=Stalinist+One&display=swap" rel="stylesheet">
     <title>Strands Achievements</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261207b">
 </head>
 <body>
     <header class="header-row">
-                <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"> </h1>
+        <h1 class="ceviche-one-regular"><img src="strands-logo.PNG" id="pokemon-logo" alt="Pokemon"></h1>
         <section class="button-backs2">
-            <button id="back-to-index" class="back-to-index">
-                Back
-            </button>
-        </section> 
+            <button id="back-to-index" class="back-to-index">Back</button>
+        </section>
     </header>
 
-<main class="achievements-page">
+    <main class="achievements-page">
+        <h1>Achievements</h1>
+        <button id="history-btn">Achievement History</button>
 
-    <h1>Achievements</h1>
-    <button id="history-btn">Achievement History</button>
-
-
-<div id="achievement-history-overlay" class="history-overlay hidden">
-
-    <div class="history-popup">
-        <div class="history-top"></div>
-        <img src="./pokeball.png" class="history-center-pokeball"alt="">
-
-        <button id="close-history" class="history-close">
-            &times;
-        </button>
-
-        <div class="history-body">
-
-            <div class="history-heading">
-                <img src="./pokeball.png" alt="">
-                <h2>Achievement History</h2>
-                <img src="./pokeball.png" alt="">
+        <div id="achievement-history-overlay" class="history-overlay hidden">
+            <div class="history-popup">
+                <div class="history-top"></div>
+                <img src="./pokeball.png" class="history-center-pokeball" alt="">
+                <button id="close-history" class="history-close" aria-label="Close achievement history">&times;</button>
+                <div class="history-body">
+                    <div class="history-heading">
+                        <img src="./pokeball.png" alt="">
+                        <h2>Achievement History</h2>
+                        <img src="./pokeball.png" alt="">
+                    </div>
+                    <p class="history-subtitle">View your previously unlocked achievements.</p>
+                    <div id="achievement-history"></div>
+                </div>
+                <div class="history-bottom"></div>
             </div>
-
-            <p class="history-subtitle">
-                View your previously unlocked achievements.
-            </p>
-
-            <div id="achievement-history"></div>
-
         </div>
 
-        <div class="history-bottom"></div>
-
-    </div>
-
-</div>
-
-        <div id="achievement-history"></div>
-    </section>
-
-    <div id="achievements-container"></div>
-
-            <section class="button-backs2">
-
-            <button id="back-to-index-bottom" class="back-to-index">
-                Back
-            </button>
-
+        <div id="achievements-container"></div>
+        <section class="button-backs2">
+            <button id="back-to-index-bottom" class="back-to-index">Back</button>
         </section>
-</main>
-    
+    </main>
 
     <div class="legal-box" id="legal-box">
-    <p>PaulChamp Games is not affiliated with Nintendo and does not own or claim any rights to any Nintendo trademark or the Pokémon trademark, and all references to such are used for commentary and informational purposes only.</p>
-    <p>New puzzles at midnight EST | For bugs or feedback: contact@pchamp.com</p>
+        <p>PaulChamp Games is not affiliated with Nintendo and does not own or claim any rights to any Nintendo trademark or the Pokémon trademark, and all references to such are used for commentary and informational purposes only.</p>
+        <p>New puzzles at midnight EST | For bugs or feedback: contact@pchamp.com</p>
+    </div>
     <script src="puzzles.js"></script>
     <script src="achievementData.js"></script>
     <script src="achievementNotifications.js"></script>
     <script src="achievements.js"></script>
-</div>
 </body>
 </html>
