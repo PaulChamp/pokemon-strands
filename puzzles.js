@@ -1,7 +1,7 @@
 const puzzles = [
     {
         id: 1,
-        releaseDate: "Nov 1, 2026",
+        releaseDate: "Dec 1, 2026",
         theme: "Just Once!",
         difficulty: "Easy",
         spangram: "MONOTYPE",
@@ -30,7 +30,7 @@ const puzzles = [
 
     {
         id: 2,
-        releaseDate: "Nov 2, 2026",
+        releaseDate: "Dec 2, 2026",
         theme: "Stay Grounded",
         difficulty: "Hard",
         spangram: "CANTLEARNFLY",
@@ -57,7 +57,7 @@ const puzzles = [
     },
             {
         id: 3,
-        releaseDate: "Nov 3, 2026",
+        releaseDate: "Dec 3, 2026",
         theme: "Whetstone?!",
         difficulty: "Easy",
         spangram: "WATERSTONEEVO",
@@ -84,7 +84,7 @@ const puzzles = [
 
      {
         id: 4,
-
+        releaseDate: "Dec 4, 2026",
         theme: "I'm Not Done!",
         difficulty: "Easy",
         spangram: "CROSSGENERATION",
@@ -111,7 +111,7 @@ const puzzles = [
 
         {
         id: 5,
-
+        releaseDate: "Dec 5, 2026",
         theme: "Back Stronger",
         difficulty: "Hard",
         spangram: "TRADEEVOLUTION",
@@ -137,7 +137,7 @@ const puzzles = [
     },
     {
         id: 6,
-
+        releaseDate: "Dec 6, 2026",
         theme: "Blasting Off!",
         difficulty: "Easy",
         spangram: "TEAMROCKET",
@@ -164,7 +164,7 @@ const puzzles = [
     },
        {
        id: 7,
-
+        releaseDate: "Dec 7, 2026",
        theme: "Let The Sparks Fly!",
        difficulty: "Easy",
        spangram: "THUNDERSTONEEVO",
@@ -190,8 +190,8 @@ const puzzles = [
    },
        {
        id: 8,
-
-       theme: "Hawaii Changes", difficulty: "Medium", spangram: "ALOLANFORMS",
+        releaseDate: "Dec 8, 2026",
+       theme: "Island Changes", difficulty: "Medium", spangram: "ALOLANFORMS",
 
        words: [
            "EXEGGUTOR",
@@ -216,7 +216,7 @@ const puzzles = [
    { 
     id: 9,
     theme: "Head in the Clouds", difficulty: "Hard", spangram: "REGIONALBIRD",
-
+    releaseDate: "Dec 9, 2026",
     words: [
         "PIDGEY",
         "STARLY",
@@ -239,7 +239,7 @@ const puzzles = [
    },
    { id: 10,
     theme: "Sick of Water", difficulty: "Hard", spangram: "TEAMMAGMA",
-
+    releaseDate: "Dec 10, 2026",
     words: [
         "POOCHYENA",
         "NUMEL",
@@ -265,7 +265,7 @@ const puzzles = [
 
    {
     id: 11,
-
+    releaseDate: "Dec 11, 2026",
     theme: "Copycat!", difficulty: "Medium",  spangram: "PIKACLONES",
 
     words: [
@@ -292,7 +292,7 @@ const puzzles = [
 
    {
     id: 12,
-
+    releaseDate: "Dec 12, 2026",
     theme: "Subzero",  difficulty: "Medium", spangram: "ICESTONE",
 
     words: [
@@ -319,7 +319,7 @@ const puzzles = [
 
    {
     id: 13,
-
+    releaseDate: "Dec 13, 2026",
     theme: "8 Times!?", difficulty: "Medium", spangram: "EEVEELUTIONS",
 
     words: [
@@ -345,8 +345,8 @@ const puzzles = [
 
       {
     id: 14,
-
-    theme: "New & Newer", difficulty: "Hard", spangram: "EVOLVEWITHMOVE",
+    releaseDate: "Dec 14, 2026",
+    theme: "New & Newer*", difficulty: "Hard", spangram: "EVOLVEWITHMOVE",
 
     words: [
         "DIPPLIN",
@@ -371,7 +371,7 @@ const puzzles = [
 
          {
     id: 15,
-
+    releaseDate: "Dec 15, 2026",
     theme: "Scared of the Dark",
     difficulty: "Easy",
     spangram: "PSYCHICTYPES",
@@ -399,7 +399,7 @@ const puzzles = [
    },
             {
     id: 16,
-
+    releaseDate: "Dec 16, 2026",
     theme: "One Day Old",
     difficulty: "Medium",
     spangram: "BABYPOKEMON",
@@ -427,7 +427,7 @@ const puzzles = [
    },
    {
     id: 17,
-
+    releaseDate: "Dec 17, 2026",
     theme: "Like Lightning",   difficulty: "Medium",
     spangram: "REALLYFAST",
 
@@ -452,7 +452,7 @@ const puzzles = [
 },
 {
     id: 18,
-
+    releaseDate: "Dec 18, 2026",
     theme: "Youngster Joey",
     difficulty: "Hard",
     spangram: "REGIONALRODENT",
@@ -478,6 +478,7 @@ const puzzles = [
 
    },
       { id: 19,
+        releaseDate: "Dec 19, 2026",
     theme: "Spaced Out...",
     difficulty: "Easy",
     spangram: "MOONSTONE",
@@ -503,6 +504,7 @@ const puzzles = [
 
    },
      { id: 20,
+        releaseDate: "Dec 20, 2026",
     theme: "Sick of Land!",
     difficulty: "Hard",
     spangram: "TEAMAQUA",
@@ -528,6 +530,7 @@ const puzzles = [
 
    },
      { id: 21,
+        releaseDate: "Dec 21, 2026",
     theme: "Across the Board",
     difficulty: "Hard",
     spangram: "SIXHUNDREDS",
@@ -554,6 +557,7 @@ const puzzles = [
 
    },
         { id: 22,
+    releaseDate: "Dec 22, 2026",
     theme: "Judge by the Cover",
     difficulty: "Medium",
     spangram: "BOXLEGENDARY",
@@ -580,6 +584,7 @@ const puzzles = [
    },
          { 
     id: 23,
+    releaseDate: "Dec 23, 2026",
     theme: "I Choose You!",
     difficulty: "Hard",
     spangram: "ANIMEDEBUT",
@@ -607,7 +612,7 @@ const puzzles = [
    },  
 {
     id: 24,
-
+    releaseDate: "Dec 24, 2026",
     theme: "Take Your Time",
 
     difficulty: "Hard",
@@ -636,7 +641,7 @@ const puzzles = [
 },
 {
     id: 25,
-
+    releaseDate: "Dec 25, 2026",
     theme: "Almost Famous",
 
     difficulty: "Medium",
@@ -664,7 +669,7 @@ const puzzles = [
 },
     {
         id: 26,
-
+        releaseDate: "Dec 26, 2026",
         theme: "Getting Hotter!",
         difficulty: "Easy",
         spangram: "FIRESTONEEVOS",
@@ -690,7 +695,7 @@ const puzzles = [
     },
 {
     id: 27,
-
+    releaseDate: "Dec 27, 2026",
     theme: "Get an Umbrella!",
 
     difficulty: "Easy",
@@ -718,7 +723,7 @@ const puzzles = [
 },
 {
     id: 28,
-
+    releaseDate: "Dec 28, 2026",
     theme: "Eeeyuck!",
 
     difficulty: "Hard",
@@ -746,7 +751,7 @@ const puzzles = [
 },
 {
     id: 29,
-
+    releaseDate: "Dec 29, 2026",
     theme: "Re Do it ALL",
 
     difficulty: "Medium",
@@ -774,7 +779,7 @@ const puzzles = [
 },
 {
     id: 30,
-
+    releaseDate: "Dec 30, 2026",
     theme: "Not Ready Yet…",
 
     difficulty: "Medium",
@@ -804,7 +809,7 @@ const puzzles = [
 
        {
        id: 31,
-
+        releaseDate: "Dec 31, 2026",
        theme: "Sticks and Stones",
        difficulty: "Easy",
        spangram: "LEAFSTONES",
@@ -828,10 +833,117 @@ const puzzles = [
            ["L", "G", "A", "S", "N", "P"]
        ]
    },
+{
+    id: 32,
+    releaseDate: "Jan 1, 2027",
+    theme: "Legendary Titans",
+    difficulty: "Hard",
+    spangram: "REGIANT",
 
+    words: [
+        "REGIROCK",
+        "REGICE",
+        "REGISTEEL",
+        "REGIDRAGO",
+        "REGIGIGAS"
+    ],
+
+    grid: [
+        ["R", "O", "I", "G", "E", "R"],
+        ["I", "C", "D", "A", "G", "O"],
+        ["G", "K", "R", "G", "E", "R"],
+        ["E", "R", "I", "S", "A", "G"],
+        ["T", "N", "A", "E", "G", "I"],
+        ["R", "E", "I", "C", "I", "E"],
+        ["R", "G", "I", "S", "G", "R"],
+        ["E", "G", "T", "E", "E", "L"]
+    ]
+},
+
+{
+    id: 33,
+    releaseDate: "Jan 2, 2027",
+    theme: "Calm Beginings",
+    difficulty: "Easy",
+    spangram: "GRASSSTARTER",
+
+    words: [
+        "SPRIGATITO",
+        "GROOKEY",
+        "TURTWIG",
+        "TREECKO",
+        "SNIVY"
+    ],
+
+    grid: [
+        ["G", "E", "R", "T", "Y", "S"],
+        ["R", "E", "C", "V", "I", "N"],
+        ["A", "S", "K", "P", "R", "I"],
+        ["G", "S", "O", "S", "G", "A"],
+        ["I", "S", "T", "A", "R", "T"],
+        ["W", "Y", "E", "K", "T", "I"],
+        ["T", "T", "O", "R", "E", "T"],
+        ["U", "R", "O", "G", "R", "O"]
+    ]
+},
+
+{
+    id: 34,
+    releaseDate: "Jan 3, 2027",
+    theme: "Wild Area Changes",
+    difficulty: "Medium",
+    spangram: "GALARIAN",
+
+    words: [
+        "DARMANITAN",
+        "SLOWPOKE",
+        "FARFETCHD",
+        "WEEZING",
+        "YAMASK"
+    ],
+
+    grid: [
+        ["D", "T", "E", "N", "N", "A"],
+        ["H", "C", "F", "A", "I", "T"],
+        ["Z", "I", "R", "I", "N", "A"],
+        ["E", "N", "A", "R", "M", "A"],
+        ["E", "G", "F", "A", "R", "D"],
+        ["W", "O", "K", "L", "K", "Y"],
+        ["W", "P", "E", "A", "S", "A"],
+        ["O", "L", "S", "G", "A", "M"]
+    ]
+},
+
+{
+    id: 35,
+    releaseDate: "Jan 4, 2027",
+    theme: "I'm STARVING",
+    difficulty: "Medium",
+    spangram: "FOODBASED",
+
+    words: [
+        "APPLIN",
+        "CHERUBI",
+        "DACHSBUN",
+        "VANILLUXE",
+        "TATSUGIRI"
+    ],
+
+    grid: [
+        ["I", "L", "P", "A", "T", "A"],
+        ["N", "O", "O", "P", "S", "T"],
+        ["F", "L", "E", "D", "G", "U"],
+        ["L", "U", "X", "B", "I", "R"],
+        ["N", "I", "A", "H", "E", "I"],
+        ["A", "V", "S", "C", "R", "I"],
+        ["D", "E", "B", "U", "B", "D"],
+        ["N", "U", "S", "H", "C", "A"]
+    ]
+},
 
 
    { id: 38,
+    releaseDate: "Jan 7, 2027",
     theme: "Good Morning",
     difficulty: "Medium",
     spangram: "SUNSTONEEVO",
@@ -856,6 +968,8 @@ const puzzles = [
     ]
 
    },
+
+
 
 
        

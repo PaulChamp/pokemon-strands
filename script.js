@@ -2157,6 +2157,15 @@ dailyPuzzleBtn.addEventListener("click", (event) => {
     event.preventDefault();
     window.location.href = 'index.html'; });
 }
+
+const accountBtn = document.getElementById("account-button");
+
+if (accountBtn) {
+    accountBtn.addEventListener("click", (event) => {
+        event.preventDefault();
+        window.location.href = 'account.html';
+    });
+}
 // document.getElementById("daily-puzzle-button")
 //     ?.addEventListener("click", () => {
 

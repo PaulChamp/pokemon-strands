@@ -4,7 +4,7 @@
 ========================================== */
 
 // November 1, 2026
-const DAILY_START_DATE = Date.UTC(2026, 10, 1);
+const DAILY_START_DATE = Date.UTC(2026, 11, 1);
 
 const MILLISECONDS_PER_DAY = 86400000;
 
