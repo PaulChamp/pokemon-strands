@@ -232,8 +232,7 @@ function getSavedPuzzleProgress() {
 
 function clearSavedPuzzleProgress() {
 
-    const allProgress =
-        getAllPuzzleProgress();
+    const allProgress = getAllPuzzleProgress();
 
 
     delete allProgress[puzzle.id];
@@ -251,10 +250,7 @@ function clearSavedPuzzleProgress() {
 }
 async function restorePuzzleProgress() {
 
-    const saved =
-        getSavedPuzzleProgress();
-
-
+    const saved = getSavedPuzzleProgress();
     /*
         No save exists for this puzzle.
     */
@@ -300,8 +296,7 @@ async function restorePuzzleProgress() {
 
     for (const word of foundWords) {
 
-        const path =
-            findWordPath(word);
+        const path = findWordPath(word);
 
 
         if (!path) {
@@ -334,19 +329,12 @@ async function restorePuzzleProgress() {
 
             cells.forEach(cell => {
 
-                cell.classList.add(
-                    "spangram"
-                );
+                cell.classList.add("spangram");
 
             });
 
 
-            createPermanentLine(
-                cells,
-                "spangram-line"
-            );
-
-
+            createPermanentLine( cells, "spangram-line");
             continue;
         }
 
@@ -495,7 +483,8 @@ async function loadPuzzle(index) {
     foundWords.clear();
 
     isDragging = false;
-
+    activePointerId = null;
+    lastPointerPosition = null;
 
     // Update puzzle number
 if (gameMode === "daily") {
@@ -710,36 +699,41 @@ function createBoard() {
             cell.dataset.column = columnIndex;
 
 
-            /*
-               POINTER DOWN
-
-               Works for both mouse and touchscreen.
-            */
-
+            // Pointer Events support mouse, touch, and stylus.
+            // Individual taps can extend an existing selection, too.
             cell.addEventListener("pointerdown", (event) => {
+                if (event.button !== 0 || activePointerId !== null) return;
+                if (cell.classList.contains("found") ||
+                    cell.classList.contains("spangram")) return;
 
                 event.preventDefault();
+                activePointerId = event.pointerId;
+                isDragging = true;
+                lastPointerPosition = {
+                    x: event.clientX,
+                    y: event.clientY
+                };
 
-                startSelection(cell);
+                const lastCell = selectedCells[selectedCells.length - 1];
 
-            });
-
-
-            /*
-               POINTER ENTER
-
-               When dragging over another letter,
-               attempt to add it.
-            */
-
-            cell.addEventListener("pointerenter", () => {
-
-                if (isDragging) {
-
-                    addCell(cell);
-
+                if (!lastCell) {
+                    startSelection(cell);
+                } else if (cell !== lastCell) {
+                    if (cellsAreAdjacent(lastCell, cell)) {
+                        addCell(cell);
+                    } else {
+                        // A non-adjacent tap begins a new word.
+                        startSelection(cell);
+                    }
                 }
 
+                // Keep receiving pointermove even when the finger moves
+                // outside the original cell.
+                try {
+                    board.setPointerCapture(event.pointerId);
+                } catch (error) {
+                    console.debug("Pointer capture unavailable:", error);
+                }
             });
 
 
@@ -908,6 +902,15 @@ function createPermanentLine(
         polyline
     );
 }
+function getCellUnderPointer(event) {
+    const element = document.elementFromPoint(
+        event.clientX,
+        event.clientY
+    );
+
+    const cell = element?.closest(".cell") || null;
+    return cell && board.contains(cell) ? cell : null;
+}
 
 /* =========================================================
    ADD LETTER
@@ -1068,15 +1071,56 @@ function updateCurrentWord() {
    FINISH DRAGGING
 ========================================================= */
 
-document.addEventListener("pointerup", () => {
+// Track a single active pointer. Tap-by-tap selection is retained
+// after lifting a finger; Submit/Clear keep their existing behavior.
+let activePointerId = null;
+let lastPointerPosition = null;
 
-    if (!isDragging) {
-        return;
+board.addEventListener("pointermove", (event) => {
+    if (!isDragging || event.pointerId !== activePointerId) return;
+
+    event.preventDefault();
+
+    const current = { x: event.clientX, y: event.clientY };
+    const previous = lastPointerPosition || current;
+    const distance = Math.hypot(current.x - previous.x, current.y - previous.y);
+
+    // Sample along the motion so fast swipes don't skip a letter.
+    const steps = Math.max(1, Math.ceil(distance / 8));
+
+    for (let step = 1; step <= steps; step++) {
+        const fraction = step / steps;
+        const cell = getCellUnderPointer({
+            clientX: previous.x + (current.x - previous.x) * fraction,
+            clientY: previous.y + (current.y - previous.y) * fraction
+        });
+
+        if (cell && board.contains(cell)) {
+            addCell(cell); // Existing adjacency and backtracking checks.
+        }
     }
 
-    isDragging = false;
-
+    lastPointerPosition = current;
 });
+
+function finishPointerSelection(event) {
+    if (event.pointerId !== activePointerId) return;
+
+    isDragging = false;
+    activePointerId = null;
+    lastPointerPosition = null;
+
+    try {
+        if (board.hasPointerCapture(event.pointerId)) {
+            board.releasePointerCapture(event.pointerId);
+        }
+    } catch (error) {
+        console.debug("Pointer capture already released:", error);
+    }
+}
+
+document.addEventListener("pointerup", finishPointerSelection);
+document.addEventListener("pointercancel", finishPointerSelection);
 
 
 /* =========================================================
@@ -1979,6 +2023,8 @@ function resetGame() {
     foundWords.clear();
 
     isDragging = false;
+    activePointerId = null;
+    lastPointerPosition = null;
 
     bonusWords.clear();
 
